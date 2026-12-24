@@ -2,6 +2,7 @@
 import d1 from './data1.js';
 import d2 from './data2.js';
 import sets, { words as examText } from './exam.js';
+import moreSets from './exam2.js';
 import starter from './vocab0.js';
 import vocab from './vocab.js';
 import topics from './vocab2.js';
@@ -11,6 +12,8 @@ import advanced from './vocab5.js';
 import frequent from './vocab6.js';
 import academic2 from './vocab7.js';
 import inText from './vocab8.js';
+import gaps1 from './gaps1.js';
+import gaps2 from './gaps2.js';
 import { families as familyText, verbs as verbText, nouns as nounText } from './forms.js';
 
 const parse = (text) => text.trim().split('\n').map((l) => { const [en, vi, ex] = l.split('|'); return { en, vi, ex }; });
@@ -19,11 +22,13 @@ export const examWords = parse(examText);
 // [tên chặng, danh sách từ, id của nhóm đầu, nguồn nếu lấy từ nơi khác]. Tiến độ lưu theo id: không đổi id cũ, chặng mới lấy id chưa dùng.
 export const stages = [
   ['Khởi động', starter, 50], ['Từ hay gặp nhất', frequent, 500, 'NGSL 1.2'], ['Từ thông dụng', vocab, 0], ['Chủ đề IELTS', topics, 100],
-  ['Từ học thuật', academic, 200], ['Từ học thuật thêm', academic2, 600, 'NAWL 1.2'], ['Mở rộng', wider, 300], ['Nâng cao', advanced, 400], ['Từ trong bài và đề', inText, 700],
+  ['Từ học thuật', academic, 200], ['Từ học thuật thêm', academic2, 600, 'NAWL 1.2'], ['Mở rộng', wider, 300], ['Nâng cao', advanced, 400], ['Từ bổ sung', inText, 700],
 ].map(([t, text, id, src]) => ({ t, src, packs: text.trim().split(/^# /m).filter(Boolean).map((p, i) => { const n = p.indexOf('\n'); return { id: id + i, t: p.slice(0, n).trim(), words: parse(p.slice(n)) }; }) }));
 export const packs = stages.flatMap((s) => s.packs);
+// Câu đoán từ của Chặng 1-2: từ -> { câu có chỗ trống _, ba lựa chọn sai }.
+export const gaps = new Map([gaps1, gaps2].flatMap((t) => t.trim().split('\n')).map((l) => { const [en, text, wrong] = l.split('|'); return [en, { text, wrong: wrong.split(', ') }]; }));
 // Câu hỏi của đề: [câu hỏi, đáp án, giải thích, danh sách chọn, hướng dẫn của nhóm]
-export const exams = sets.map((e) => (e.groups ? { ...e, q: e.groups.flatMap((g) => g.q.map((x, n) => [...x, g.options, n ? '' : g.do])) } : e));
+export const exams = [...sets, ...moreSets].map((e) => (e.groups ? { ...e, q: e.groups.flatMap((g) => g.q.map((x, n) => [...x, g.options, n ? '' : g.do])) } : e));
 
 const GAPS = [0, 1, 3, 7, 14, 30, 60]; // số ngày chờ trước lần ôn kế tiếp
 
@@ -107,12 +112,55 @@ tend|có xu hướng|people tend to forget
 programme|chương trình|a training programme
 English|tiếng Anh|speak English
 self|bản thân|your true self
-conditioner|điều hòa (air conditioner)|an air conditioner`;
+conditioner|điều hòa (air conditioner)|an air conditioner
+stale|cũ, mất mùi vị|stale bread
+mesh|lưới mắt nhỏ|a wire mesh
+drinker|người uống|a tea drinker
+gauze|vải gạc|a piece of gauze
+teapot|ấm trà|a china teapot
+pyramid|kim tự tháp, hình chóp|the shape of a pyramid
+fannings|vụn lá trà nhỏ|fannings and dust
+compost|phân ủ từ rác hữu cơ|a compost heap
+breeder|người lai tạo giống|plant breeders
+vault|hầm chứa kiên cố|a bank vault
+depositor|người gửi (tiền, đồ)|a bank depositor
+packet|gói nhỏ|a packet of seeds
+withdrawal|việc rút ra|a cash withdrawal
+barley|lúa mạch|a field of barley
+lentil|đậu lăng|lentil soup
+kelp|tảo bẹ|a kelp forest
+bare|trơ trụi, trần|bare rock
+urchin|nhím biển (sea urchin)|a sea urchin
+otter|rái cá|a sea otter
+balance|giữ thăng bằng; sự cân bằng|balance on one leg
+disappearance|sự biến mất|a sudden disappearance
+eighteenth|thứ mười tám|the eighteenth century
+hunter|thợ săn, loài săn mồi|a skilled hunter
+fetch|đi lấy về; bán được giá|fetch a high price
+dive|lặn|dive into the sea
+diver|thợ lặn|a deep-sea diver
+eater|người hoặc con vật ăn|a meat eater
+grassland|đồng cỏ|open grassland
+vanish|biến mất|vanish without a trace
+fisherman|ngư dân|a local fisherman
+fishermen|ngư dân (số nhiều)|local fishermen
+shellfish|động vật có vỏ (tôm, cua, sò)|fresh shellfish
+badge|huy hiệu, thẻ đeo|wear a badge
+being|sinh vật, sự tồn tại|a human being
+hum|tiếng rì rì|a steady hum
+loudness|độ to của âm thanh|measure the loudness
+railway|đường sắt|a railway station
+pond|cái ao|a small pond
+cafe|quán cà phê|a quiet cafe
+barn|nhà kho ở nông trại|an old barn
+greenhouse|nhà kính trồng cây|grow tomatoes in a greenhouse
+frigatebird|chim cốc biển|a flying frigatebird`;
 for (const w of parse(EXTRA)) if (!dict.has(w.en)) dict.set(w.en, w);
-const lower = new Map([...dict.values()].map((w) => [w.en.toLowerCase(), w]));
+// Từ viết thường đứng sau để "may" không bị "May" (tháng Năm) che mất.
+const lower = new Map([...dict.values()].sort((a, b) => (a.en === a.en.toLowerCase()) - (b.en === b.en.toLowerCase())).map((w) => [w.en.toLowerCase(), w]));
 const baseOf = new Map();
 for (const x of irregulars) for (const w of [...(x[2] || []), ...(x[3] || []), ...(x.p || [])]) if (w !== x.base) baseOf.set(w, x.base);
-const SMALL = { an: 'a', me: 'I', repaid: 'repay', panicked: 'panic', farther: 'far', centre: 'center', centres: 'center', am: 'be', is: 'be', are: 'be', has: 'have', does: 'do', better: 'good', best: 'good', worse: 'bad', worst: 'bad', "didn't": 'did', "don't": 'do', program: 'programme', programs: 'programme' };
+const SMALL = { an: 'a', me: 'i', repaid: 'repay', panicked: 'panic', farther: 'far', centre: 'center', centres: 'center', am: 'be', is: 'be', are: 'be', has: 'have', does: 'do', better: 'good', best: 'good', worse: 'bad', worst: 'bad', "didn't": 'did', "don't": 'do', program: 'programme', programs: 'programme' };
 const ENDINGS = [[/ies$/, 'y'], [/es$/, ''], [/s$/, ''], [/ied$/, 'y'], [/ed$/, ''], [/ed$/, 'e'], [/ing$/, ''], [/ing$/, 'e'], [/(.)\1(ed|ing|er|est)$/, '$1'], [/ier$/, 'y'], [/iest$/, 'y'], [/er$/, ''], [/er$/, 'e'], [/est$/, ''], [/est$/, 'e'], [/ily$/, 'y'], [/ly$/, ''], [/ly$/, 'le']];
 const BRITISH = [[/or(s?)$/, 'our$1'], [/iz(e|ed|es|ing|ation)$/, 'is$1'], [/er(s?)$/, 're$1']];
 // Tìm từ gốc của một từ trong bài: tối đa hai kết quả (ví dụ "found": thành lập, và quá khứ của "find").

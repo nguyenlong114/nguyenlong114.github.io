@@ -546,4 +546,193 @@ ninth|thứ chín|the ninth chapter
 tenth|thứ mười|the tenth time
 twelfth|thứ mười hai|the twelfth month
 twentieth|thứ hai mươi|the twentieth of March
+# Ngày và tháng
+Monday|thứ Hai (trong tuần)|on Monday morning
+Tuesday|thứ Ba (trong tuần)|every Tuesday
+Wednesday|thứ Tư (trong tuần)|on Wednesday afternoon
+Thursday|thứ Năm (trong tuần)|next Thursday
+Friday|thứ Sáu (trong tuần)|on Friday night
+Saturday|thứ Bảy (trong tuần)|a busy Saturday
+Sunday|Chủ nhật|a quiet Sunday
+January|tháng Một|in January
+February|tháng Hai|a cold February
+March|tháng Ba|in early March
+April|tháng Tư|in April
+May|tháng Năm|the first of May
+June|tháng Sáu|at the end of June
+July|tháng Bảy|a hot July
+August|tháng Tám|in late August
+September|tháng Chín|school starts in September
+October|tháng Mười|in October
+November|tháng Mười Một|a rainy November
+December|tháng Mười Hai|the last week of December
+noon|giữa trưa (12 giờ)|at noon
+# Gia đình và con người
+grandfather|ông (nội, ngoại)|my grandfather's house
+grandson|cháu trai (của ông bà)|her first grandson
+granddaughter|cháu gái (của ông bà)|a baby granddaughter
+grandchild|cháu (của ông bà)|their only grandchild
+grandparent|ông hoặc bà|live with a grandparent
+nephew|cháu trai (của cô, chú)|my little nephew
+niece|cháu gái (của cô, chú)|my niece's birthday
+mom|mẹ (kiểu Mỹ)|call your mom
+boyfriend|bạn trai|her new boyfriend
+girlfriend|bạn gái|his girlfriend
+actress|nữ diễn viên|a famous actress
+businesswoman|nữ doanh nhân|a successful businesswoman
+priest|linh mục|a young priest
+prince|hoàng tử|a handsome prince
+princess|công chúa|the king and the princess
+captain|đội trưởng, thuyền trưởng|the captain of the team
+clerk|nhân viên văn phòng|a bank clerk
+chemist|nhà hóa học, dược sĩ|ask the chemist
+sir|thưa ông|good morning, sir
+somebody|ai đó, người nào đó|somebody is at the door
+# Cơ thể và sức khỏe
+ankle|mắt cá chân|a broken ankle
+elbow|khuỷu tay|my left elbow
+toe|ngón chân|my big toe
+heel|gót chân, gót giày|a sore heel
+chin|cằm|a pointed chin
+waist|eo|a small waist
+wrist|cổ tay|a watch on her wrist
+breast|ngực, vú|breast cancer
+beak|mỏ chim|a long beak
+feather|lông chim|a white feather
+flu|bệnh cúm|have the flu
+pill|viên thuốc|take a pill
+deaf|điếc|a deaf child
+sore|đau rát, ê ẩm|a sore throat
+swollen|sưng|a swollen foot
+stiff|cứng, khó cử động|a stiff neck
+shave|cạo râu|shave every morning
+scratch|gãi, cào, vết xước|scratch your arm
+faint|ngất; mờ nhạt|faint in the heat
+makeup|đồ trang điểm|wear makeup
+# Đồ trong nhà
+cabinet|tủ có ngăn; nội các|a kitchen cabinet
+closet|tủ quần áo âm tường|hang it in the closet
+stove|bếp nấu|a gas stove
+refrigerator|tủ lạnh|keep milk in the refrigerator
+toilet|nhà vệ sinh, bồn cầu|clean the toilet
+pan|chảo|a frying pan
+lid|nắp nồi, nắp hộp|put the lid on
+tin|hộp thiếc, đồ hộp|a tin of fish
+stair|bậc cầu thang|the bottom stair
+elevator|thang máy (kiểu Mỹ)|take the elevator
+downstairs|ở tầng dưới, xuống lầu|go downstairs
+alarm|chuông báo|set the alarm
+garbage|rác (kiểu Mỹ)|take out the garbage
+plug in|cắm điện|plug in the lamp
+TV|ti vi (viết tắt)|watch TV
+CD|đĩa nhạc|play a CD
+cloth|vải, khăn lau|a clean cloth
+pin|ghim|a small pin
+blade|lưỡi dao|a sharp blade
+polish|đánh bóng|polish your shoes
+# Đồ ăn, quần áo, trang sức
+carrot|cà rốt|a carrot soup
+lemon|quả chanh vàng|a slice of lemon
+salad|món rau trộn|a green salad
+sauce|nước xốt|tomato sauce
+ice cream|kem que, kem ly|chocolate ice cream
+cookie|bánh quy (kiểu Mỹ)|bake a cookie
+candy|kẹo (kiểu Mỹ)|a bag of candy
+jelly|thạch|fruit jelly
+nut|quả hạch, hạt|crack a nut
+spice|gia vị|a hot spice
+grocery|hàng tạp hóa|a grocery store
+crisp|giòn|a crisp apple
+jeans|quần bò|a pair of jeans
+pants|quần (kiểu Mỹ)|short pants
+underwear|đồ lót|clean underwear
+silk|lụa|a silk dress
+wool|len|a wool hat
+crown|vương miện|a gold crown
+diamond|kim cương|a diamond ring
+purple|màu tím|a purple flower
+# Đi lại và nơi chốn
+downtown|khu trung tâm (kiểu Mỹ)|go downtown
+highway|đường cao tốc (kiểu Mỹ)|drive on the highway
+high school|trường cấp ba|a high school student
+swimming pool|hồ bơi|an outdoor swimming pool
+motorcycle|xe máy|ride a motorcycle
+baggage|hành lý|check your baggage
+vacation|kỳ nghỉ (kiểu Mỹ)|a summer vacation
+railroad|đường sắt (kiểu Mỹ)|an old railroad
+drugstore|hiệu thuốc (kiểu Mỹ)|buy pills at the drugstore
+camp|cắm trại, trại|camp by the lake
+sail|đi thuyền buồm; cánh buồm|sail across the sea
+steer|bẻ lái|steer the boat
+stream|con suối|a small stream
+surroundings|môi trường xung quanh|beautiful surroundings
+indoor|trong nhà (tính từ)|an indoor game
+outdoor|ngoài trời (tính từ)|an outdoor party
+indoors|ở trong nhà (trạng từ)|stay indoors
+underwater|dưới nước|swim underwater
+upside down|lộn ngược|hang upside down
+sideways|sang ngang, nghiêng|walk sideways
+# Cảm xúc và tính cách
+annoy|làm bực mình|annoy your sister
+annoying|gây bực mình|an annoying noise
+amaze|làm kinh ngạc|amaze the crowd
+depressed|chán nản, trầm cảm|feel depressed
+depressing|gây chán nản|a depressing film
+disgusting|kinh tởm|a disgusting smell
+embarrass|làm xấu hổ|embarrass your friend
+embarrassing|gây xấu hổ|an embarrassing mistake
+frighten|làm sợ hãi|frighten the birds
+frightening|đáng sợ|a frightening dream
+scary|rùng rợn, đáng sợ (thân mật)|a scary film
+cute|dễ thương|a cute baby
+sadness|nỗi buồn|tears of sadness
+tiring|gây mệt mỏi|a tiring day
+unkind|không tử tế|unkind words
+uncomfortable|không thoải mái|an uncomfortable chair
+horror|nỗi kinh hoàng|a horror film
+dislike|không thích|dislike cold weather
+delight|niềm vui sướng|shout with delight
+comfort|sự thoải mái; an ủi|comfort a crying child
+# Giao tiếp và giải trí
+anniversary|ngày kỷ niệm|our wedding anniversary
+wedding|đám cưới|a big wedding
+baseball|bóng chày|a baseball game
+basketball|bóng rổ|play basketball
+alphabet|bảng chữ cái|the English alphabet
+aloud|thành tiếng|read aloud
+born|được sinh ra|born in 2005
+goodbye|tạm biệt|say goodbye
+hi|chào (thân mật)|hi, how are you
+yeah|ừ (thân mật)|yeah, I know
+thank you|cảm ơn bạn|thank you for your help
+no one|không một ai|no one knows
+each other|lẫn nhau|help each other
+whistle|huýt sáo; cái còi|blow a whistle
+drum|cái trống|play the drum
+horn|còi xe; sừng|a car horn
+math|môn toán (kiểu Mỹ)|a math lesson
+dot|dấu chấm|a small red dot
+nonsense|điều vô nghĩa|talk nonsense
+congratulation|lời chúc mừng (thường dùng số nhiều)|a letter of congratulation
+# Cụm động từ dễ
+sit down|ngồi xuống|please sit down
+stand up|đứng lên|stand up slowly
+come on|nhanh lên, cố lên|come on, we are late
+come over|ghé chơi|come over for dinner
+turn around|quay người lại|turn around and look
+turn back|quay trở về|turn back before dark
+help out|phụ giúp|help out at home
+pay back|trả lại tiền|pay back the money
+cut down|chặt hạ; cắt giảm|cut down a tree
+burn down|cháy rụi|the house may burn down
+eat up|ăn hết|eat up your rice
+hear from|nhận tin của ai|hear from an old friend
+have to|phải (làm gì)|have to go now
+lock up|khóa hết cửa|lock up the shop
+start up|khởi động (máy); lập công ty|start up the computer
+break in|đột nhập|break in at night
+keep out|không cho vào|keep out the cold
+stick out|thò ra, nổi bật|stick out your tongue
+tell off|mắng|tell off a child
+wear away|mòn dần|stones wear away
 `;

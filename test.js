@@ -1,5 +1,5 @@
 import assert from 'node:assert';
-import { days, exams, examWords, packs, families, formPages, formQuestion, lookup, sentences, blanks, compareText, parseGrade, grade, dueAfter, isRight, merge } from './logic.js';
+import { days, exams, examWords, packs, stages, gaps, families, formPages, formQuestion, lookup, sentences, blanks, compareText, parseGrade, grade, dueAfter, isRight, merge } from './logic.js';
 
 assert.equal(days.length, 20);
 const seen = new Set();
@@ -29,6 +29,14 @@ for (const p of packs) {
   assert.equal(new Set(p.words.map((w) => w.vi)).size, 20, `${p.t}: hai từ trùng nghĩa`);
 }
 for (const w of [...examWords, ...packs.flatMap((p) => p.words)]) { assert(w.en && w.vi && w.ex, w.en); assert(!seen.has(w.en), `trùng từ ${w.en}`); seen.add(w.en); }
+// Mỗi từ Chặng 1-2 có đúng một câu đoán, một chỗ trống, bốn lựa chọn khác nhau.
+const starters = stages.slice(0, 2).flatMap((s) => s.packs.flatMap((p) => p.words.map((w) => w.en)));
+assert.deepEqual([...gaps.keys()].sort(), starters.sort());
+for (const [en, g] of gaps) {
+  assert.equal(g.text.split('_').length, 2, `câu đoán: ${en}`);
+  assert.equal(new Set([en, ...g.wrong].map((x) => x.toLowerCase())).size, 4, `lựa chọn: ${en}`);
+}
+assert.equal(lookup('may')[0].en, 'may');
 for (const e of exams) {
   if (!e.q) { assert(e.sample.split(/\s+/).length >= e.min, `${e.id}: bài mẫu quá ngắn`); continue; }
   assert.equal(e.q.length, e.k === 'R' ? 13 : 10, e.id);
@@ -37,7 +45,7 @@ for (const e of exams) {
   for (const [q, a, why, options] of e.q) {
     assert(why, q);
     if (options) assert(options.some((o) => `@${o[0]}` === a), q);
-    else if (Array.isArray(a)) assert(new Set(a).size === 4, q);
+    else if (Array.isArray(a)) assert.equal(new Set(a).size, e.k === 'L' ? 3 : 4, q); // Listening của IELTS chỉ có A, B, C
     // Đáp án điền từ phải có nguyên văn trong bài (ít nhất một cách viết).
     else if (a[0] === '=' && !/^=0/.test(a)) assert(a.slice(1).split('|').some((x) => source.includes(x)), `${e.id}: ${q}`);
   }

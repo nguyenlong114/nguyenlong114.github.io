@@ -105,4 +105,88 @@ regard|xem như, coi là|regard him as a friend
 cannot|không thể|I cannot swim
 fifteenth|thứ mười lăm|the fifteenth of March
 nineteenth|thứ mười chín|the nineteenth century
+# Từ bổ sung 1
+accidental|tình cờ, do tai nạn|an accidental fire
+admiration|sự ngưỡng mộ|look with admiration
+attorney|luật sư (kiểu Mỹ)|call an attorney
+behalf|thay mặt (đi với on)|speak on behalf of the team
+complicate|làm phức tạp thêm|complicate the problem
+congress|quốc hội (Mỹ), đại hội|a member of congress
+curl|uốn quăn; lọn tóc|curl your hair
+decent|tử tế, tạm ổn|a decent salary
+delicate|mỏng manh, tinh tế|a delicate flower
+derive|bắt nguồn, thu được từ|derive from Latin
+dirt|bụi đất, chất bẩn|covered in dirt
+disapproval|sự không tán thành|a look of disapproval
+disapprove|không tán thành|disapprove of smoking
+disgust|sự ghê tởm|turn away in disgust
+embarrassment|sự ngượng ngùng|red with embarrassment
+faithful|trung thành|a faithful dog
+faithfully|một cách trung thành|serve faithfully for years
+fasten|cài, thắt chặt|fasten your seat belt
+furthest|xa nhất|the furthest planet
+gamble|đánh bạc, đánh cược|gamble with money
+# Từ bổ sung 2
+gambling|việc cờ bạc|a gambling problem
+grave|ngôi mộ; nghiêm trọng|flowers on a grave
+hatred|lòng căm thù|hatred of war
+hell|địa ngục|heaven and hell
+humorous|hài hước|a humorous story
+immoral|vô đạo đức|immoral behaviour
+inability|sự không có khả năng|an inability to sleep
+ink|mực viết|black ink
+insult|xúc phạm|insult a guest
+insulting|mang tính xúc phạm|an insulting remark
+interruption|sự gián đoạn|work without interruption
+irritate|chọc tức; làm rát|irritate the skin
+irritated|bực bội|sound irritated
+knot|nút thắt|tie a knot
+lessen|làm giảm bớt|lessen the pain
+ministry|bộ (của chính phủ)|the ministry of health
+mud|bùn|stuck in the mud
+offend|làm mất lòng|offend a friend
+offensive|gây khó chịu, xúc phạm (từ ngữ)|offensive language
+ounce|đơn vị ounce, khoảng 28 gam|an ounce of gold
+# Từ bổ sung 3
+prime minister|thủ tướng|the British prime minister
+rob|cướp|rob a bank
+sack|bao tải; sa thải|a sack of rice
+senate|thượng viện|a vote in the senate
+senator|thượng nghị sĩ|a young senator
+shiny|sáng bóng|shiny shoes
+smash|đập vỡ tan|smash a window
+spiritual|thuộc tinh thần, tâm linh|a spiritual leader
+spite|mặc dù (in spite of); ác ý|in spite of the rain
+spot|đốm; địa điểm; nhận ra|a white spot
+spray|phun, xịt|spray water on the leaves
+sticky|dính|sticky fingers
+suspicion|sự nghi ngờ|under suspicion
+suspicious|đáng ngờ, hay nghi ngờ|a suspicious bag
+terror|nỗi khiếp sợ|scream in terror
+troop|đoàn quân, đoàn người|a troop of soldiers
+uncertain|không chắc chắn|an uncertain future
+unacceptable|không chấp nhận được|unacceptable behaviour
+undo|tháo ra, hoàn tác|undo a button
+unfortunate|không may|an unfortunate accident
+# Từ bổ sung 4
+unload|dỡ hàng|unload the truck
+unsteady|không vững, loạng choạng|unsteady on his feet
+unsuccessful|không thành công|an unsuccessful attempt
+upon|trên, ngay khi (trang trọng)|depend upon the weather
+whoever|bất cứ ai mà|whoever comes first
+whom|người mà (tân ngữ, trang trọng)|to whom did you speak
+downward|hướng xuống|a downward trend
+alphabetical|theo thứ tự chữ cái|in alphabetical order
+anymore|không còn nữa (với not)|not live here anymore
+apart from|ngoại trừ, ngoài ra còn|apart from the price
+aside from|ngoài (kiểu Mỹ)|aside from work
+come about|xảy ra, hình thành|how did it come about
+date back|có từ thời|date back to 1800
+own up|nhận lỗi|own up to a mistake
+reserve|đặt chỗ trước; dự trữ|reserve a table
+gallon|đơn vị ga-lông|a gallon of petrol
+pint|đơn vị pint, khoảng nửa lít|a pint of milk
+kilogram|ki-lô-gam|a kilogram of rice
+suck|mút, hút|suck your thumb
+uncontrolled|không kiểm soát được|uncontrolled growth
 `;
