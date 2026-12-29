@@ -1,5 +1,5 @@
 import assert from 'node:assert';
-import { days, exams, examWords, packs, stages, gaps, families, formPages, formQuestion, lookup, sentences, blanks, compareText, parseGrade, grade, dueAfter, isRight, merge } from './logic.js';
+import { days, exams, examWords, packs, stages, gaps, families, formPages, formQuestion, lookup, sentences, blanks, compareText, parseGrade, notes, dict, grade, dueAfter, isRight, merge } from './logic.js';
 
 assert.equal(days.length, 20);
 // Đáp án điền từ phải có nguyên văn trong bài (ít nhất một cách viết).
@@ -100,4 +100,10 @@ assert.deepEqual(compareText('We have water here.', 'we water here').words.map((
 assert.equal(compareText('We have water here.', '').score, 0);
 assert.deepEqual(parseGrade('band 6.0\n**KẾT QUẢ**\n**Band: 5,5**\n- He go => He goes => thiếu s'), { band: 5.5, errors: [['He go', 'He goes', 'thiếu s']] });
 assert.equal(parseGrade('xin chào').band, null);
+for (const [en, rows] of notes) {
+  assert(dict.has(en), `lưu ý cho từ không có: ${en}`);
+  assert(rows.length && rows.length <= 3, `số dòng lưu ý: ${en}`);
+  for (const r of rows) assert(r[0] === 'x' ? r.length === 4 && r[1] !== r[2] : '=+'.includes(r[0]) && r[1].split('*').length % 2, `lưu ý sai mẫu: ${en}: ${r}`);
+}
+assert(notes.size >= 300);
 console.log('Tất cả đều đạt');

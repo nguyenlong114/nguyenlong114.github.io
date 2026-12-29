@@ -23,6 +23,7 @@ import moreGrammar from './more1.js';
 import secondSets from './more2.js';
 import readingQuestions from './more3.js';
 import listeningQuestions from './more4.js';
+import noteText from './notes.js';
 import { families as familyText, verbs as verbText, nouns as nounText } from './forms.js';
 
 const parse = (text) => text.trim().split('\n').map((l) => { const [en, vi, ex] = l.split('|'); return { en, vi, ex }; });
@@ -197,6 +198,11 @@ const SMALL = { an: 'a', me: 'i', repaid: 'repay', panicked: 'panic', farther: '
 const ENDINGS = [[/ies$/, 'y'], [/es$/, ''], [/s$/, ''], [/ied$/, 'y'], [/ed$/, ''], [/ed$/, 'e'], [/ing$/, ''], [/ing$/, 'e'], [/(.)\1(ed|ing|er|est)$/, '$1'], [/ier$/, 'y'], [/iest$/, 'y'], [/er$/, ''], [/er$/, 'e'], [/est$/, ''], [/est$/, 'e'], [/ily$/, 'y'], [/ly$/, ''], [/ly$/, 'le']];
 const BRITISH = [[/or(s?)$/, 'our$1'], [/iz(e|ed|es|ing|ation)$/, 'is$1'], [/er(s?)$/, 're$1']];
 // Tìm từ gốc của một từ trong bài: tối đa hai kết quả (ví dụ "found": thành lập, và quá khứ của "find").
+// Lưu ý của từ: từ -> [['=' nhiều nghĩa | '+' đi với gì, dòng chữ] hoặc ['x', câu sai, câu đúng, lý do]]
+export const notes = new Map(noteText.trim().split('\n').map((l) => {
+  const [en, ...rows] = l.split('|');
+  return [en, rows.map((r) => (r[0] === 'x' ? ['x', ...r.slice(2).split(/ => |; /)] : [r[0], r.slice(2)]))];
+}));
 export function lookup(raw) {
   const word = raw.toLowerCase().replace(/[’‘]/g, "'").replace(/^[^a-z]+|[^a-z]+$/g, '').replace(/'s$/, '');
   if (!word) return [];

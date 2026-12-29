@@ -1,4 +1,4 @@
-import { days, exams, examWords, packs, stages, gaps, byWord, dict, families, formPages, formQuestion, formsText, related, lookup, sentences, blanks, sameWord, compareText, parseGrade, dueAfter, grade, isRight, norm, merge } from './logic.js';
+import { days, exams, examWords, packs, stages, gaps, notes, byWord, dict, families, formPages, formQuestion, formsText, related, lookup, sentences, blanks, sameWord, compareText, parseGrade, dueAfter, grade, isRight, norm, merge } from './logic.js';
 import * as cloud from './sync.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -648,7 +648,7 @@ function reviewPage() {
       $('input', slot).focus();
       $('form', slot).onsubmit = (e) => { e.preventDefault(); const ok = norm($('input', slot).value) === norm(c.en); answer(ok); reveal(ok); };
       const reveal = (ok) => {
-        slot.innerHTML = `<div class="card"><p class="why ${ok ? 'ok' : 'no'}"><b>${ok ? 'Đúng.' : 'Chưa đúng.'}</b></p><p class="big" lang="en">${esc(c.en)}</p><p>${esc(c.vi)}</p><p class="en" lang="en">${esc(c.ex)}</p><div class="row"><button class="main">Thẻ tiếp theo</button></div></div>`;
+        slot.innerHTML = `<div class="card"><p class="why ${ok ? 'ok' : 'no'}"><b>${ok ? 'Đúng.' : 'Chưa đúng.'}</b></p><p class="big" lang="en">${esc(c.en)}</p><p>${esc(c.vi)}</p><p class="en" lang="en">${esc(c.ex)}</p>${noteHtml(c.en)}<div class="row"><button class="main">Thẻ tiếp theo</button></div></div>`;
         speak([['A', c.en]]);
         $('button', slot).onclick = show;
         $('button', slot).focus();
@@ -658,7 +658,7 @@ function reviewPage() {
     slot.innerHTML = `<div class="card"><p class="big" lang="en">${esc(c.en)}</p><div id="back"><p class="soft">Nói nghĩa thành tiếng trước, rồi mới xem.</p><div class="row"><button id="hear">Nghe</button><button class="main" id="flip">Xem nghĩa</button></div></div></div>`;
     $('#hear').onclick = () => speak([['A', c.en]]);
     $('#flip').onclick = () => {
-      $('#back').innerHTML = `<p>${esc(c.vi)}</p><p class="en" lang="en">${esc(c.ex)}</p><div class="row"><button id="no">Tôi quên</button><button class="main" id="yes">Tôi nhớ đúng</button></div>`;
+      $('#back').innerHTML = `<p>${esc(c.vi)}</p><p class="en" lang="en">${esc(c.ex)}</p>${noteHtml(c.en)}<div class="row"><button id="no">Tôi quên</button><button class="main" id="yes">Tôi nhớ đúng</button></div>`;
       $('#no').onclick = () => { answer(false); show(); };
       $('#yes').onclick = () => { answer(true); show(); };
       $('#yes').focus();
@@ -727,7 +727,18 @@ const hidePop = () => { pop.hidden = true; };
 function relatedHtml(en) {
   const { family, irregular } = related(en);
   return (irregular ? `<p class="soft" lang="en">${esc(formsText(irregular)).replace('số nhiều', '<span lang="vi">số nhiều</span>')}</p>` : '')
-    + (family ? `<p class="soft">Họ từ: ${family.forms.filter((x) => x.en !== en).map((x) => `<span lang="en">${esc(x.en)}</span> (${esc(x.vi)})`).join(', ')}</p>` : '');
+    + (family ? `<p class="soft">Họ từ: ${family.forms.filter((x) => x.en !== en).map((x) => `<span lang="en">${esc(x.en)}</span> (${esc(x.vi)})`).join(', ')}</p>` : '') + noteHtml(en);
+}
+// Trong dữ liệu, tiếng Anh nằm giữa hai dấu *; câu sai có thể kèm chú thích tiếng Việt trong ngoặc.
+const NOTE = { '=': 'Nghĩa', '+': 'Cách dùng', x: 'Hay sai' };
+function noteHtml(en) {
+  const rows = notes.get(en);
+  if (!rows) return '';
+  return `<ul class="note" lang="vi" aria-label="Lưu ý">${rows.map(([k, a, right, why]) => {
+    if (k !== 'x') return `<li><b>${NOTE[k]}:</b> ${esc(a).replace(/\*(.+?)\*/g, '<i lang="en">$1</i>')}</li>`;
+    const [, wrong, hint = ''] = a.match(/^(.+?)( \(.+\))?$/);
+    return `<li class="bad"><b>${NOTE.x}:</b> <s lang="en">${esc(wrong)}</s>${esc(hint)}. Đúng: <i lang="en">${esc(right)}</i> (${esc(why)})</li>`;
+  }).join('')}</ul>`;
 }
 function showWord(raw) {
   const found = lookup(raw);
