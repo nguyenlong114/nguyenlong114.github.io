@@ -283,4 +283,122 @@ Frigatebirds were studied in the year ___.|=2016|"in 2016, researchers studied f
 Frigatebirds in the air slept for about ___ minutes a day.|=42/forty two/forty-two|"only about forty two minutes a day".
 On land, they slept for more than ___ hours a day.|=12/twelve|"for more than twelve hours a day".
 Next week: human sleep and the effect of ___|=light|"in particular the effect of light".
+# r9
+> Questions 1-5. Which paragraph contains the following information? :: ABCDEFG
+the date when a particular lighthouse became automatic|@G|Đoạn G: Boston Light tự động hóa năm 1998.
+a way of warning people about an attack|@A|Đoạn A: dãy lửa báo tin tàu địch đang tới.
+a change in the way workers were chosen|@D|Đoạn D: trước kia được việc nhờ quen biết chính trị, sau thành nhân viên chuyên nghiệp.
+an invention that came from another country|@E|Đoạn E: thấu kính của Fresnel, người Pháp.
+a negative report about the quality of the lighthouses|@C|Đoạn C: báo cáo năm 1838 của sĩ quan hải quân.
+> Questions 6-9. TRUE, FALSE or NOT GIVEN?
+Boston Light is the oldest lighthouse still standing in the United States.|F|Đoạn B: ngọn cổ nhất còn đứng là Sandy Hook.
+American lighthouses used Fresnel's lens before French ones did.|F|Đoạn E: Pháp dùng từ đầu những năm 1820, "The Americans were slow to follow".
+Several lightships were lost in storms.|N|Đoạn F chỉ nói chúng không hợp với biển động, không nói có tàu bị mất.
+The number of lightships increased after 1889.|T|Đoạn F: "The number then rose again", tới 56 vào năm 1909.
+> Questions 10-13. Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
+Boston Light was built after a request from a group of ___.|=merchants|Đoạn B: "a group of merchants asked the local government".
+Pleasonton was careful with public ___.|=money|Đoạn C: "He was careful with public money".
+Each district had its own ___.|=inspector|Đoạn D: "each with its own inspector".
+Progress with electricity was slow because lonely places had few power ___.|=lines|Đoạn G: "there were few power lines in such lonely places".
+# r10
+> Questions 1-4. Choose the correct answer, A, B, C or D.
+Why did Aldwell think the Elwha was suitable for a dam?|Its valleys were narrow.|It was close to Chicago.|It had few fish.|It belonged to the park.|Đoạn B: "Its narrow valleys were ideal for producing electricity".
+What had to be done before the dams could be removed?|A plant for cleaning water had to be built.|The town had to be moved.|The fish had to be caught.|New roads had to be planned.|Đoạn D: "A new plant for cleaning water had to be built first".
+Why did the workers sometimes stop?|to allow the water to become cleaner|to let the salmon swim past|to repair the machines|to wait for more money|Đoạn E: "to let the dirty water clear".
+Where did the new plants grow best?|where the soil was fine|on the rougher ground|close to the sea|under tall trees|Đoạn F: "plants did best where the soil was fine".
+> Questions 5-9. TRUE, FALSE or NOT GIVEN?
+The second dam was closer to the sea than the first.|F|Đoạn B: đập thứ hai ở "eight miles further up the river", tức xa biển hơn.
+The dams caused the beach at the mouth of the river to become smaller.|T|Đoạn C: "the beach at the mouth of the river began to disappear".
+The Klallam people received money for the places they lost.|N|Đoạn C nói họ mất nơi linh thiêng, không nói có được đền tiền.
+The Elwha Dam was removed before the dam at Glines Canyon.|T|Đoạn E: đập Elwha mất sau khoảng sáu tháng, phần cuối của đập kia năm 2014.
+Salmon took several years to return to the upper river.|F|Đoạn G: "only months after the barriers had gone".
+> Questions 10-13. Complete the summary. Choose ONE WORD ONLY from the passage for each answer.
+Bears, otters and ___ used to eat the salmon of the Elwha.|=eagles|Đoạn A: "Bears, eagles and otters fed on them".
+In 1992 Congress passed a ___ that allowed the government to buy the dams.|=law|Đoạn D: "Congress passed a law in 1992".
+People planted the empty lakes partly to keep out foreign ___.|=weeds|Đoạn F: "to keep out foreign weeds".
+A full recovery will need at least one ___.|=generation|Đoạn G: "at least a generation, and perhaps longer".
+# r11
+> Questions 1-5. TRUE, FALSE or NOT GIVEN?
+Shepherd began his research in 2001 in order to study cities.|F|Đoạn B: ông tới đề tài này "by accident", lúc đó đang nghiên cứu thời tiết ven biển.
+TRMM was a project of more than one country.|T|Đoạn B: "launched in 1997 by NASA and the Japanese space agency".
+Nobody before Shepherd had thought that cities could affect rain.|F|Đoạn B: các nhà khoa học đã nghi ngờ điều này hơn một thế kỷ.
+Atlanta receives more rain than any other city in the south.|N|Đoạn F chỉ nói đặt máy đo quanh Atlanta, không so sánh lượng mưa.
+The measurements on the ground were similar to those of the satellite.|T|Đoạn F: "the two sets of figures agreed".
+> Questions 6-9. Choose the correct answer, A, B, C or D.
+Why are cities warmer than the land around them?|Their materials take in heat.|They are usually built near the sea.|Their streets have too many trees.|They receive less rain.|Đoạn C: "Concrete, steel and dark roads take in heat".
+What may happen when a storm is divided by a city?|Its parts meet again and the air rises.|It loses its water and disappears.|It turns back to the sea.|It becomes much warmer.|Đoạn D: hai nửa gặp lại ở phía bên kia, không khí bị đẩy lên.
+Why can pollution prevent rain?|The drops are too small to fall.|The air becomes too cold.|The dust takes in all the water.|The wind becomes too weak.|Đoạn E: "many tiny drops, which may be too light to fall".
+What was a weakness of many weather forecasts, according to Shepherd?|They did not include cities.|They used only satellites.|They were made too late.|They were written for farmers.|Đoạn G: "did not include cities at all".
+> Questions 10-13. Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
+TRMM carried the first rain ___ in space.|=radar|Đoạn B: "carried the first rain radar in space".
+Wind blows in a ___ line over an open field.|=straight|Đoạn D: "moves in a straight line".
+Tom Bell's storm pulls in wet air like a vacuum ___.|=cleaner|Đoạn E: "like a vacuum cleaner".
+Better forecasts could warn people about ___.|=floods|Đoạn G: "warned about dangerous floods more accurately".
+# r12
+> Questions 1-5. Which paragraph contains the following information? :: ABCDEFG
+an experiment that took place in a shop|@B|Đoạn B: thí nghiệm bán mứt ở California.
+a list of situations in which choosing is hard|@E|Đoạn E: bốn điều kiện khiến lựa chọn thành gánh nặng.
+a description of two types of people|@C|Đoạn C: người dừng khi thấy đủ tốt, và người phải xem hết mọi thứ.
+a belief on which modern shops are based|@A|Đoạn A: "The modern supermarket is built on this belief".
+a study that brought together many earlier ones|@D|Đoạn D: gộp năm mươi thí nghiệm.
+> Questions 6-9. TRUE, FALSE or NOT GIVEN?
+More people stopped at the table with 24 kinds of jam.|T|Đoạn B: "The larger display attracted more people".
+Schwartz has also carried out experiments in food shops.|N|Đoạn C chỉ nói về cuốn sách và lập luận của ông.
+Scheibehenne used only experiments that had already been published.|F|Đoạn D: "including several that had never been published".
+In the countries where people had to sign a form, most of them joined.|F|Đoạn F: "few did".
+> Questions 10-13. Complete the summary. Choose ONE WORD ONLY from the passage for each answer.
+The jam experiment took place in an expensive shop in ___.|=california|Đoạn B: "In an expensive food shop in California".
+According to Schwartz, having many products makes us expect one that is ___.|=perfect|Đoạn C: "we also expect one of them to be perfect".
+Chernev and his colleagues found four ___ that make choice a burden.|=conditions|Đoạn E: "They found four conditions that mattered".
+Some writers are afraid that ___ will use these methods to sell unnecessary things.|=companies|Đoạn G: "companies will use the same tools to sell us things we do not need".
+# l7
+> Questions 1-10. Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.
+Laura lost her bag ___.|=yesterday|"I left my bag on a train yesterday".
+Laura was travelling to ___.|=oxford|"I was going to Oxford".
+She was sitting in the ___ carriage.|=second/2nd/2|"in the second carriage".
+The pocket on the front of the bag is ___.|=black|"with a black pocket on the front".
+In the bag: lunch, a pair of ___, a book and a camera|=glasses|"There was a pair of glasses, and a library book".
+The camera was a present from her ___.|=father|"it was a present from my father".
+Her purse was in her ___.|=coat|"my purse was in my coat, luckily".
+Number of bags that came in last night: ___|=3/three|"three bags came in last night".
+She can collect the bag at ___ Station.|=central|"our office at Central Station".
+The office opens at ___ in the morning.|=9/nine|"From nine until half past five".
+# l8
+> Questions 1-6. Choose the correct answer, A, B or C.
+What happened to the building after 1970?|It was empty for ten years.|It became a church.|It was sold to a hotel.|"After that it stood empty for ten years".
+How often does the film start?|every hour|every twenty minutes|twice a day|"It lasts twenty minutes, and it starts every hour".
+What can children do in the boat hall?|climb into a boat|draw a boat|build a boat|"they can climb into a real fishing boat".
+Why should visitors go to the shop last?|Large bags cannot be taken upstairs.|It opens late.|It is cheaper in the afternoon.|"because large bags are not allowed upstairs".
+Why is the light low in the map room?|to protect old maps|to save electricity|to help visitors relax|"the light is kept low to protect them".
+What can visitors hear on the top floor?|sailors' stories|music about the sea|the sounds of whales|"listen to sailors telling their own stories".
+> Questions 7-10. Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.
+Price of the film: £___|=4/four|"which costs 4 pounds".
+The cafe is behind the boat ___.|=hall|"The cafe is behind the boat hall".
+The audio guide comes in ___ languages.|=8/eight|"It comes in eight languages".
+First prize: a day on a sailing ___|=boat|"a day on a sailing boat with the whole family".
+# l9
+> Questions 1-6. Choose the correct answer, A, B or C.
+What does Daniel say about food waste as a topic?|It is too big.|It is too easy.|It is not geography.|"Food waste in general is a huge subject".
+Where will they do their research?|in the university restaurant|in a supermarket|in a hotel|"How about food waste in the university restaurant?"
+How will they collect the information?|by weighing the food|by interviewing students|by taking photographs|"I would rather weigh it".
+Why does Daniel mention a hotel?|Smaller plates worked there.|He used to work there.|Its menu changes every week.|"In one hotel it reduced waste by about 20 per cent".
+What will happen in the third week?|The usual plates will return.|The plates will be even smaller.|The restaurant will change its menu.|"In the third week they could go back to the usual plates".
+What will Daniel do?|make tables and charts|write the introduction|speak to the manager|"I am happy to do the tables and charts".
+> Questions 7-10. Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.
+Maximum length of the project: ___ words|=3,000/3000|"We only have 3,000 words".
+The box of food will be weighed after ___ each day.|=lunch|"we weigh the box after lunch each day".
+The cash desk will give them the number of ___.|=customers|"we must also count the customers each day".
+Sara will make a shared ___ tonight.|=document|"I will make a shared document tonight".
+# l10
+> Questions 1-10. Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.
+Subject of last week's lecture: ___|=light|"Last week we looked at light".
+When noise makes the hearing area smaller, scientists call it ___.|=masking|"Scientists call this masking".
+On a quiet night an owl can hear a ___ far away.|=mouse|"it can hear a mouse a long way off".
+The frogs were studied in ___.|=australia|"In Australia, researchers studied a kind of frog".
+A low call usually comes from a large male with more ___.|=experience|"a large male with more experience".
+The pronghorn lives in the ___.|=desert|"In the desert, an animal called the pronghorn".
+In part of Yellowstone, planes raised the sound level by up to ___ decibels.|=5/five|"by up to 5 decibels at busy times".
+Noise causes ___, which is worse in a hard winter.|=stress|"Noise is also a cause of stress".
+Visitors can be asked to turn off their ___.|=engines|"turn off their engines when they stop".
+When noise stops, it ___ at once.|=disappears|"When you stop it, it disappears at once".
 `;

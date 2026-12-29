@@ -3,6 +3,7 @@ import d1 from './data1.js';
 import d2 from './data2.js';
 import sets, { words as examText } from './exam.js';
 import moreSets from './exam2.js';
+import newestSets from './exam3.js';
 import starter from './vocab0.js';
 import vocab from './vocab.js';
 import topics from './vocab2.js';
@@ -52,7 +53,7 @@ export const packs = stages.flatMap((s) => s.packs);
 export const gaps = new Map();
 for (const l of [gaps1, gaps2, gaps3, gaps4].flatMap((t) => t.trim().split('\n'))) { const [en, text, wrong] = l.split('|'); gaps.set(en, [...(gaps.get(en) || []), { text, wrong: wrong.split(', ') }]); }
 // Câu hỏi của đề: [câu hỏi, đáp án, giải thích, danh sách chọn, hướng dẫn của nhóm]
-export const exams = [...sets, ...moreSets].map((e) => (e.groups ? { ...e, q2: second.get(e.id), q: e.groups.flatMap((g) => g.q.map((x, n) => [...x, g.options, n ? '' : g.do])) } : e));
+export const exams = [...sets, ...moreSets, ...newestSets].map((e) => (e.groups ? { ...e, q2: second.get(e.id), q: e.groups.flatMap((g) => g.q.map((x, n) => [...x, g.options, n ? '' : g.do])) } : e));
 
 const GAPS = [0, 1, 3, 7, 14, 30, 60]; // số ngày chờ trước lần ôn kế tiếp
 

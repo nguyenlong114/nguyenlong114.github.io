@@ -189,4 +189,25 @@ pint|đơn vị pint, khoảng nửa lít|a pint of milk
 kilogram|ki-lô-gam|a kilogram of rice
 suck|mút, hút|suck your thumb
 uncontrolled|không kiểm soát được|uncontrolled growth
+# Từ trong đề mới
+naval|thuộc hải quân|a naval officer
+inspector|thanh tra viên|a school inspector
+keeper|người trông coi|a lighthouse keeper
+lens|thấu kính, ống kính|a camera lens
+lightship|tàu mang đèn hiệu|an old lightship
+salmon|cá hồi|wild salmon
+trout|cá hồi chấm|catch a trout
+eagle|đại bàng|an eagle in the sky
+uneven|không đều|uneven results
+radar|ra-đa|a rain radar
+tropics|vùng nhiệt đới|storms in the tropics
+downwind|xuôi gió, phía gió thổi tới|downwind of the city
+upwind|ngược gió, phía gió thổi từ đó đến|upwind of the city
+jam|mứt|strawberry jam
+jar|lọ thủy tinh|a jar of honey
+heaven|thiên đường|in heaven
+owl|cú mèo|an owl on a branch
+frog|con ếch|a small green frog
+carriage|toa tàu|the second carriage
+wheelchair|xe lăn|visitors in wheelchairs
 `;

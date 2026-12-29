@@ -53,6 +53,7 @@ for (const e of exams) {
   const source = (e.p || e.s.map((l) => l[1]).join(' ')).toLowerCase();
   for (const [q, a, why, options] of [...e.q, ...e.q2]) {
     assert(why, q);
+    assert(options || a[0] !== '@', `${e.id}: thiếu danh sách chọn: ${q}`);
     if (options) assert(options.some((o) => `@${o[0]}` === a), q);
     else if (Array.isArray(a)) assert.equal(new Set(a).size, e.k === 'L' ? 3 : 4, q); // Listening của IELTS chỉ có A, B, C
     else if (a[0] === '=' && !/^=0/.test(a)) assert(a.slice(1).split('|').some((x) => source.includes(x)), `${e.id}: ${q}`);

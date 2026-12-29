@@ -234,7 +234,7 @@ function sourcesPage() {
   const list = (name, url, n, change) => `<li><a href="${url}" target="_blank" rel="noopener">${name}</a>, tác giả Charles Browne, Brent Culligan và Joseph Phillips. Giấy phép ${by}. Web lấy ${n} từ chưa có, ${change}đổi sang chính tả Anh, tự thêm nghĩa tiếng Việt và cụm từ. Phần đã chỉnh này cũng theo giấy phép ${by}.</li>`;
   app.innerHTML = `<h1>Nguồn và bản quyền</h1><p>Web chỉ chép nội dung từ nơi cho phép dùng lại. Phần không ghi nguồn ở đây do web tự soạn.</p>
   <h2>Từ vựng</h2><ul>${list('New General Service List (NGSL) 1.2', 'https://www.newgeneralservicelist.com/new-general-service-list', 800, '')}${list('New Academic Word List (NAWL) 1.2', 'https://www.newgeneralservicelist.com/new-academic-word-list', 380, 'bỏ thuật ngữ hẹp, ')}</ul>
-  <h2>Bài đọc</h2><p>Bài của cơ quan chính phủ Mỹ, nhìn chung không có bản quyền tại Mỹ. Web đã rút gọn và chỉnh nhẹ câu chữ. Câu hỏi và lời giải do web tự soạn.</p><ul>${exams.filter((e) => e.src).map((e) => outLink(e.src)).join('')}</ul>
+  <h2>Bài đọc và bài nghe</h2><p>Bài của cơ quan chính phủ Mỹ, nhìn chung không có bản quyền tại Mỹ. Web đã rút gọn và chỉnh nhẹ câu chữ. Câu hỏi và lời giải do web tự soạn.</p><ul>${exams.filter((e) => e.src).map((e) => outLink(e.src)).join('')}</ul>
   <p class="soft">Quy định dùng lại: <a href="https://www.nps.gov/aboutus/disclaimer.htm" target="_blank" rel="noopener">National Park Service</a>, <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/" target="_blank" rel="noopener">NASA</a>.</p>
   <h2>Đề chính thức</h2><p>Đề của IELTS, British Council, IDP và Cambridge có bản quyền. Web không chép, chỉ dẫn link.</p><ul>${OFFICIAL.map(outLink).join('')}</ul>
   <p class="warn">Đây là trang tự học cá nhân, không thuộc và không được IELTS, British Council, IDP, Cambridge, NASA hay National Park Service bảo trợ. Các tên này thuộc về chủ sở hữu của chúng.</p>`;
@@ -354,7 +354,7 @@ function planPage() {
   <p class="warn"><strong>Muốn lên 6.0-6.5, cả tuần nên học khoảng 12 giờ.</strong> Bạn chia thế nào cũng được, ngày ít ngày nhiều. Nếu cả tuần chỉ học 3-6 giờ, mức thực tế hơn là khoảng 4.5-5.0. Hôm nào bận nhất, hãy ôn thẻ 15 phút để không quên từ cũ.</p>
   <h2>Học hôm nay</h2><div class="panel">${dayPlanner()}</div>
   <h2>Sáu chặng</h2><ol class="plan">${PLAN.map(([m, a, b, name, todo, goal]) => `<li class="${p && p.week >= a && p.week <= b ? 'now' : ''}"><small>${m}, tuần ${a}-${b}</small><h3>${name}</h3><ul>${todo.map((x) => `<li>${x}</li>`).join('')}</ul><p><b>Mốc kiểm tra:</b> ${goal}</p></li>`).join('')}</ol>
-  <p class="soft">Web hiện có hơn 6.000 từ, 8 bài Reading và 6 phần Listening. Chặng 1-5 là phần cần cho 6.0-6.5, Chặng 6-9 học thêm nếu còn thời gian. Từ tháng 3, bạn cần thêm đề: xem <a href="#/de">link đề miễn phí chính thức</a> hoặc sách Cambridge IELTS.</p>`;
+  <p class="soft">Web hiện có hơn 6.000 từ, 12 bài Reading và 10 phần Listening. Chặng 1-5 là phần cần cho 6.0-6.5, Chặng 6-9 học thêm nếu còn thời gian. Từ tháng 3, bạn cần thêm đề: xem <a href="#/de">link đề miễn phí chính thức</a> hoặc sách Cambridge IELTS.</p>`;
   if (!p) $('#begin').onclick = () => { state.plan = { t: Date.now(), start: Date.now() }; save(); planPage(); };
 }
 const NAMES = { g: 'Ngữ pháp', v: 'Từ vựng', ...SKILL };
@@ -452,7 +452,7 @@ function practice(top, s, key, onDone, back) {
   ${listen ? `<div class="player"><button class="main" id="play" aria-label="Phát">${icon('play')}</button><button id="again" aria-label="Nghe lại câu vừa rồi">${icon('back')}</button>
     <div class="track"><div class="meter" aria-hidden="true"><i id="bar"></i></div><small id="pos"></small></div>
     <div class="seg" role="group" aria-label="Tốc độ đọc">${[[0.7, 'Chậm'], [0.85, 'Vừa'], [1, 'Như thi']].map(([v, l]) => `<button data-rate="${v}" aria-pressed="${v === 0.85}">${l}</button>`).join('')}</div></div>
-    <p class="soft">Đọc trước câu hỏi. Lúc này bạn nghe bao nhiêu lần cũng được. Lời thoại hiện ra sau khi chấm bài.</p>${questions}`
+    <p class="soft">Đọc trước câu hỏi. Lúc này bạn nghe bao nhiêu lần cũng được. Lời thoại hiện ra sau khi chấm bài.${s.src ? ` Bài dựa theo <a href="${s.src[1]}" target="_blank" rel="noopener">${esc(s.src[0])}</a>, đã viết lại thành bài giảng.` : ''}</p>${questions}`
     : `<div class="split"><div class="text pane" lang="en" tabindex="0" role="region" aria-label="Bài đọc"><div id="look"></div>${passage(s.p)}${s.src ? `\n\n<small lang="vi">Nguồn: <a href="${s.src[1]}" target="_blank" rel="noopener">${esc(s.src[0])}</a>. Đã rút gọn.</small>` : ''}</div><div>${questions}</div></div>`}`;
   if (listen) player(s.s);
   else if (s.open || !s.groups) enableLookup(); else $('#look').innerHTML = '<p class="soft" lang="vi">Chấm bài xong, bạn bấm được vào từng từ để tra nghĩa.</p>';
