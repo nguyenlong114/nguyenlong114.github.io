@@ -1,7 +1,7 @@
 // Đề bổ sung, web tự soạn theo khuôn IELTS. Cấu trúc giống exam.js.
 const letters = (s) => [...s].map((x) => [x, `Đoạn ${x}`]);
 export default [
-{ id: 'r5', k: 'R', t: 'The tea bag', min: 20, tip: 'Bài này dễ hơn các bài khác, giống Passage 1 trong đề thật. Câu TRUE, FALSE, NOT GIVEN đi theo thứ tự bài. FALSE là bài nói ngược lại. NOT GIVEN là bài không nói gì về ý đó.', p: `
+{ id: 'r5', k: 'R', part: 1, t: 'The tea bag', min: 20, tip: 'Bài này dễ hơn các bài khác, giống Passage 1 trong đề thật. Câu TRUE, FALSE, NOT GIVEN đi theo thứ tự bài. FALSE là bài nói ngược lại. NOT GIVEN là bài không nói gì về ý đó.', p: `
 A   Few everyday objects are as simple as the tea bag, and few have a history that is so uncertain. For centuries, people who wanted a cup of tea put loose leaves in a pot, added boiling water and then tried to keep the leaves out of their cups. Metal containers with small holes were sold for this purpose in the nineteenth century, but they were awkward to fill and unpleasant to clean. What was needed was something cheap that could be used once and thrown away.
 
 B   Two women from Milwaukee, in the United States, understood this early. In 1901 Roberta Lawson and Mary McLaren applied for a patent for what they called a tea leaf holder. They complained that making a whole pot for one person was wasteful, and that much of the tea went stale before anyone drank it. Their answer was a small bag of cotton mesh, which was open enough to let water pass through but close enough to hold the leaves. The patent was granted in 1903. The design was remarkably similar to the modern product, yet the two women never became famous, and little is known about how many of their bags were sold.
@@ -35,7 +35,7 @@ G   The latest arguments concern the environment. Many paper bags contain a smal
     ] },
   ] },
 
-{ id: 'r6', k: 'R', t: 'A bank for the world\'s crops', min: 20, tip: 'Dạng nối tiêu đề (matching headings): đọc câu đầu và câu cuối của đoạn trước, rồi mới chọn. Có hai tiêu đề thừa. Đừng chọn chỉ vì thấy trùng một từ.', p: `
+{ id: 'r6', k: 'R', part: 2, t: 'A bank for the world\'s crops', min: 20, tip: 'Dạng nối tiêu đề (matching headings): đọc câu đầu và câu cuối của đoạn trước, rồi mới chọn. Có hai tiêu đề thừa. Đừng chọn chỉ vì thấy trùng một từ.', p: `
 A   On the Norwegian island of Spitsbergen, about 1,300 kilometres from the North Pole, a narrow concrete entrance stands out from the side of a mountain. Behind it, a tunnel leads more than one hundred metres into the rock and ends in three large rooms. Nobody works there from day to day, and visitors are rarely allowed in. Yet the Svalbard Global Seed Vault, which opened in February 2008, contains something of enormous value: spare copies of the seeds on which the world's food depends.
 
 B   Seeds have been collected for a long time. There are more than 1,700 collections, or gene banks, around the world, and they protect old and unusual varieties that farmers no longer grow. These varieties matter because modern agriculture relies on a small number of highly productive plants. If a new disease attacks one of them, breeders must search for resistance elsewhere, often in a forgotten variety with poor harvests but useful genes. A plant which seems worthless today may be the one that saves a harvest in fifty years' time.
@@ -71,7 +71,7 @@ G   Not everyone is satisfied. Some critics argue that seeds in a freezer are fr
     ] },
   ] },
 
-{ id: 'r7', k: 'R', t: 'Otters, urchins and kelp', min: 20, tip: 'Câu "which paragraph contains" không theo thứ tự bài, nên làm sau cùng. Đánh dấu từ khóa của từng đoạn khi đọc lần đầu sẽ nhanh hơn.', p: `
+{ id: 'r7', k: 'R', part: 1, t: 'Otters, urchins and kelp', min: 20, tip: 'Câu "which paragraph contains" không theo thứ tự bài, nên làm sau cùng. Đánh dấu từ khóa của từng đoạn khi đọc lần đầu sẽ nhanh hơn.', p: `
 A   Kelp is a large brown seaweed that grows in cold, shallow water. Where conditions are good, it forms underwater forests as tall as a building, and some kinds can grow by half a metre in a day. Fish hide among the leaves, seals hunt there and the plants reduce the force of the waves before they reach the shore. In other places with the same water, the same light and the same kind of rock, there is almost no kelp at all, only bare stone covered with sea urchins, small round animals protected by sharp spines. For a long time, nobody could explain the contrast.
 
 B   An important clue came from the sea otter. This animal has no thick layer of fat to protect it from the cold, unlike seals and whales. Instead, it has the densest fur of any mammal, and it must eat about a quarter of its own weight every day in order to stay warm. Sea urchins are among its favourite foods. The otter brings them to the surface, lies on its back and often breaks open hard shells with a stone that it balances on its chest.
@@ -107,7 +107,7 @@ G   The lesson has practical value. Kelp forests shelter young fish which are la
     ] },
   ] },
 
-{ id: 'r8', k: 'R', t: 'Do open offices work?', min: 20, tip: 'Bài này giống Passage 3: nhiều ý kiến, nhiều lập luận. Với câu nối ý với người, hãy tìm tên người trước, rồi đọc kỹ câu ngay quanh tên đó.', p: `
+{ id: 'r8', k: 'R', part: 3, t: 'Do open offices work?', min: 20, tip: 'Bài này giống Passage 3: nhiều ý kiến, nhiều lập luận. Với câu nối ý với người, hãy tìm tên người trước, rồi đọc kỹ câu ngay quanh tên đó.', p: `
 A   The open-plan office was born with noble intentions. In the 1950s two German brothers, Eberhard and Wolfgang Schnelle, proposed removing the long corridors and closed doors that separated managers from clerks. Desks would be arranged in natural groups, divided by plants and low screens, so that information could move freely and nobody would seem more important than anybody else. The idea was admired around the world. As it spread, however, the plants tended to disappear and the desks moved closer together. Companies had noticed that people without walls take up much less space.
 
 B   Today the great majority of office workers in many countries share a large room, and the official reason is still communication. Take away the walls, the argument goes, and colleagues will talk, exchange ideas and solve problems together. For decades this was assumed more often than it was tested. The research that did exist relied mainly on questionnaires, and people are not very good at remembering how often they spoke to someone last week.

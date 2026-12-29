@@ -4,6 +4,8 @@ import d2 from './data2.js';
 import sets, { words as examText } from './exam.js';
 import moreSets from './exam2.js';
 import newestSets from './exam3.js';
+import partReading from './exam4.js';
+import partListening from './exam5.js';
 import starter from './vocab0.js';
 import vocab from './vocab.js';
 import topics from './vocab2.js';
@@ -19,11 +21,13 @@ import gaps3 from './gaps3.js';
 import gaps4 from './gaps4.js';
 import moreGrammar from './more1.js';
 import secondSets from './more2.js';
+import readingQuestions from './more3.js';
+import listeningQuestions from './more4.js';
 import { families as familyText, verbs as verbText, nouns as nounText } from './forms.js';
 
 const parse = (text) => text.trim().split('\n').map((l) => { const [en, vi, ex] = l.split('|'); return { en, vi, ex }; });
 // Câu hỏi thêm: "# tên" mở một phần, "> hướng dẫn :: danh sách chọn" mở một nhóm, còn lại mỗi dòng một câu.
-const optionsOf = (s) => (s ? [...s.trim()].map((c) => [c, `Đoạn ${c}`]) : undefined);
+const optionsOf = (s) => (!s ? undefined : s.includes(';') ? s.split(';').map((x) => [x.trim().split('.')[0], x.trim()]) : [...s.trim()].map((c) => [c, `Đoạn ${c}`]));
 const questionsOf = (text) => new Map(text.trim().split(/^# /m).filter(Boolean).map((part) => {
   const [id, ...lines] = part.trim().split('\n');
   let intro = ''; let options;
@@ -40,6 +44,7 @@ const questionsOf = (text) => new Map(text.trim().split(/^# /m).filter(Boolean).
 }));
 const grammar = questionsOf(moreGrammar);
 const second = questionsOf(secondSets);
+const byPart = questionsOf(readingQuestions + listeningQuestions);
 // q là bộ câu hỏi gốc, q2 là bộ thứ hai. Riêng ngữ pháp để chung 15 câu trong g.q, mỗi lần làm lấy 5.
 export const days = [...d1, ...d2].map((d, i) => ({ ...d, words: parse(d.v.w), g: { ...d.g, q: [...d.g.q, ...grammar.get(`${i + 1}`)] }, s: { ...d.s, q2: second.get(`${i + 1}`) } }));
 export const examWords = parse(examText);
@@ -53,7 +58,10 @@ export const packs = stages.flatMap((s) => s.packs);
 export const gaps = new Map();
 for (const l of [gaps1, gaps2, gaps3, gaps4].flatMap((t) => t.trim().split('\n'))) { const [en, text, wrong] = l.split('|'); gaps.set(en, [...(gaps.get(en) || []), { text, wrong: wrong.split(', ') }]); }
 // Câu hỏi của đề: [câu hỏi, đáp án, giải thích, danh sách chọn, hướng dẫn của nhóm]
-export const exams = [...sets, ...moreSets, ...newestSets].map((e) => (e.groups ? { ...e, q2: second.get(e.id), q: e.groups.flatMap((g) => g.q.map((x, n) => [...x, g.options, n ? '' : g.do])) } : e));
+export const exams = [
+  ...[...sets, ...moreSets, ...newestSets].map((e) => (e.groups ? { ...e, q2: second.get(e.id), q: e.groups.flatMap((g) => g.q.map((x, n) => [...x, g.options, n ? '' : g.do])) } : e)),
+  ...[...partReading, ...partListening].map((e) => ({ ...e, groups: [], q: byPart.get(e.id), q2: byPart.get(`${e.id}-2`) })),
+];
 
 const GAPS = [0, 1, 3, 7, 14, 30, 60]; // số ngày chờ trước lần ôn kế tiếp
 

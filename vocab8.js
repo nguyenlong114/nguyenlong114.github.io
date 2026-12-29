@@ -210,4 +210,46 @@ owl|cú mèo|an owl on a branch
 frog|con ếch|a small green frog
 carriage|toa tàu|the second carriage
 wheelchair|xe lăn|visitors in wheelchairs
+# Từ trong bài đọc 1
+cloudy|nhiều mây|a cloudy sky
+fourteenth|thứ mười bốn|the fourteenth century
+pendulum|con lắc|a clock with a pendulum
+carpenter|thợ mộc|a skilled carpenter
+quartz|thạch anh|a quartz watch
+alike|giống nhau|the two sisters look alike
+wasp|ong bắp cày|a wasp near the window
+horseback|lưng ngựa|travel on horseback
+rider|người cưỡi ngựa, người đi xe|a horse and its rider
+him|anh ấy, ông ấy (đứng sau động từ)|I know him well
+telegram|bức điện báo|send a telegram
+telegraph|máy điện báo, hệ thống điện báo|a telegraph line
+starve|chết đói, rất đói|animals may starve in winter
+traveller|khách đi đường, người du lịch|a tired traveller
+miner|thợ mỏ|a gold miner
+shopkeeper|chủ tiệm|a friendly shopkeeper
+bean|hạt đậu|a bag of coffee beans
+plaster|vữa, thạch cao|a wall covered with plaster
+corn|ngô, bắp|a field of corn
+canal|kênh đào|a boat on the canal
+# Từ trong bài đọc 2
+rainwater|nước mưa|collect rainwater
+footprint|dấu chân|a footprint in the mud
+slippery|trơn trượt|a slippery road
+millimetre|mi-li-mét|two millimetres thick
+millionth|một phần triệu, thứ một triệu|a millionth of a second
+phytoplankton|thực vật phù du, cây rất nhỏ trong biển|phytoplankton near the surface
+phosphorus|phốt pho|phosphorus in the soil
+zinc|kẽm|a small amount of zinc
+astonishing|đáng kinh ngạc|astonishing results
+patch|mảng, miếng vá|a patch of ice
+poisonous|có độc|a poisonous plant
+misuse|dùng sai mục đích|misuse public money
+sewing|việc may vá|a sewing machine
+fastener|khóa, đồ để cài lại|a metal fastener
+lying|đang nói dối, đang nằm|he is lying to you
+unsure|không chắc|unsure of the answer
+certainty|sự chắc chắn|say it with certainty
+violin|đàn vĩ cầm|play the violin
+violinist|người chơi vĩ cầm|a famous violinist
+beginner|người mới học|a class for beginners
 `;
