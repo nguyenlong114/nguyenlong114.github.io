@@ -153,6 +153,7 @@ const iconOf = (i, p) => (p === 's' ? days[i].s.k : p);
 const chip = (k) => `<span class="chip k-${k}">${icon(k)}</span>`;
 const stepper = (i, cur) => `<ol class="stepper">${PARTS.map(([p]) => `<li><a href="#/ngay/${i + 1}/${p}"${p === cur ? ' aria-current="step"' : ''}>${chip(iconOf(i, p))}<span><b>${kind(days[i], p)}</b><small>${done(i, p) ? 'Đã xong' : `${minutes(p)} phút`}</small></span>${ring(done(i, p) ? 1 : 0)}</a></li>`).join('')}</ol>`;
 
+const DRAGON = '<img class="dragon" src="rong.svg" alt="">';
 const STAGES = ['Câu cơ bản', 'Kể chuyện, so sánh', 'Số liệu, câu phức', 'Viết luận'];
 const plain = (t) => esc(t.replace(/\*/g, ''));
 function preview(i, p) {
@@ -177,12 +178,12 @@ function stats() {
   let streak = 0;
   while (state[dayKey(daysAgo(streak + (state[dayKey(new Date())] ? 0 : 1)))]) streak++;
   const past = Array.from({ length: 7 }, (_, n) => daysAgo(6 - n));
+  if (!words.length && !past.some((d) => state[dayKey(d)])) return '';
   return `<aside class="stats" aria-label="Tiến độ">
-    ${planPanel()}
-    <section class="panel"><h2>${streak ? `${streak} ngày liên tiếp` : 'Bắt đầu chuỗi ngày học'}</h2><ol class="week">${past.map((d) => { const on = state[dayKey(d)]; return `<li class="${on ? 'on' : ''}"><i></i>${d.toLocaleDateString('vi-VN', { weekday: 'narrow' })}<span class="sr">${on ? ' có học' : ' chưa học'}</span></li>`; }).join('')}</ol></section>
-    <section class="panel"><h2>Trí nhớ từ vựng</h2><div class="stack" aria-hidden="true"><i style="flex:${strong}" class="strong"></i><i style="flex:${learning}" class="learning"></i><i style="flex:${fresh}"></i></div>
+    <section><h2>${streak ? `${streak} ngày liên tiếp` : 'Bắt đầu chuỗi ngày học'}</h2><ol class="week">${past.map((d) => { const on = state[dayKey(d)]; return `<li class="${on ? 'on' : ''}"><i></i>${d.toLocaleDateString('vi-VN', { weekday: 'narrow' })}<span class="sr">${on ? ' có học' : ' chưa học'}</span></li>`; }).join('')}</ol></section>
+    <section><h2>Trí nhớ từ vựng</h2><div class="stack" aria-hidden="true"><i style="flex:${strong}" class="strong"></i><i style="flex:${learning}" class="learning"></i><i style="flex:${fresh}"></i></div>
       <dl class="legend"><div><dt class="strong">Nhớ lâu</dt><dd>${strong}</dd></div><div><dt class="learning">Đang học</dt><dd>${learning}</dd></div><div><dt>Chưa học</dt><dd>${fresh}</dd></div></dl></section>
-    <section class="panel"><h2>Thẻ cần ôn 7 ngày tới</h2>${cards.length ? `<ol class="bars">${week.map((x) => `<li><b>${x.count || ''}</b><i style="height:${Math.round((x.count / top) * 100)}%"></i><span>${x.name}</span></li>`).join('')}</ol>` : '<p class="soft">Học xong 10 từ đầu tiên, lịch ôn sẽ hiện ở đây.</p>'}</section>
+    <section><h2>Thẻ cần ôn 7 ngày tới</h2>${cards.length ? `<ol class="bars">${week.map((x) => `<li><b>${x.count || ''}</b><i style="height:${Math.round((x.count / top) * 100)}%"></i><span>${x.name}</span></li>`).join('')}</ol>` : '<p class="soft">Học xong 10 từ đầu tiên, lịch ôn sẽ hiện ở đây.</p>'}</section>
   </aside>`;
 }
 function home() {
@@ -194,21 +195,19 @@ function home() {
   const lesson = cur < 0 ? '' : `<a class="btn${n ? '' : ' main'}" href="#/ngay/${cur + 1}/${next}">${n ? 'Học bài mới luôn' : started ? 'Học tiếp' : 'Bắt đầu học'}</a>`;
   app.innerHTML = `<div class="dash">
   <section class="hero">
-    <div class="hero-main"><p class="soft">${cur < 0 ? 'Giai đoạn 1' : `Ngày ${cur + 1} trên ${days.length}`}</p>
-      <h1>${n ? `Ôn ${n} thẻ cũ trước khi học bài mới` : cur < 0 ? 'Bạn đã học xong 20 ngày lấy gốc' : `${next === 'v' ? '10 từ mới: ' : ''}${esc(partName(days[cur], next))}`}</h1>
+    <div class="hero-main"><h1>${n ? `Ôn ${n} thẻ cũ trước khi học bài mới` : cur < 0 ? 'Bạn đã học xong 20 ngày lấy gốc' : `${next === 'v' ? '10 từ mới: ' : ''}${esc(partName(days[cur], next))}`}</h1>
+      <p>${cur < 0 ? 'Bước tiếp theo: <a href="#/de">Luyện đề IELTS</a>.' : `Ngày ${cur + 1} trên ${days.length}, phần ${kind(days[cur], next)}, khoảng ${minutes(next)} phút.`}</p>
       <div class="row">${n ? '<a class="btn main" href="#/on-tap">Ôn tập</a>' : ''}${lesson}</div></div>
-    ${cur < 0 ? '<p class="hero-side">Bước tiếp theo: <a href="#/de">Luyện đề IELTS</a>.</p>' : `<div class="hero-side">${preview(cur, next)}</div>${stepper(cur, next)}`}
+    <div class="hero-side">${cur < 0 ? '' : `<div>${preview(cur, next)}</div>`}${DRAGON}</div>
+    ${cur < 0 ? '' : stepper(cur, next)}
   </section>
+  ${planPanel()}
   ${stats()}
-  <section class="road"><h2>Lộ trình 20 ngày lấy lại gốc</h2><p class="soft">Đây là phần nền, khoảng band 3-4. Thấy quá dễ? <a href="#/de">Sang Luyện đề IELTS</a>, độ khó 6.0-6.5.</p><div class="board">${STAGES.map((name, w) => {
-    const list = days.slice(w * 5, w * 5 + 5);
-    const total = list.reduce((sum, _, x) => sum + PARTS.filter(([p]) => done(w * 5 + x, p)).length, 0);
-    return `<div class="stage"><h3>${ring(total / 15)}${name}</h3><ol>${list.map((d, x) => {
-      const i = w * 5 + x;
-      const c = PARTS.filter(([p]) => done(i, p)).length;
-      return `<li><a href="#/ngay/${i + 1}" class="${i === cur ? 'now' : ''}${c === 3 ? ' full' : ''}"><small>Ngày ${i + 1}<span>${c}/3</span></small><b>${esc(d.g.t)}</b><span class="kinds">${PARTS.map(([p]) => `<i class="k-${iconOf(i, p)}${done(i, p) ? ' on' : ''}">${icon(iconOf(i, p))}</i>`).join('')}</span></a></li>`;
-    }).join('')}</ol></div>`;
-  }).join('')}</div></section></div>`;
+  <section class="road"><h2>Lộ trình 20 ngày lấy lại gốc</h2><p class="soft">Đây là phần nền, khoảng band 3-4. Thấy quá dễ? <a href="#/de">Sang Luyện đề IELTS</a>, độ khó 6.0-6.5.</p>${STAGES.map((name, w) => `<h3>${name}</h3><ol class="trail">${days.slice(w * 5, w * 5 + 5).map((d, x) => {
+    const i = w * 5 + x;
+    const c = PARTS.filter(([p]) => done(i, p)).length;
+    return `<li class="${i === cur ? 'now' : ''}${c === 3 ? ' full' : ''}"><a href="#/ngay/${i + 1}"><span class="node" style="--p:${Math.round((c / 3) * 100)}%"><span class="sr">Ngày </span>${i + 1}</span>${i === cur ? DRAGON : ''}<b>${esc(d.g.t)}</b><small class="k-${d.s.k}">${SKILL[d.s.k]}</small><span class="sr">, xong ${c} trên 3 phần</span></a></li>`;
+  }).join('')}</ol>`).join('')}</section></div>`;
 }
 function dayPage(i) {
   app.innerHTML = `<p class="crumb"><a href="#/">Hôm nay</a></p><h1>Ngày ${i + 1}</h1><p class="soft">Học lần lượt từ trái sang phải.</p>${stepper(i)}
@@ -217,8 +216,9 @@ function dayPage(i) {
 const examNote = (e) => e.words ? `${e.words.length} từ` : e.q ? `${e.q.length} câu, ${e.min} phút` : e.k === 'W' ? `${e.min} từ, ${e.limit} phút` : `${e.limit} phút`;
 const examRows = (list) => `<ol class="rows">${list.map((e) => { const d = done('x', e.id); return row(`#/de/${e.id}`, d ? 1 : 0, e.t, d?.score !== undefined && e.q ? `Đúng ${Math.round(d.score * e.q.length)}/${e.q.length}` : examNote(e)); }).join('')}</ol>`;
 function examList() {
+  app.className = 'wide';
   app.innerHTML = `<h1>Luyện đề IELTS Academic</h1><p>Bài đọc dài, đủ dạng câu hỏi và có đồng hồ như thi thật. Độ khó khoảng band 6.0-6.5.</p>
-  ${[['v', 'Từ vựng, nên học trước'], ['R', 'Reading'], ['L', 'Listening'], ['W', 'Writing'], ['S', 'Speaking']].map(([k, name]) => `<h2 class="withchip">${chip(k)}${name}</h2>${examRows(EXAM.filter((e) => e.k === k))}`).join('')}
+  ${[['v', 'Từ vựng, nên học trước'], ['R', 'Reading'], ['L', 'Listening'], ['W', 'Writing'], ['S', 'Speaking']].map(([k, name]) => `<section class="group"><h2 class="withchip">${chip(k)}${name}</h2>${examRows(EXAM.filter((e) => e.k === k))}</section>`).join('')}
   <h2>Đề miễn phí từ đơn vị tổ chức thi</h2><p>Các đề này có bản quyền, nên web chỉ dẫn link để bạn làm trên trang của họ.</p><ul>${OFFICIAL.map(outLink).join('')}</ul>
   <p class="soft">Câu hỏi trong web tự soạn theo khuôn IELTS, không phải đề thi chính thức. <a href="#/nguon">Nguồn và bản quyền</a></p>`;
 }
@@ -367,7 +367,7 @@ function stagesHtml() {
   return `<h2>Kho từ theo chặng</h2><p class="soft">Mỗi nhóm 20 từ. Chặng 1-5 là phần cần cho 6.0-6.5, Chặng 6-9 học thêm nếu còn thời gian.</p>${stages.map((s, n) => {
     const got = s.packs.filter((p) => done('t', p.id)).length;
     return `<details class="stage" ${s.packs.includes(next) ? 'open' : ''}><summary><b>Chặng ${n + 1}: ${s.t}</b><span class="soft">${s.packs.length * 20} từ, xong ${got}/${s.packs.length} nhóm</span><span class="meter" aria-hidden="true"><i style="width:${(got / s.packs.length) * 100}%"></i></span></summary>
-    ${stageSrc(s)}<ol class="rows">${s.packs.map((p) => row(`#/tu/${packs.indexOf(p) + 1}`, done('t', p.id) ? 1 : 0, p.t, '20 từ')).join('')}</ol></details>`;
+    ${stageSrc(s)}<ol class="rows">${s.packs.map((p) => row(`#/tu/${packs.indexOf(p) + 1}`, done('t', p.id) ? 1 : 0, p.t, '')).join('')}</ol></details>`;
   }).join('')}`;
 }
 function listPage(k) {
@@ -441,6 +441,7 @@ function wordsPage(top, words, onDone, pool = words) {
 }
 
 const skillPage = (i) => practice(head(i, 's'), itemOf(`${i}s`), `w:${i}`, (score) => { finish(i, 's', score === undefined ? {} : { score }); return nextLink(i, 's'); }, '#/');
+const passage = (p) => esc(p.trim()).split('\n').filter(Boolean).map((l) => { const m = l.match(/^([A-Z]) {2,}(.*)/); return m ? `<p class="para"><b>${m[1]}</b> ${m[2]}</p>` : `<p>${l}</p>`; }).join('');
 function practice(top, s, key, onDone, back) {
   if (s.k === 'W' || s.k === 'S') return producePage(top, s, key, onDone, back);
   const listen = s.k === 'L';
@@ -452,7 +453,7 @@ function practice(top, s, key, onDone, back) {
     <div class="track"><div class="meter" aria-hidden="true"><i id="bar"></i></div><small id="pos"></small></div>
     <div class="seg" role="group" aria-label="Tốc độ đọc">${[[0.7, 'Chậm'], [0.85, 'Vừa'], [1, 'Như thi']].map(([v, l]) => `<button data-rate="${v}" aria-pressed="${v === 0.85}">${l}</button>`).join('')}</div></div>
     <p class="soft">Đọc trước câu hỏi. Lúc này bạn nghe bao nhiêu lần cũng được. Lời thoại hiện ra sau khi chấm bài.</p>${questions}`
-    : `<div class="split"><div class="text pane" lang="en" tabindex="0" role="region" aria-label="Bài đọc"><div id="look"></div>${esc(s.p.trim())}${s.src ? `\n\n<small lang="vi">Nguồn: <a href="${s.src[1]}" target="_blank" rel="noopener">${esc(s.src[0])}</a>. Đã rút gọn.</small>` : ''}</div><div>${questions}</div></div>`}`;
+    : `<div class="split"><div class="text pane" lang="en" tabindex="0" role="region" aria-label="Bài đọc"><div id="look"></div>${passage(s.p)}${s.src ? `\n\n<small lang="vi">Nguồn: <a href="${s.src[1]}" target="_blank" rel="noopener">${esc(s.src[0])}</a>. Đã rút gọn.</small>` : ''}</div><div>${questions}</div></div>`}`;
   if (listen) player(s.s);
   else if (s.open || !s.groups) enableLookup(); else $('#look').innerHTML = '<p class="soft" lang="vi">Chấm bài xong, bạn bấm được vào từng từ để tra nghĩa.</p>';
   const start = () => {
