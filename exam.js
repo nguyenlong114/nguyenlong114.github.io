@@ -305,7 +305,7 @@ On the other hand, there are good reasons for asking students to pay. University
 
 In conclusion, although free university education is an attractive idea, I consider a system of fair loans to be both more affordable and more just. Governments should therefore focus on removing the barriers at the start of a course and not on removing the cost altogether.` },
 
-{ id: 's1', k: 'S', t: 'Bài thi nói đủ 3 phần', limit: 14, min: 200, task: `PART 1 (4-5 minutes)
+{ id: 's1', k: 'S', part: 4, t: 'Bài thi nói đủ 3 phần', limit: 14, min: 200, task: `PART 1 (4-5 minutes)
 1. Do you prefer to study in the morning or in the evening?
 2. How has the area where you live changed in recent years?
 3. What do you do when you need to relax?

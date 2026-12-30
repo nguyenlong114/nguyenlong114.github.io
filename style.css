@@ -201,5 +201,5 @@ mark { background: var(--red-bg); color: var(--red); border-radius: .3rem; paddi
 #grade textarea { min-height: 7rem; } #grades .tasks span { flex: 1; } #grades h2 { font-size: 1rem; margin-top: 1.4rem; }
 @media (max-width: 48rem) { #pop { bottom: 5.5rem; max-height: 50vh; } }
 #app:focus { outline: none; } /* chỉ nhận focus khi đổi trang, không phải ô bấm được */
-.note { list-style: none; margin: .6rem 0 0; padding: .5rem 0 0; border-top: 1px solid var(--line); font-size: .94rem; line-height: 1.5; } .note li { display: block; margin: .25rem 0; padding: 0; background: none; border: 0; }
+ul.note { list-style: none; margin: .6rem 0 0; padding: .5rem 0 0; border-top: 1px solid var(--line); font-size: .94rem; line-height: 1.5; } .note li { display: block; margin: .25rem 0; padding: 0; background: none; border: 0; }
 .note b, .words .note b { font-size: inherit; font-weight: 600; } .note i { font-style: normal; font-weight: 500; color: var(--accent); } .note s { opacity: .75; } .card .note { max-width: 32rem; margin: 1.2rem auto; text-align: left; } .card .note li { color: #d3dbff; } .card .note i { color: #fff; } .card .note s { opacity: 1; }

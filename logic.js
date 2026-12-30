@@ -6,6 +6,7 @@ import moreSets from './exam2.js';
 import newestSets from './exam3.js';
 import partReading from './exam4.js';
 import partListening from './exam5.js';
+import partSpeaking from './exam6.js';
 import starter from './vocab0.js';
 import vocab from './vocab.js';
 import topics from './vocab2.js';
@@ -62,6 +63,7 @@ for (const l of [gaps1, gaps2, gaps3, gaps4].flatMap((t) => t.trim().split('\n')
 export const exams = [
   ...[...sets, ...moreSets, ...newestSets].map((e) => (e.groups ? { ...e, q2: second.get(e.id), q: e.groups.flatMap((g) => g.q.map((x, n) => [...x, g.options, n ? '' : g.do])) } : e)),
   ...[...partReading, ...partListening].map((e) => ({ ...e, groups: [], q: byPart.get(e.id), q2: byPart.get(`${e.id}-2`) })),
+  ...partSpeaking,
 ];
 
 const GAPS = [0, 1, 3, 7, 14, 30, 60]; // số ngày chờ trước lần ôn kế tiếp

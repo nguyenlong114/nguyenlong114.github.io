@@ -106,4 +106,14 @@ for (const [en, rows] of notes) {
   for (const r of rows) assert(r[0] === 'x' ? r.length === 4 && r[1] !== r[2] : '=+'.includes(r[0]) && r[1].split('*').length % 2, `lưu ý sai mẫu: ${en}: ${r}`);
 }
 assert(notes.size >= 300);
+// Speaking: mỗi phần 12 bài, bài mẫu trả lời đủ câu, Part 2 nói vừa 1-2 phút.
+const speaking = exams.filter((e) => e.k === 'S' && e.id !== 's1');
+for (const p of [1, 2, 3]) assert.equal(speaking.filter((e) => e.part === p).length, 12);
+for (const e of speaking) {
+  const n = (s) => (s.match(/^\d\. /gm) || []).length;
+  assert.equal(n(e.sample), n(e.task), `${e.id}: thiếu câu trả lời mẫu`);
+  if (e.part === 2) assert(e.sample.split(/\s+/).length <= 260, `${e.id}: bài mẫu quá dài`);
+  for (const l of e.tip.split('\n').filter((x) => x.startsWith('> '))) assert(l.split(' = ').length === 2, `${e.id}: ${l}`);
+}
+assert.equal(new Set(exams.map((e) => e.id)).size, exams.length);
 console.log('Tất cả đều đạt');
