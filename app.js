@@ -6,7 +6,7 @@ const app = $('#app');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const shuffle = (a) => a.map((v) => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
 const SKILL = { R: 'Reading', L: 'Listening', W: 'Writing', S: 'Speaking' };
-const PASS = 0.8;
+const PASS = 0.7;
 const ICONS = {
   home: 'M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3z', cards: 'M3 9a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM8 3h11a2 2 0 0 1 2 2v12',
   grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z', plan: 'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4', target: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01', user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
@@ -100,7 +100,7 @@ function field([q, a, , options, intro, unsure], i) {
   const opts = Array.isArray(a) ? shuffle(a).map((x) => [x, x]) : TFN;
   const body = options ? `<select name="q${i}" aria-label="Câu trả lời ${i + 1}" required><option value="">Chọn đáp án</option>${options.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select>`
     : a[0] === '=' && !Array.isArray(a)
-    ? `<input type="text" name="q${i}" aria-label="Câu trả lời ${i + 1}" autocomplete="off" autocapitalize="off" spellcheck="false" required>`
+    ? `<input type="text" ${a.split('|')[0].split(' ').length > 3 ? 'class="long" ' : ''}name="q${i}" aria-label="Câu trả lời ${i + 1}" autocomplete="off" autocapitalize="off" spellcheck="false" required>`
     : opts.map(([v, l], n) => `<label class="opt"><input class="sr" type="radio" name="q${i}" value="${esc(v)}" required><span class="key" aria-hidden="true">${'ABCD'[n]}</span><span>${esc(l)}</span></label>`).join('') + (unsure ? `<label class="opt"><input class="sr" type="radio" name="q${i}" value="?"><span class="key" aria-hidden="true">?</span><span>Tôi không chắc</span></label>` : '');
   return `${intro ? `<p class="do">${esc(intro)}</p>` : ''}<fieldset><legend><span class="num">${i + 1}.</span> ${esc(q)}</legend><div>${body}</div></fieldset>`;
 }
@@ -141,7 +141,7 @@ function nextLink(i, part) {
 }
 
 /* ---------- Các trang ---------- */
-const PARTS = [['g', 'Ngữ pháp', 15], ['v', '10 từ mới', 10], ['s', '', 20]];
+const PARTS = [['g', 'Ngữ pháp', 20], ['v', '10 từ mới', 10], ['s', '', 20]];
 const partName = (d, p) => p === 'g' ? d.g.t : p === 'v' ? d.v.t : d.s.t;
 const kind = (d, p) => p === 's' ? SKILL[d.s.k] : PARTS.find((x) => x[0] === p)[1];
 
@@ -406,17 +406,19 @@ function rich(text) {
 function grammarPage(i) {
   const { g } = days[i];
   app.className = 'wide';
-  app.innerHTML = `${head(i, 'g')}<div class="withrail"><article>${rich(g.h)}<h2>Kiểm tra nhanh</h2><p class="soft">Đúng từ 4 trên 5 câu là qua bài. Câu sai sẽ quay lại trong phần Ôn tập. Mỗi lần làm lại là 5 câu khác.</p><div id="quiz"></div></article><aside class="rail"><p>Trong bài này</p></aside></div>`;
+  app.innerHTML = `${head(i, 'g')}<div class="withrail"><article>${rich(g.h)}<h2>Kiểm tra nhanh</h2><p class="soft">Bài này có ${g.q.length} câu, chia ${g.q.length / 10} lượt, mỗi lượt 10 câu khác nhau. Đúng từ 7 trên 10 câu là qua bài, nhưng nên làm đủ các lượt. Câu sai sẽ quay lại trong phần Ôn tập. Câu nào chưa biết viết thì gõ dấu ? rồi xem đáp án.</p><p><b id="turn"></b></p><div id="quiz"></div></article><aside class="rail"><p>Trong bài này</p></aside></div>`;
   app.querySelectorAll('article h2').forEach((h) => {
     const b = Object.assign(document.createElement('button'), { textContent: h.textContent });
     b.onclick = () => h.scrollIntoView();
     $('.rail').append(b);
   });
-  const sets = g.q.length / 5;
+  const sets = g.q.length / 10;
   const start = () => {
     const seen = done(i, 'g');
-    const first = turnOf(`${i}g`, sets, seen) * 5;
-    const ids = shuffle([0, 1, 2, 3, 4].map((n) => first + n));
+    const turn = turnOf(`${i}g`, sets, seen);
+    $('#turn').textContent = `Lượt ${turn + 1} trên ${sets}`;
+    // Lấy cách quãng để lượt nào cũng đủ các dạng, từ dễ đến khó.
+    const ids = Array.from({ length: 10 }, (_, n) => turn + n * sets);
     quiz($('#quiz'), ids.map((n) => g.q[n]), (res, score, out) => {
       res.forEach((ok, at) => { const n = ids[at]; const k = `c:q:${i}:${n}`; if (!ok) put(k, grade(state[k], false)); mark(`${i}g:${n}`, ok); });
       nextTurn(`${i}g`, sets, seen);

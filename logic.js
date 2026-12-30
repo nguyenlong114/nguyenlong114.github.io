@@ -21,6 +21,8 @@ import gaps2 from './gaps2.js';
 import gaps3 from './gaps3.js';
 import gaps4 from './gaps4.js';
 import moreGrammar from './more1.js';
+import gram1 from './gram1.js';
+import gram2 from './gram2.js';
 import secondSets from './more2.js';
 import readingQuestions from './more3.js';
 import listeningQuestions from './more4.js';
@@ -48,8 +50,24 @@ const questionsOf = (text) => new Map(text.trim().split(/^# /m).filter(Boolean).
 const grammar = questionsOf(moreGrammar);
 const second = questionsOf(secondSets);
 const byPart = questionsOf(readingQuestions + listeningQuestions);
-// q là bộ câu hỏi gốc, q2 là bộ thứ hai. Riêng ngữ pháp để chung 15 câu trong g.q, mỗi lần làm lấy 5.
-export const days = [...d1, ...d2].map((d, i) => ({ ...d, words: parse(d.v.w), g: { ...d.g, q: [...d.g.q, ...grammar.get(`${i + 1}`)] }, s: { ...d.s, q2: second.get(`${i + 1}`) } }));
+// q là bộ câu hỏi gốc, q2 là bộ thứ hai. Riêng ngữ pháp để chung 50 câu trong g.q, mỗi lần làm lấy 10.
+// Câu ngữ pháp 16-50: S sắp xếp, X sửa câu sai, V viết lại, D dịch. Dòng không có chữ đầu là trắc nghiệm hoặc điền từ.
+const ASK = { X: 'Sửa câu sai: ', V: 'Viết lại: ', D: 'Dịch sang tiếng Anh: ' };
+function gramLine(l) {
+  const [, type, rest] = l.match(/^(?:([SXVD]):)?(.+)$/);
+  const p = rest.split('|');
+  if (type === 'S') {
+    const words = p[0].split('/')[0].split(' ');
+    return [`Sắp xếp thành câu đúng: ${[...words.filter((_, i) => i % 2), ...words.filter((_, i) => i % 2 === 0).reverse()].join(' / ')}. Nghĩa: ${p[1]}`, `=${p[0].replaceAll('/', '|')}`, `Nghĩa: ${p[1]}`];
+  }
+  if (type) return [ASK[type] + p[0], `=${p[1].replaceAll('/', '|')}`, p[2]];
+  if (p[1][0] === '=') return [p[0], p[1].replaceAll('/', '|'), p[2]];
+  // "Phần nào sai?": đáp án là chính đoạn chữ sau (A), (B), (C), vì các lựa chọn được xáo trộn.
+  const parts = Object.fromEntries([...p[0].matchAll(/\(([A-D])\) ([^("]+)/g)].map((m) => [m[1], m[2].trim().replace(/[.,?]$/, '')]));
+  return parts.A ? [p[0].replace(/\([A-D]\) /g, ''), p.slice(1, 4).map((x) => parts[x]), p[4]] : [p[0], p.slice(1, 4), p[4]];
+}
+const drills = new Map((gram1 + gram2).trim().split(/^# /m).slice(1).map((b) => { const [n, ...ls] = b.trim().split('\n'); return [n, ls.map(gramLine)]; }));
+export const days = [...d1, ...d2].map((d, i) => ({ ...d, words: parse(d.v.w), g: { ...d.g, q: [...d.g.q, ...grammar.get(`${i + 1}`), ...drills.get(`${i + 1}`)] }, s: { ...d.s, q2: second.get(`${i + 1}`) } }));
 export const examWords = parse(examText);
 // [tên chặng, danh sách từ, id của nhóm đầu, nguồn nếu lấy từ nơi khác]. Tiến độ lưu theo id: không đổi id cũ, chặng mới lấy id chưa dùng.
 export const stages = [
@@ -83,9 +101,11 @@ export function grade(card, ok, now = Date.now()) {
 
 export const norm = (s) => s.toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?£$]+$|^[£$]+/g, '').replace(/\s+/g, ' ').trim();
 
+// I'm và I am, don't và do not là như nhau. Dấu câu giữa câu cũng bỏ qua.
+const full = (s) => norm(s).replace(/[.,;!?]+(?=\s|$)/g, '').replace(/\bwon't\b/g, 'will not').replace(/\bcan't\b|\bcannot\b/g, 'can not').replace(/n't\b/g, ' not').replace(/\bi'm\b/g, 'i am').replace(/'re\b/g, ' are').replace(/'ve\b/g, ' have').replace(/'ll\b/g, ' will').replace(/\b(it|he|she|that|there|what|where|who|how)'s\b/g, '$1 is');
 export function isRight(answer, given) {
   if (Array.isArray(answer)) return given === answer[0];
-  if (answer[0] === '=') return answer.slice(1).split('|').some((a) => norm(a) === norm(given));
+  if (answer[0] === '=') return answer.slice(1).split('|').some((a) => full(a) === full(given));
   return given === answer.replace(/^@/, '');
 }
 

@@ -16,7 +16,14 @@ days.forEach((d, i) => {
     assert(!seen.has(w.en), `trùng từ ${w.en}`);
     seen.add(w.en);
   }
-  assert.equal(d.g.q.length, 15, at);
+  assert.equal(d.g.q.length, 50, at);
+  assert.equal(new Set(d.g.q.map((q) => `${q[0]}${q[1]}`)).size, 50, `${at}: trùng câu`);
+  for (const [q, a, why] of d.g.q) {
+    assert(q && why, `${at}: ${q}`);
+    if (Array.isArray(a)) assert(a.length === 3 && new Set(a).size === 3 && a.every(Boolean), `${at}: ${q}`);
+    // Chép lại câu sai thì không được tính đúng.
+    else for (const x of a.slice(1).split('|')) { assert(isRight(a, x) && !isRight(a, q.replace(/^Sửa câu sai: | \(.*\)$/g, '')), `${at}: ${q}`); }
+  }
   for (const q of [...d.g.q, ...(d.s.q || []), ...(d.s.q2 || [])]) {
     assert.equal(q.length, 3, `${at}: ${q[0]}`);
     const a = q[1];
