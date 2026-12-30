@@ -122,6 +122,7 @@ table { border-collapse: collapse; width: 100%; white-space: normal; } th, td { 
 .pane > p { margin: 0 0 1.1rem; max-width: 68ch; } .para { position: relative; padding-left: 2rem; } .para > b { position: absolute; left: 0; font: 700 1.05rem/1.85 var(--ui); color: var(--flame); }
 .words { list-style: none; padding: 0; margin: 1.2rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: .7rem; }
 .words li { display: flex; gap: .9rem; padding: .95rem 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; }
+.lv { padding: .1rem .45rem; border: 1px solid var(--line); border-radius: .4rem; color: var(--accent); font-size: .8rem; font-weight: 600; white-space: nowrap; vertical-align: middle; letter-spacing: 0; }
 .words b { font-weight: 600; font-size: 1.15rem; } .words p { margin: .1rem 0; } .words .soft { font-size: .94rem; }
 .say { flex: none; width: 2.75rem; padding: 0; border-radius: 50%; color: #ffd166; align-self: start; }
 

@@ -1,4 +1,4 @@
-import { days, exams, examWords, packs, stages, gaps, notes, byWord, dict, families, formPages, formQuestion, formsText, related, lookup, sentences, blanks, sameWord, compareText, parseGrade, dueAfter, grade, isRight, norm, merge } from './logic.js';
+import { days, exams, examWords, packs, stages, gaps, notes, byWord, dict, families, formPages, formQuestion, formsText, synGroups, synWrong, synBlank, related, lookup, sentences, blanks, sameWord, compareText, parseGrade, dueAfter, grade, isRight, norm, merge } from './logic.js';
 import * as cloud from './sync.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -246,7 +246,7 @@ function sourcesPage() {
   const by = '<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>';
   const list = (name, url, n, change) => `<li><a href="${url}" target="_blank" rel="noopener">${name}</a>, tác giả Charles Browne, Brent Culligan và Joseph Phillips. Giấy phép ${by}. Web lấy ${n} từ chưa có, ${change}đổi sang chính tả Anh, tự thêm nghĩa tiếng Việt và cụm từ. Phần đã chỉnh này cũng theo giấy phép ${by}.</li>`;
   app.innerHTML = `<h1>Nguồn và bản quyền</h1><p>Web chỉ chép nội dung từ nơi cho phép dùng lại. Phần không ghi nguồn ở đây do web tự soạn.</p>
-  <h2>Từ vựng</h2><ul>${list('New General Service List (NGSL) 1.2', 'https://www.newgeneralservicelist.com/new-general-service-list', 800, '')}${list('New Academic Word List (NAWL) 1.2', 'https://www.newgeneralservicelist.com/new-academic-word-list', 380, 'bỏ thuật ngữ hẹp, ')}</ul>
+  <h2>Từ vựng</h2><ul>${list('New General Service List (NGSL) 1.2', 'https://www.newgeneralservicelist.com/new-general-service-list', 800, '')}${list('New Academic Word List (NAWL) 1.2', 'https://www.newgeneralservicelist.com/new-academic-word-list', 380, 'bỏ thuật ngữ hẹp, ')}<li>Cấp độ A1-B2 của từ gần nghĩa: <span lang="en">The CEFR-J Wordlist Version 1.5</span>, Yukio Tono, <span lang="en">Tokyo University of Foreign Studies</span>, lấy từ <a href="http://www.cefr-j.org/download.html" target="_blank" rel="noopener">cefr-j.org</a>.</li><li>Cấp độ C1-C2 của từ gần nghĩa: <a href="https://github.com/openlanguageprofiles/olp-en-cefrj" target="_blank" rel="noopener">Octanove Vocabulary Profile C1/C2</a>, <span lang="en">Octanove Labs</span>. Giấy phép ${by}. Web chỉ lấy cấp độ, tự chọn từ và tự soạn nghĩa, câu ví dụ, ghi chú. Tệp từ gần nghĩa cũng theo giấy phép ${by}.</li></ul>
   <h2>Bài đọc và bài nghe</h2><p>Bài của cơ quan chính phủ Mỹ, nhìn chung không có bản quyền tại Mỹ. Web đã rút gọn và chỉnh nhẹ câu chữ. Câu hỏi và lời giải do web tự soạn.</p><ul>${exams.filter((e) => e.src).map((e) => outLink(e.src)).join('')}</ul>
   <p class="soft">Quy định dùng lại: <a href="https://www.nps.gov/aboutus/disclaimer.htm" target="_blank" rel="noopener">National Park Service</a>, <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/" target="_blank" rel="noopener">NASA</a>, <a href="https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications" target="_blank" rel="noopener">NIST</a>, <a href="https://oceanservice.noaa.gov/disclaimer.html" target="_blank" rel="noopener">NOAA</a>.</p>
   <h2>Bài Speaking</h2><p>Câu hỏi và bài mẫu do web tự soạn. Cấu trúc phần thi theo <a href="https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-speaking" target="_blank" rel="noopener">IELTS.org</a>, độ khó dựa theo <a href="https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-speaking-band-descriptors.pdf" target="_blank" rel="noopener">bảng tiêu chí chấm nói</a>. Chủ đề chọn từ các nhóm chủ đề quen thuộc mà <a href="https://ielts.idp.com/bangladesh/about/news-and-articles/article-ielts-speaking-topics" target="_blank" rel="noopener">IDP</a> và <a href="https://www.ieltsliz.com/ielts-speaking-topics" target="_blank" rel="noopener">IELTS Liz</a> nhắc tới. IELTS không công bố trước đề nói, nên đây không phải đề dự đoán.</p>
@@ -387,7 +387,7 @@ function stagesHtml() {
 function listPage(k) {
   const [a, b] = tally(k);
   app.innerHTML = `<div class="title">${chip(k)}<div><h1>${NAMES[k]}</h1><p class="soft">Đã xong ${a} trên ${b} bài</p></div></div><div class="meter" aria-hidden="true"><i style="width:${(a / b) * 100}%"></i></div>
-  ${k === 'v' ? `${stagesHtml()}${formsHtml()}<h2>Từ trong 20 bài nền</h2>` : ''}
+  ${k === 'v' ? `${stagesHtml()}${formsHtml()}${synHtml()}<h2>Từ trong 20 bài nền</h2>` : ''}
   <ol class="rows">${lessons(k).map((i) => row(`#/ngay/${i + 1}/${partOf(k)}`, done(i, partOf(k)) ? 1 : 0, partName(days[i], partOf(k)), `Ngày ${i + 1}`)).join('')}</ol>
   <h2>Theo khuôn đề thi</h2>${k === 'g' ? '<p class="soft">IELTS không có bài thi ngữ pháp riêng. Ngữ pháp được chấm trong Writing và Speaking.</p>' : examsHtml(k)}${k === 'L' ? dictationHtml() : k === 'W' || k === 'S' ? gradesHtml(k) : ''}`;
 }
@@ -790,6 +790,35 @@ function formPage(page) {
   });
 }
 
+/* ---------- Từ gần nghĩa ---------- */
+const SYN = { a: 'Tính từ', v: 'Động từ', n: 'Danh từ', r: 'Trạng từ, từ nối' };
+const level = (lv) => `<span class="lv">${lv.replace('~', '≈ ')}</span>`;
+const synHtml = () => `<h2>Từ gần nghĩa để paraphrase</h2><p class="soft">Đổi một từ hay bị lặp sang từ khác, ví dụ <span lang="en">interesting</span> thành <span lang="en">engaging</span>. Mỗi từ có ghi cấp độ từ A1 đến C2.</p>
+  ${Object.entries(SYN).map(([kind, name]) => {
+    const list = synGroups.filter((g) => g.kind === kind);
+    const got = list.filter((g) => done('y', g.id)).length;
+    return `<details class="stage"><summary><b>${name}</b><span class="soft">${list.reduce((n, g) => n + g.words.length, 0)} cách thay, xong ${got}/${list.length} nhóm</span><span class="meter" aria-hidden="true"><i style="width:${(got / list.length) * 100}%"></i></span></summary>
+    <ol class="rows">${list.map((g) => row(`#/gan-nghia/${g.id}`, done('y', g.id) ? 1 : 0, g.base, g.vi)).join('')}</ol></details>`;
+  }).join('')}`;
+function synPage(g) {
+  app.innerHTML = `<p class="crumb"><a href="#/muc/v">Từ vựng</a> <span class="soft">/ Từ gần nghĩa, ${SYN[g.kind].toLowerCase()}</span></p><h1><span lang="en">${esc(g.base)}</span> ${level(g.lv)}</h1><p>Nghĩa: ${esc(g.vi)}. Các từ dưới đây gần nghĩa, không giống hệt nhau. Đọc câu ví dụ và dòng Khi dùng trước khi thay.</p>
+  <ul class="words">${g.words.map((w, n) => `<li><button class="say" data-n="${n}" aria-label="Nghe ${esc(w.en)}">${icon('sound')}</button><div><b class="en" lang="en">${esc(w.en)}</b> ${level(w.lv)}<p>${esc(w.vi)}</p><p class="soft" lang="en">${esc(w.ex)}</p>${w.use ? `<p class="soft">Khi dùng: ${esc(w.use)}</p>` : ''}</div></li>`).join('')}</ul>
+  <p class="soft">Xếp từ dễ đến khó. Cấp độ tính theo từ, không theo từng nghĩa. Dấu ≈ là web tự ước lượng. <a href="#/nguon">Xem nguồn</a></p>
+  <h2>Kiểm tra ${g.words.length} câu</h2><p class="soft">Chấm xong, các từ này vào lịch ôn: từ sai ôn lại hôm nay, từ đúng ôn vào ngày mai.</p><div id="quiz"></div>`;
+  app.querySelectorAll('.say').forEach((b) => { b.onclick = () => { const w = g.words[b.dataset.n]; speak([['A', w.en], ['A', w.ex]]); }; });
+  const start = () => {
+    const order = shuffle(g.words);
+    const wrong = shuffle(synWrong(g));
+    quiz($('#quiz'), order.map((w, n) => [`Từ nào gần nghĩa với "${g.base}" và điền được vào câu: ${synBlank(w)}`, [w.en, wrong[n * 2], wrong[n * 2 + 1]], `${w.en}: ${w.vi}. ${w.ex}`, null, '', true]), (res, score, out) => {
+      res.forEach((ok, n) => { const k = `c:w:${order[n].en}`; if (!ok || !state[k]) put(k, grade(state[k], ok)); });
+      finish('y', g.id, { score });
+      const next = synGroups[synGroups.indexOf(g) + 1];
+      $('.row', out).insertAdjacentHTML('beforeend', next ? `<a class="btn main" href="#/gan-nghia/${next.id}">Nhóm tiếp theo</a>` : '<a class="btn main" href="#/muc/v">Về Từ vựng</a>');
+    }, start);
+  };
+  start();
+}
+
 /* ---------- Sổ lỗi sai ---------- */
 // Khóa của câu hỏi: "r1:5" (đề), "3s:2" (kỹ năng ngày 4), "3g:1" (ngữ pháp ngày 4), "f:decide", "i:go:2".
 const allOf = (x) => x.q && [...x.q, ...(x.q2 || [])];
@@ -946,6 +975,7 @@ function route() {
   else if (page === 'nguon') sourcesPage();
   else if (page === 'so-loi') { if (n) errorPage(n); else errorsPage(); }
   else if (page === 'ho-tu' && formPages.some((p) => p.id === n)) formPage(formPages.find((p) => p.id === n));
+  else if (page === 'gan-nghia' && synGroups.some((g) => g.id === n)) synPage(synGroups.find((g) => g.id === n));
   else if (page === 'chep' && !n) app.innerHTML = dictationHtml('h1');
   else if (page === 'chep' && dictations.some((x) => x.id === n)) dictationPage(dictations.find((x) => x.id === n));
   else if (page === 'tu' && packs[i]) packPage(i);
@@ -953,7 +983,7 @@ function route() {
   else if (page === 'muc' && (SKILL[n] || n === 'g' || n === 'v')) listPage(n);
   else if (page === 'ngay' && days[i]) ({ g: grammarPage, v: vocabPage, s: skillPage }[part] || dayPage)(i);
   else home();
-  const active = page === 'tu' || page === 'ho-tu' ? '#/muc/v' : page === 'chep' ? '#/chep' : page === 'so-loi' ? '#/so-loi' : page === 'ke-hoach' ? '#/ke-hoach' : page === 'muc' ? (n ? `#/muc/${n}` : '#/muc') : page === 'on-tap' || page === 'tai-khoan' || page === 'de' ? `#/${page}` : '#/';
+  const active = page === 'tu' || page === 'ho-tu' || page === 'gan-nghia' ? '#/muc/v' : page === 'chep' ? '#/chep' : page === 'so-loi' ? '#/so-loi' : page === 'ke-hoach' ? '#/ke-hoach' : page === 'muc' ? (n ? `#/muc/${n}` : '#/muc') : page === 'on-tap' || page === 'tai-khoan' || page === 'de' ? `#/${page}` : '#/';
   document.querySelectorAll('nav a').forEach((a) => { if (a.getAttribute('href') === active || (page === 'muc' && a.classList.contains('only-phone'))) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   document.title = `${$('h1')?.textContent || 'Bài học'} | IELTS mỗi ngày`;
   scrollTo(0, 0);
@@ -969,7 +999,7 @@ async function onUser() {
   lastUser = id;
   if (id) await syncNow();
   // Chỉ vẽ lại trang không có bài đang làm dở.
-  if (!/^#\/(ngay|on-tap|tu|ho-tu|chep|so-loi\/|de\/)/.test(location.hash)) route();
+  if (!/^#\/(ngay|on-tap|tu|ho-tu|gan-nghia|chep|so-loi\/|de\/)/.test(location.hash)) route();
 }
 cloud.init(onUser).then(onUser).catch((e) => { console.error(e); toast('Không kết nối được máy chủ đồng bộ. Bạn vẫn học bình thường.'); });
 document.addEventListener('visibilitychange', () => { if (cloud.user) syncNow(); });

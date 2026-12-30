@@ -25,6 +25,7 @@ import secondSets from './more2.js';
 import readingQuestions from './more3.js';
 import listeningQuestions from './more4.js';
 import noteText from './notes.js';
+import synText from './syn.js';
 import { families as familyText, verbs as verbText, nouns as nounText } from './forms.js';
 
 const parse = (text) => text.trim().split('\n').map((l) => { const [en, vi, ex] = l.split('|'); return { en, vi, ex }; });
@@ -136,10 +137,24 @@ export function formQuestion(key, typed) {
   return [ask, typed ? `=${right.join('|')}` : [right[0], ...[...new Set(regular)].filter((w) => !right.includes(w)).slice(0, 2)], `${formsText(x)}. Nghĩa: ${x.vi}.`];
 }
 
+/* ---------- Từ gần nghĩa ---------- */
+export const synGroups = synText.trim().split(/^# /m).slice(1).map((block) => {
+  const [head, ...rows] = block.trim().split('\n');
+  const [base, kind, lv, vi, near] = head.split('|');
+  return { id: base.replaceAll(' ', '-'), base, kind, lv, vi, near: near ? near.split(', ') : [], words: rows.map((r) => { const [en, level, mean, ex, use] = r.split('|'); return { en, lv: level, vi: mean, ex, use }; }) };
+});
+// Từ làm đáp án sai: cùng loại, khác nghĩa.
+export function synWrong(g) {
+  const own = [g.base, ...g.words.map((w) => w.en)];
+  return synGroups.filter((o) => o !== g && o.kind === g.kind && !g.near.includes(o.base) && !o.near.includes(g.base)).flatMap((o) => o.words.map((w) => w.en)).filter((w) => !own.includes(w));
+}
+export const synBlank = (w) => w.ex.replace(new RegExp(`\\b${w.en}\\b`, 'i'), '______');
+
 /* ---------- Tra từ ---------- */
 export const byWord = new Map([...days.flatMap((d) => d.words), ...examWords, ...packs.flatMap((p) => p.words)].map((w) => [w.en, w]));
 export const dict = new Map(byWord);
 for (const f of families) for (const x of f.forms) if (!dict.has(x.en)) dict.set(x.en, { en: x.en, vi: `${x.vi} (${x.pos})`, ex: x.en === f.answer ? f.sentence.replace(/\*/g, '') : '' });
+for (const w of synGroups.flatMap((g) => g.words)) if (!dict.has(w.en)) dict.set(w.en, w);
 for (const x of irregulars) if (!dict.has(x.base)) dict.set(x.base, { en: x.base, vi: x.vi, ex: '' });
 // Từ ngữ pháp và từ ghép chỉ cần để tra, không cần thẻ học riêng.
 const EXTRA = `a|một (mạo từ)|a book

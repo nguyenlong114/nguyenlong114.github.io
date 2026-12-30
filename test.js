@@ -1,5 +1,5 @@
 import assert from 'node:assert';
-import { days, exams, examWords, packs, stages, gaps, families, formPages, formQuestion, lookup, sentences, blanks, compareText, parseGrade, notes, dict, grade, dueAfter, isRight, merge } from './logic.js';
+import { days, exams, examWords, packs, stages, gaps, families, formPages, formQuestion, lookup, sentences, blanks, compareText, parseGrade, notes, synGroups, synWrong, synBlank, dict, grade, dueAfter, isRight, merge } from './logic.js';
 
 assert.equal(days.length, 20);
 // Đáp án điền từ phải có nguyên văn trong bài (ít nhất một cách viết).
@@ -106,6 +106,16 @@ for (const [en, rows] of notes) {
   for (const r of rows) assert(r[0] === 'x' ? r.length === 4 && r[1] !== r[2] : '=+'.includes(r[0]) && r[1].split('*').length % 2, `lưu ý sai mẫu: ${en}: ${r}`);
 }
 assert(notes.size >= 300);
+// Từ gần nghĩa: câu ví dụ có đúng một chỗ trống, đủ đáp án sai cùng loại.
+const bases = new Set(synGroups.map((g) => g.base));
+assert(synGroups.length >= 90 && bases.size === synGroups.length);
+for (const g of synGroups) {
+  assert(g.words.length >= 2 && g.vi && 'avnr'.includes(g.kind) && g.near.every((x) => bases.has(x)), g.base);
+  assert.equal(new Set([g.base, ...g.words.map((w) => w.en)]).size, g.words.length + 1, g.base);
+  assert(synWrong(g).length >= 2 * g.words.length, `${g.base}: thiếu đáp án sai`);
+  for (const w of [g, ...g.words]) assert(/^~?[ABC][12]$/.test(w.lv), `${g.base}: ${w.lv}`);
+  for (const w of g.words) assert(w.vi && synBlank(w).split('______').length === 2 && !new RegExp(`\\b${w.en}\\b`, 'i').test(synBlank(w)) && dict.has(w.en), `${g.base}: ${w.en}`);
+}
 // Speaking: mỗi phần 12 bài, bài mẫu trả lời đủ câu, Part 2 nói vừa 1-2 phút.
 const speaking = exams.filter((e) => e.k === 'S' && e.id !== 's1');
 for (const p of [1, 2, 3]) assert.equal(speaking.filter((e) => e.part === p).length, 12);
