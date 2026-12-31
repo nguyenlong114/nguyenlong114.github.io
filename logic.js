@@ -31,6 +31,11 @@ import listeningQuestions from './more4.js';
 import noteText from './notes.js';
 import synText from './syn.js';
 import { families as familyText, verbs as verbText, nouns as nounText } from './forms.js';
+import kho1 from './kho1.js';
+import kho2 from './kho2.js';
+import kho3 from './kho3.js';
+import kho4 from './kho4.js';
+import tron from './tron.js';
 
 const parse = (text) => text.trim().split('\n').map((l) => { const [en, vi, ex] = l.split('|'); return { en, vi, ex }; });
 // Câu hỏi thêm: "# tên" mở một phần, "> hướng dẫn :: danh sách chọn" mở một nhóm, còn lại mỗi dòng một câu.
@@ -86,6 +91,35 @@ grams.forEach((g, i) => {
   g.easy = mixed(ids.filter((n) => !typed(n)));
   g.mid = mixed(ids.filter(typed));
 });
+// Mức Khó, đoạn văn và đề tự viết. Câu mới nối vào cuối g.q để Sổ lỗi sai và thẻ ôn dùng lại được, không làm lệch số thứ tự cũ.
+for (const b of (kho1 + kho2 + kho3 + kho4).split('@@ ').slice(1)) {
+  const [head, gapPart, fixPart, writePart] = b.trim().split('\n---\n');
+  const [no, ...hard] = head.split('\n');
+  const g = grams[no - 1];
+  const add = (qs) => qs.map((q) => g.q.push(q) - 1);
+  g.hard = mixed(add(hard.map(gramLine)));
+  // Đoạn điền từ: {đáp án/cách khác|gợi ý|giải thích}. Mỗi chỗ trống hỏi bằng câu chứa nó.
+  const [gapTitle, para] = gapPart.split('\n');
+  const holes = [...para.matchAll(/\{(.+?)\|(.+?)\|(.+?)\}/g)].map((m) => m.slice(1));
+  let k = 0;
+  const marked = para.replace(/\{.+?\}/g, () => `[${++k}]`);
+  const lines = marked.replace(/([.?!]"?) (?=[A-Z"[])/g, '$1\n').split('\n');
+  const gapIds = add(holes.map(([a, hint, why], n) => [
+    `${lines.find((l) => l.includes(`[${n + 1}]`)).replace(/\[(\d+)\]/g, (_, x) => (+x === n + 1 ? '___' : '...'))} (${hint})`, `=${a.replaceAll('/', '|')}`, why]));
+  const [fixTitle, ...rows] = fixPart.split('\n');
+  const fixIds = add(rows.map((l) => {
+    const [text, right, why] = l.split('|');
+    const pre = text.replace(/ \([^)]*\)$/, '');
+    return [`Sửa nếu sai: ${text}`, `=${right ? right.replaceAll('/', '|') : text}`, why || 'Câu này đúng sẵn.', undefined, undefined, false, pre];
+  }));
+  g.texts = [{ t: gapTitle, ids: gapIds, text: marked.replace(/\[(\d+)\]/g, (_, x) => `(${x}) ____ [${holes[x - 1][1]}]`) }, { t: fixTitle, ids: fixIds }];
+  const tasks = writePart.split('\n');
+  g.check = tasks.pop().split(';');
+  g.writes = tasks.map((l) => { const [q, a] = l.split('|'); return { q, a }; });
+}
+// 12 đề trộn nối sau 36 bài, số thứ tự 36-47.
+export const LESSONS = grams.length;
+grams.push(...tron.split('@@ ').slice(1).map((b) => { const [n, ...ls] = b.trim().split('\n'); return { t: `Đề trộn ${n}`, q: ls.map(gramLine) }; }));
 export const examWords = parse(examText);
 // [tên chặng, danh sách từ, id của nhóm đầu, nguồn nếu lấy từ nơi khác]. Tiến độ lưu theo id: không đổi id cũ, chặng mới lấy id chưa dùng.
 export const stages = [

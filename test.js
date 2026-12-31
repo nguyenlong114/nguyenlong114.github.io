@@ -1,5 +1,5 @@
 import assert from 'node:assert';
-import { days, grams, exams, examWords, packs, stages, gaps, families, formPages, formQuestion, lookup, sentences, blanks, compareText, parseGrade, notes, synGroups, synWrong, synBlank, dict, grade, dueAfter, isRight, merge } from './logic.js';
+import { days, grams, LESSONS, exams, examWords, packs, stages, gaps, families, formPages, formQuestion, lookup, sentences, blanks, compareText, parseGrade, notes, synGroups, synWrong, synBlank, dict, grade, dueAfter, isRight, merge } from './logic.js';
 
 assert.equal(days.length, 20);
 // Đáp án điền từ phải có nguyên văn trong bài (ít nhất một cách viết).
@@ -7,23 +7,36 @@ function sourced(x, at) {
   const source = (x.p || x.s.map((l) => l[1]).join(' ')).toLowerCase();
   for (const [q, a] of [...x.q, ...x.q2]) if (a[0] === '=' && !/^=0/.test(a)) assert(a.slice(1).split('|').some((w) => source.includes(w)), `${at}: ${q}`);
 }
-grams.forEach((g, i) => {
+grams.slice(0, LESSONS).forEach((g, i) => {
   const at = `ngữ pháp ${i + 1}`;
   const size = i < days.length ? 50 : 35;
   // Lý thuyết: bảng đều cột, ví dụ có nghĩa tiếng Việt, chữ đậm đóng đủ dấu *.
   for (const t of g.h.match(/(?:^\|.*\n?)+/gm)) assert.equal(new Set(t.trim().split('\n').map((r) => r.split('|').length)).size, 1, `${at}: bảng lệch cột`);
   for (const l of g.h.split('\n')) assert(l.split('*').length % 2 && (!l.startsWith('> ') || l.split(' = ').length === 2), `${at}: ${l}`);
-  assert.equal(g.q.length, size, at);
-  assert.deepEqual([...g.easy, ...g.mid].sort((a, b) => a - b), g.q.map((_, n) => n), at);
-  assert.equal(new Set(g.q.map((q) => `${q[0]}${q[1]}`)).size, size, `${at}: trùng câu`);
+  assert.equal(g.easy.length + g.mid.length, size, at);
+  assert.equal(g.hard.length, 20, at);
+  // Mỗi câu thuộc đúng một mức hoặc một đoạn.
+  assert.deepEqual([...g.easy, ...g.mid, ...g.hard, ...g.texts.flatMap((t) => t.ids)].sort((a, b) => a - b), g.q.map((_, n) => n), at);
+  const [gapText, fixText] = g.texts;
+  assert(gapText.ids.length >= 8 && fixText.ids.length >= 8 && !/[{}|]/.test(gapText.text), at);
+  for (const n of gapText.ids) assert.equal(g.q[n][0].split('___').length, 2, `${at}: ${g.q[n][0]}`);
+  const wrong = fixText.ids.filter((n) => !isRight(g.q[n][1], g.q[n][6]));
+  assert(wrong.length >= 4 && wrong.every((n) => g.q[n][2] !== 'Câu này đúng sẵn.') && wrong.length === fixText.ids.filter((n) => g.q[n][2] !== 'Câu này đúng sẵn.').length, `${at}: đoạn soát lỗi`);
+  assert(g.writes.length === 2 && g.writes.every((w) => w.q && w.a.split(' ').length >= 25) && g.check.length === 3, at);
+  checkQuestions(g, at);
+});
+assert.equal(LESSONS, 36);
+assert.equal(grams.length, 48);
+for (const g of grams.slice(LESSONS)) { assert.equal(g.q.length, 20, g.t); checkQuestions(g, g.t); }
+function checkQuestions(g, at) {
+  assert.equal(new Set(g.q.map((q) => `${q[0]}${q[1]}`)).size, g.q.length, `${at}: trùng câu`);
   for (const [q, a, why] of g.q) {
     assert(q && why, `${at}: ${q}`);
     if (Array.isArray(a)) assert(a.length === 3 && new Set(a).size === 3 && a.every(Boolean), `${at}: ${q}`);
     // Chép lại câu sai thì không được tính đúng.
     else for (const x of a.slice(1).split('|')) { assert(isRight(a, x) && !isRight(a, q.replace(/^Sửa câu sai: | \(.*\)$/g, '')), `${at}: ${q}`); }
   }
-});
-assert.equal(grams.length, 36);
+}
 assert(isRight('=She has been working', "She's been working") && isRight('=If I had known I would have come', "If I'd known, I'd have come.") && !isRight('=He is tired', 'He has tired'));
 const seen = new Set();
 days.forEach((d, i) => {
@@ -34,7 +47,7 @@ days.forEach((d, i) => {
     assert(!seen.has(w.en), `trùng từ ${w.en}`);
     seen.add(w.en);
   }
-  for (const q of [...d.g.q, ...(d.s.q || []), ...(d.s.q2 || [])]) {
+  for (const q of [...d.g.q.map((x) => x.slice(0, 3)), ...(d.s.q || []), ...(d.s.q2 || [])]) {
     assert.equal(q.length, 3, `${at}: ${q[0]}`);
     const a = q[1];
     if (Array.isArray(a)) assert(a.length === 3 && new Set(a).size === 3, q[0]);
