@@ -1,4 +1,4 @@
-import { days, exams, examWords, packs, stages, gaps, notes, byWord, dict, families, formPages, formQuestion, formsText, synGroups, synWrong, synBlank, related, lookup, sentences, blanks, sameWord, compareText, parseGrade, dueAfter, grade, isRight, norm, merge } from './logic.js';
+import { days, grams, exams, examWords, packs, stages, gaps, notes, byWord, dict, families, formPages, formQuestion, formsText, synGroups, synWrong, synBlank, related, lookup, sentences, blanks, sameWord, compareText, parseGrade, dueAfter, grade, isRight, norm, merge } from './logic.js';
 import * as cloud from './sync.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -385,12 +385,17 @@ function stagesHtml() {
     ${stageSrc(s)}<ol class="rows">${s.packs.map((p) => row(`#/tu/${packs.indexOf(p) + 1}`, done('t', p.id) ? 1 : 0, p.t, '')).join('')}</ol></details>`;
   }).join('')}`;
 }
+function advHtml() {
+  const list = grams.slice(days.length);
+  return `<h2>Ngữ pháp nâng cao</h2><p class="soft">${list.length} bài, học sau khi xong 20 bài nền. Đã xong ${list.filter((_, n) => done(days.length + n, 'g')).length} trên ${list.length} bài.</p>
+  <ol class="rows">${list.map((g, n) => row(`#/nang-cao/${n + 1}`, done(days.length + n, 'g') ? 1 : 0, g.t, `Bài ${n + 1}`)).join('')}</ol>`;
+}
 function listPage(k) {
   const [a, b] = tally(k);
   app.innerHTML = `<div class="title">${chip(k)}<div><h1>${NAMES[k]}</h1><p class="soft">Đã xong ${a} trên ${b} bài</p></div></div><div class="meter" aria-hidden="true"><i style="width:${(a / b) * 100}%"></i></div>
   ${k === 'v' ? `${stagesHtml()}${formsHtml()}${synHtml()}<h2>Từ trong 20 bài nền</h2>` : ''}
   <ol class="rows">${lessons(k).map((i) => row(`#/ngay/${i + 1}/${partOf(k)}`, done(i, partOf(k)) ? 1 : 0, partName(days[i], partOf(k)), `Ngày ${i + 1}`)).join('')}</ol>
-  <h2>Theo khuôn đề thi</h2>${k === 'g' ? '<p class="soft">IELTS không có bài thi ngữ pháp riêng. Ngữ pháp được chấm trong Writing và Speaking.</p>' : examsHtml(k)}${k === 'L' ? dictationHtml() : k === 'W' || k === 'S' ? gradesHtml(k) : ''}`;
+  ${k === 'g' ? advHtml() : ''}<h2>Theo khuôn đề thi</h2>${k === 'g' ? '<p class="soft">IELTS không có bài thi ngữ pháp riêng. Ngữ pháp được chấm trong Writing và Speaking.</p>' : examsHtml(k)}${k === 'L' ? dictationHtml() : k === 'W' || k === 'S' ? gradesHtml(k) : ''}`;
 }
 const head = (i, p) => `${stepper(i, p)}<p class="crumb"><a href="#/ngay/${i + 1}">Ngày ${i + 1}</a> <span class="soft">/ ${kind(days[i], p)}</span></p><h1>${esc(partName(days[i], p))}</h1>`;
 
@@ -410,26 +415,28 @@ function rich(text) {
 }
 
 function grammarPage(i) {
-  const { g } = days[i];
+  const g = grams[i];
+  const adv = i >= days.length;
+  const size = adv ? 7 : 10;
   app.className = 'wide';
-  app.innerHTML = `${head(i, 'g')}<div class="withrail"><article>${rich(g.h)}<h2>Kiểm tra nhanh</h2><p class="soft">Bài này có ${g.q.length} câu, chia ${g.q.length / 10} lượt, mỗi lượt 10 câu khác nhau. Đúng từ 7 trên 10 câu là qua bài, nhưng nên làm đủ các lượt. Câu sai sẽ quay lại trong phần Ôn tập. Câu nào chưa biết viết thì gõ dấu ? rồi xem đáp án.</p><p><b id="turn"></b></p><div id="quiz"></div></article><aside class="rail"><p>Trong bài này</p></aside></div>`;
+  app.innerHTML = `${adv ? `<p class="crumb"><a href="#/muc/g">Ngữ pháp</a> <span class="soft">/ Nâng cao, bài ${i - days.length + 1}</span></p><h1>${esc(g.t)}</h1>` : head(i, 'g')}<div class="withrail"><article>${rich(g.h)}<h2>Kiểm tra nhanh</h2><p class="soft">Bài này có ${g.q.length} câu, chia ${g.q.length / size} lượt, mỗi lượt ${size} câu khác nhau. Đúng từ ${adv ? 5 : 7} trên ${size} câu là qua bài, nhưng nên làm đủ các lượt. Câu sai sẽ quay lại trong phần Ôn tập. Câu nào chưa biết viết thì gõ dấu ? rồi xem đáp án.</p><p><b id="turn"></b></p><div id="quiz"></div></article><aside class="rail"><p>Trong bài này</p></aside></div>`;
   app.querySelectorAll('article h2').forEach((h) => {
     const b = Object.assign(document.createElement('button'), { textContent: h.textContent });
     b.onclick = () => h.scrollIntoView();
     $('.rail').append(b);
   });
-  const sets = g.q.length / 10;
+  const sets = g.q.length / size;
   const start = () => {
     const seen = done(i, 'g');
     const turn = turnOf(`${i}g`, sets, seen);
     $('#turn').textContent = `Lượt ${turn + 1} trên ${sets}`;
     // Lấy cách quãng để lượt nào cũng đủ các dạng, từ dễ đến khó.
-    const ids = Array.from({ length: 10 }, (_, n) => turn + n * sets);
+    const ids = Array.from({ length: size }, (_, n) => turn + n * sets);
     quiz($('#quiz'), ids.map((n) => g.q[n]), (res, score, out) => {
       res.forEach((ok, at) => { const n = ids[at]; const k = `c:q:${i}:${n}`; if (!ok) put(k, grade(state[k], false)); mark(`${i}g:${n}`, ok); });
       nextTurn(`${i}g`, sets, seen);
       if (score >= PASS) finish(i, 'g', { score });
-      $('.row', out).insertAdjacentHTML('beforeend', score >= PASS ? nextLink(i, 'g') : '<span>Đọc lại phần giải thích ở trên rồi làm lại nhé.</span>');
+      $('.row', out).insertAdjacentHTML('beforeend', score >= PASS ? (!adv ? nextLink(i, 'g') : grams[i + 1] ? `<a class="btn main" href="#/nang-cao/${i - days.length + 2}">Bài tiếp theo</a>` : '<a class="btn main" href="#/muc/g">Về Ngữ pháp</a>') : '<span>Đọc lại phần giải thích ở trên rồi làm lại nhé.</span>');
     }, start);
   };
   start();
@@ -611,7 +618,7 @@ function cardOf(k) {
   const [, type, a, b] = k.split(':');
   if (type === 'w') return dict.get(a);
   if (type === 'm') return state[k].q;
-  return type === 'q' ? days[a]?.g.q[b] : formQuestion(k.slice(2), true);
+  return type === 'q' ? grams[a]?.q[b] : formQuestion(k.slice(2), true);
 }
 function reviewPage() {
   const queue = shuffle(dueCards());
@@ -833,7 +840,7 @@ const allOf = (x) => x.q && [...x.q, ...(x.q2 || [])];
 function itemOf(id) {
   const [, i, part] = id.match(/^(\d+)([sg])$/) || [];
   if (part === 's' && days[i]) return { ...days[i].s, all: allOf(days[i].s), seen: done(+i, 's'), id, where: `Ngày ${+i + 1}` };
-  if (part === 'g' && days[i]) return { t: days[i].g.t, k: 'g', all: days[i].g.q, id, where: `Ngày ${+i + 1}` };
+  if (part === 'g' && grams[i]) return { t: grams[i].t, k: 'g', all: grams[i].q, id, where: days[i] ? `Ngày ${+i + 1}` : 'Ngữ pháp nâng cao' };
   if (id === 'f') return { t: 'Họ từ', k: 'v', id, where: 'Từ vựng' };
   if (id === 'i') return { t: 'Dạng bất quy tắc', k: 'v', id, where: 'Từ vựng' };
   const e = exams.find((x) => x.id === id);
@@ -984,6 +991,7 @@ function route() {
   else if (page === 'so-loi') { if (n) errorPage(n); else errorsPage(); }
   else if (page === 'ho-tu' && formPages.some((p) => p.id === n)) formPage(formPages.find((p) => p.id === n));
   else if (page === 'gan-nghia' && synGroups.some((g) => g.id === n)) synPage(synGroups.find((g) => g.id === n));
+  else if (page === 'nang-cao' && i >= 0 && grams[days.length + i]) grammarPage(days.length + i);
   else if (page === 'chep' && !n) app.innerHTML = dictationHtml('h1');
   else if (page === 'chep' && dictations.some((x) => x.id === n)) dictationPage(dictations.find((x) => x.id === n));
   else if (page === 'tu' && packs[i]) packPage(i);
@@ -991,7 +999,7 @@ function route() {
   else if (page === 'muc' && (SKILL[n] || n === 'g' || n === 'v')) listPage(n);
   else if (page === 'ngay' && days[i]) ({ g: grammarPage, v: vocabPage, s: skillPage }[part] || dayPage)(i);
   else home();
-  const active = page === 'tu' || page === 'ho-tu' || page === 'gan-nghia' ? '#/muc/v' : page === 'chep' ? '#/chep' : page === 'so-loi' ? '#/so-loi' : page === 'ke-hoach' ? '#/ke-hoach' : page === 'muc' ? (n ? `#/muc/${n}` : '#/muc') : page === 'on-tap' || page === 'tai-khoan' || page === 'de' ? `#/${page}` : '#/';
+  const active = page === 'tu' || page === 'ho-tu' || page === 'gan-nghia' ? '#/muc/v' : page === 'nang-cao' ? '#/muc/g' : page === 'chep' ? '#/chep' : page === 'so-loi' ? '#/so-loi' : page === 'ke-hoach' ? '#/ke-hoach' : page === 'muc' ? (n ? `#/muc/${n}` : '#/muc') : page === 'on-tap' || page === 'tai-khoan' || page === 'de' ? `#/${page}` : '#/';
   document.querySelectorAll('nav a').forEach((a) => { if (a.getAttribute('href') === active || (page === 'muc' && a.classList.contains('only-phone'))) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   document.title = `${$('h1')?.textContent || 'Bài học'} | IELTS mỗi ngày`;
   scrollTo(0, 0);
@@ -1007,7 +1015,7 @@ async function onUser() {
   lastUser = id;
   if (id) await syncNow();
   // Chỉ vẽ lại trang không có bài đang làm dở.
-  if (!/^#\/(ngay|on-tap|tu|ho-tu|gan-nghia|chep|so-loi\/|de\/)/.test(location.hash)) route();
+  if (!/^#\/(ngay|nang-cao|on-tap|tu|ho-tu|gan-nghia|chep|so-loi\/|de\/)/.test(location.hash)) route();
 }
 cloud.init(onUser).then(onUser).catch((e) => { console.error(e); toast('Không kết nối được máy chủ đồng bộ. Bạn vẫn học bình thường.'); });
 document.addEventListener('visibilitychange', () => { if (cloud.user) syncNow(); });

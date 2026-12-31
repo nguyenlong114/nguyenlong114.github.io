@@ -23,6 +23,8 @@ import gaps4 from './gaps4.js';
 import moreGrammar from './more1.js';
 import gram1 from './gram1.js';
 import gram2 from './gram2.js';
+import adv1 from './adv1.js';
+import adv2 from './adv2.js';
 import secondSets from './more2.js';
 import readingQuestions from './more3.js';
 import listeningQuestions from './more4.js';
@@ -68,6 +70,12 @@ function gramLine(l) {
 }
 const drills = new Map((gram1 + gram2).trim().split(/^# /m).slice(1).map((b) => { const [n, ...ls] = b.trim().split('\n'); return [n, ls.map(gramLine)]; }));
 export const days = [...d1, ...d2].map((d, i) => ({ ...d, words: parse(d.v.w), g: { ...d.g, q: [...d.g.q, ...grammar.get(`${i + 1}`), ...drills.get(`${i + 1}`)] }, s: { ...d.s, q2: second.get(`${i + 1}`) } }));
+// 20 bài nền rồi đến 16 bài nâng cao. Bài nâng cao dùng số thứ tự 20-35 trong tiến độ, thẻ ôn và Sổ lỗi sai.
+export const grams = [...days.map((d) => d.g), ...(adv1 + adv2).split('@@ ').slice(1).map((b) => {
+  const [h, q] = b.trim().split('\n---\n');
+  const at = h.indexOf('\n');
+  return { t: h.slice(0, at), h: h.slice(at + 1), q: q.split('\n').map(gramLine) };
+})];
 export const examWords = parse(examText);
 // [tên chặng, danh sách từ, id của nhóm đầu, nguồn nếu lấy từ nơi khác]. Tiến độ lưu theo id: không đổi id cũ, chặng mới lấy id chưa dùng.
 export const stages = [
@@ -102,10 +110,11 @@ export function grade(card, ok, now = Date.now()) {
 export const norm = (s) => s.toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?£$]+$|^[£$]+/g, '').replace(/\s+/g, ' ').trim();
 
 // I'm và I am, don't và do not là như nhau. Dấu câu giữa câu cũng bỏ qua.
-const full = (s) => norm(s).replace(/[.,;!?]+(?=\s|$)/g, '').replace(/\bwon't\b/g, 'will not').replace(/\bcan't\b|\bcannot\b/g, 'can not').replace(/n't\b/g, ' not').replace(/\bi'm\b/g, 'i am').replace(/'re\b/g, ' are').replace(/'ve\b/g, ' have').replace(/'ll\b/g, ' will').replace(/\b(it|he|she|that|there|what|where|who|how)'s\b/g, '$1 is');
+// 's có thể là is hoặc has, 'd có thể là would hoặc had: had chọn cách hiểu thứ hai.
+const full = (s, had) => norm(s).replace(/[.,;!?]+(?=\s|$)/g, '').replace(/\bwon't\b/g, 'will not').replace(/\bcan't\b|\bcannot\b/g, 'can not').replace(/n't\b/g, ' not').replace(/'d (not )?have\b/g, ' would $1have').replace(/'d\b/g, had ? ' had' : ' would').replace(/\bi'm\b/g, 'i am').replace(/'re\b/g, ' are').replace(/'ve\b/g, ' have').replace(/'ll\b/g, ' will').replace(/\b(it|he|she|that|there|what|where|who|how)'s\b/g, had ? '$1 has' : '$1 is');
 export function isRight(answer, given) {
   if (Array.isArray(answer)) return given === answer[0];
-  if (answer[0] === '=') return answer.slice(1).split('|').some((a) => full(a) === full(given));
+  if (answer[0] === '=') return answer.slice(1).split('|').some((a) => full(a) === full(given) || full(a, true) === full(given, true));
   return given === answer.replace(/^@/, '');
 }
 

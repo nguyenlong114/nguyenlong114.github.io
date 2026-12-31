@@ -1,5 +1,5 @@
 import assert from 'node:assert';
-import { days, exams, examWords, packs, stages, gaps, families, formPages, formQuestion, lookup, sentences, blanks, compareText, parseGrade, notes, synGroups, synWrong, synBlank, dict, grade, dueAfter, isRight, merge } from './logic.js';
+import { days, grams, exams, examWords, packs, stages, gaps, families, formPages, formQuestion, lookup, sentences, blanks, compareText, parseGrade, notes, synGroups, synWrong, synBlank, dict, grade, dueAfter, isRight, merge } from './logic.js';
 
 assert.equal(days.length, 20);
 // Đáp án điền từ phải có nguyên văn trong bài (ít nhất một cách viết).
@@ -7,6 +7,23 @@ function sourced(x, at) {
   const source = (x.p || x.s.map((l) => l[1]).join(' ')).toLowerCase();
   for (const [q, a] of [...x.q, ...x.q2]) if (a[0] === '=' && !/^=0/.test(a)) assert(a.slice(1).split('|').some((w) => source.includes(w)), `${at}: ${q}`);
 }
+grams.forEach((g, i) => {
+  const at = `ngữ pháp ${i + 1}`;
+  const size = i < days.length ? 50 : 35;
+  // Lý thuyết: bảng đều cột, ví dụ có nghĩa tiếng Việt, chữ đậm đóng đủ dấu *.
+  for (const t of g.h.match(/(?:^\|.*\n?)+/gm)) assert.equal(new Set(t.trim().split('\n').map((r) => r.split('|').length)).size, 1, `${at}: bảng lệch cột`);
+  for (const l of g.h.split('\n')) assert(l.split('*').length % 2 && (!l.startsWith('> ') || l.split(' = ').length === 2), `${at}: ${l}`);
+  assert.equal(g.q.length, size, at);
+  assert.equal(new Set(g.q.map((q) => `${q[0]}${q[1]}`)).size, size, `${at}: trùng câu`);
+  for (const [q, a, why] of g.q) {
+    assert(q && why, `${at}: ${q}`);
+    if (Array.isArray(a)) assert(a.length === 3 && new Set(a).size === 3 && a.every(Boolean), `${at}: ${q}`);
+    // Chép lại câu sai thì không được tính đúng.
+    else for (const x of a.slice(1).split('|')) { assert(isRight(a, x) && !isRight(a, q.replace(/^Sửa câu sai: | \(.*\)$/g, '')), `${at}: ${q}`); }
+  }
+});
+assert.equal(grams.length, 36);
+assert(isRight('=She has been working', "She's been working") && isRight('=If I had known I would have come', "If I'd known, I'd have come.") && !isRight('=He is tired', 'He has tired'));
 const seen = new Set();
 days.forEach((d, i) => {
   const at = `ngày ${i + 1}`;
@@ -15,17 +32,6 @@ days.forEach((d, i) => {
     assert(w.en && w.vi && w.ex, `${at}: ${w.en}`);
     assert(!seen.has(w.en), `trùng từ ${w.en}`);
     seen.add(w.en);
-  }
-  // Lý thuyết: bảng đều cột, ví dụ có nghĩa tiếng Việt, chữ đậm đóng đủ dấu *.
-  for (const t of d.g.h.match(/(?:^\|.*\n?)+/gm)) assert.equal(new Set(t.trim().split('\n').map((r) => r.split('|').length)).size, 1, `${at}: bảng lệch cột`);
-  for (const l of d.g.h.split('\n')) assert(l.split('*').length % 2 && (!l.startsWith('> ') || l.split(' = ').length === 2), `${at}: ${l}`);
-  assert.equal(d.g.q.length, 50, at);
-  assert.equal(new Set(d.g.q.map((q) => `${q[0]}${q[1]}`)).size, 50, `${at}: trùng câu`);
-  for (const [q, a, why] of d.g.q) {
-    assert(q && why, `${at}: ${q}`);
-    if (Array.isArray(a)) assert(a.length === 3 && new Set(a).size === 3 && a.every(Boolean), `${at}: ${q}`);
-    // Chép lại câu sai thì không được tính đúng.
-    else for (const x of a.slice(1).split('|')) { assert(isRight(a, x) && !isRight(a, q.replace(/^Sửa câu sai: | \(.*\)$/g, '')), `${at}: ${q}`); }
   }
   for (const q of [...d.g.q, ...(d.s.q || []), ...(d.s.q2 || [])]) {
     assert.equal(q.length, 3, `${at}: ${q[0]}`);
