@@ -14,6 +14,7 @@ grams.forEach((g, i) => {
   for (const t of g.h.match(/(?:^\|.*\n?)+/gm)) assert.equal(new Set(t.trim().split('\n').map((r) => r.split('|').length)).size, 1, `${at}: bảng lệch cột`);
   for (const l of g.h.split('\n')) assert(l.split('*').length % 2 && (!l.startsWith('> ') || l.split(' = ').length === 2), `${at}: ${l}`);
   assert.equal(g.q.length, size, at);
+  assert.deepEqual([...g.easy, ...g.mid].sort((a, b) => a - b), g.q.map((_, n) => n), at);
   assert.equal(new Set(g.q.map((q) => `${q[0]}${q[1]}`)).size, size, `${at}: trùng câu`);
   for (const [q, a, why] of g.q) {
     assert(q && why, `${at}: ${q}`);

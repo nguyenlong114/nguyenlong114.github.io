@@ -96,9 +96,11 @@ async function speak(lines, rate = () => 0.9, from = 0, onLine = () => {}) {
 /* ---------- Bài kiểm tra dùng chung ---------- */
 const TFN = [['T', 'True'], ['F', 'False'], ['N', 'Not Given']];
 const answerText = (a) => Array.isArray(a) ? a[0] : a[0] === '=' ? a.slice(1).split('|')[0] : a[0] === '@' ? a.slice(1) : TFN.find((x) => x[0] === a)[1];
-function field([q, a, , options, intro, unsure], i) {
+// pre: câu có sẵn trong ô để sửa.
+function field([q, a, , options, intro, unsure, pre], i) {
   const opts = Array.isArray(a) ? shuffle(a).map((x) => [x, x]) : TFN;
   const body = options ? `<select name="q${i}" aria-label="Câu trả lời ${i + 1}" required><option value="">Chọn đáp án</option>${options.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select>`
+    : pre ? `<textarea class="fix" lang="en" rows="2" name="q${i}" aria-label="Câu trả lời ${i + 1}" autocapitalize="off" spellcheck="false" required>${esc(pre)}</textarea>`
     : a[0] === '=' && !Array.isArray(a)
     ? `<input type="text" ${a.split('|')[0].split(' ').length > 3 ? 'class="long" ' : ''}name="q${i}" aria-label="Câu trả lời ${i + 1}" autocomplete="off" autocapitalize="off" spellcheck="false" required>`
     : opts.map(([v, l], n) => `<label class="opt"><input class="sr" type="radio" name="q${i}" value="${esc(v)}" required><span class="key" aria-hidden="true">${'ABCD'[n]}</span><span>${esc(l)}</span></label>`).join('') + (unsure ? `<label class="opt"><input class="sr" type="radio" name="q${i}" value="?"><span class="key" aria-hidden="true">?</span><span>Tôi không chắc</span></label>` : '');
@@ -122,7 +124,7 @@ function quiz(box, qs, onDone, again = () => quiz(box, qs, onDone)) {
       fs.insertAdjacentHTML('beforeend', `<p class="why ${ok ? 'ok' : 'no'}"><b>${ok ? 'Đúng.' : `Chưa đúng. Đáp án: ${esc(answerText(a))}.`}</b> ${esc(why)}</p>`);
       return ok;
     });
-    form.querySelectorAll('input, select').forEach((x) => { x.disabled = true; });
+    form.querySelectorAll('input, select, textarea').forEach((x) => { x.disabled = true; });
     const right = results.filter(Boolean).length;
     $('.row', form).outerHTML = `<div class="result" tabindex="-1"><span class="donut" style="--p:${Math.round((right / qs.length) * 100)}%" aria-hidden="true"></span><p class="score">Đúng ${right}/${qs.length} câu</p><div class="row"></div></div>`;
     const redo = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Làm lại' });
@@ -414,32 +416,61 @@ function rich(text) {
   }).join('');
 }
 
+const DRILLS = { easy: 'Cơ bản', mid: 'Vừa', hard: 'Khó', texts: 'Đoạn văn', writes: 'Tự viết' };
+let drillLevel = 'easy';
+let perTurn = 10;
 function grammarPage(i) {
   const g = grams[i];
-  const adv = i >= days.length;
-  const size = adv ? 7 : 10;
+  const n = i - days.length + 1;
   app.className = 'wide';
-  app.innerHTML = `${adv ? `<p class="crumb"><a href="#/muc/g">Ngữ pháp</a> <span class="soft">/ Nâng cao, bài ${i - days.length + 1}</span></p><h1>${esc(g.t)}</h1>` : head(i, 'g')}<div class="withrail"><article>${rich(g.h)}<h2>Kiểm tra nhanh</h2><p class="soft">Bài này có ${g.q.length} câu, chia ${g.q.length / size} lượt, mỗi lượt ${size} câu khác nhau. Đúng từ ${adv ? 5 : 7} trên ${size} câu là qua bài, nhưng nên làm đủ các lượt. Câu sai sẽ quay lại trong phần Ôn tập. Câu nào chưa biết viết thì gõ dấu ? rồi xem đáp án.</p><p><b id="turn"></b></p><div id="quiz"></div></article><aside class="rail"><p>Trong bài này</p></aside></div>`;
+  app.innerHTML = `${n > 0 ? `<p class="crumb"><a href="#/muc/g">Ngữ pháp</a> <span class="soft">/ Nâng cao, bài ${n}</span></p><h1>${esc(g.t)}</h1>` : head(i, 'g')}<div class="withrail"><article>${rich(g.h)}<h2>Bài tập</h2><p class="soft">Bài này có ${g.q.length} câu. Làm đúng 70% của một lượt bất kỳ là qua bài, nhưng nên làm đủ các mức. Câu sai sẽ quay lại trong phần Ôn tập. Câu nào chưa biết viết thì gõ dấu ? rồi xem đáp án.</p><div id="work"></div></article><aside class="rail"><p>Trong bài này</p></aside></div>`;
   app.querySelectorAll('article h2').forEach((h) => {
     const b = Object.assign(document.createElement('button'), { textContent: h.textContent });
     b.onclick = () => h.scrollIntoView();
     $('.rail').append(b);
   });
-  const sets = g.q.length / size;
-  const start = () => {
-    const seen = done(i, 'g');
-    const turn = turnOf(`${i}g`, sets, seen);
-    $('#turn').textContent = `Lượt ${turn + 1} trên ${sets}`;
-    // Lấy cách quãng để lượt nào cũng đủ các dạng, từ dễ đến khó.
-    const ids = Array.from({ length: size }, (_, n) => turn + n * sets);
+  drill(i, (score) => {
+    if (score >= PASS) finish(i, 'g', { score });
+    return score < PASS ? '<span>Đọc lại phần giải thích ở trên rồi làm tiếp nhé.</span>' : n <= 0 ? nextLink(i, 'g') : n < 16 ? `<a class="btn main" href="#/nang-cao/${n + 1}">Bài tiếp theo</a>` : '<a class="btn main" href="#/muc/g">Về Ngữ pháp</a>';
+  });
+}
+// Phần bài tập: chọn mức, chọn số câu, nhớ chỗ đang làm dở của từng mức.
+function drill(i, after) {
+  const g = grams[i];
+  const tabs = Object.keys(DRILLS).filter((k) => g[k]?.length);
+  const seg = (label, list, on, attr) => `<div class="seg pick" role="group" aria-label="${label}">${list.map(([v, l]) => `<button data-${attr}="${v}" aria-pressed="${v === on}">${l}</button>`).join('')}</div>`;
+  const show = () => {
+    const lv = tabs.includes(drillLevel) ? drillLevel : tabs[0];
+    const whole = lv === 'texts' || lv === 'writes';
+    $('#work').innerHTML = `${tabs.length > 1 ? seg('Mức bài tập', tabs.map((k) => [k, DRILLS[k]]), lv, 'lv') : ''}${whole ? '' : seg('Số câu mỗi lượt', [[10, '10 câu'], [20, '20 câu'], [999, 'Cả mức']], perTurn, 'per')}<p><b id="turn"></b></p><div id="quiz"></div>`;
+    app.querySelectorAll('[data-lv]').forEach((b) => { b.onclick = () => { drillLevel = b.dataset.lv; show(); $(`[data-lv=${drillLevel}]`).focus(); }; });
+    app.querySelectorAll('[data-per]').forEach((b) => { b.onclick = () => { perTurn = +b.dataset.per; show(); $(`[data-per="${perTurn}"]`).focus(); }; });
+    if (lv === 'writes') writeDrill(i); else turn(lv, whole);
+  };
+  const turn = (lv, whole) => {
+    const key = `r:${i}g:${lv}`;
+    const all = g[lv];
+    const from = perTurn === 999 && !whole ? 0 : (state[key]?.n ?? 0) % all.length;
+    const part = whole ? all[from] : null;
+    const ids = whole ? part.ids : all.slice(from, from + perTurn);
+    const next = whole ? from + 1 : from + ids.length;
+    $('#turn').textContent = whole ? `Đoạn ${from + 1} trên ${all.length}: ${part.t}` : `Câu ${from + 1}-${next} trên ${all.length}`;
     quiz($('#quiz'), ids.map((n) => g.q[n]), (res, score, out) => {
       res.forEach((ok, at) => { const n = ids[at]; const k = `c:q:${i}:${n}`; if (!ok) put(k, grade(state[k], false)); mark(`${i}g:${n}`, ok); });
-      nextTurn(`${i}g`, sets, seen);
-      if (score >= PASS) finish(i, 'g', { score });
-      $('.row', out).insertAdjacentHTML('beforeend', score >= PASS ? (!adv ? nextLink(i, 'g') : grams[i + 1] ? `<a class="btn main" href="#/nang-cao/${i - days.length + 2}">Bài tiếp theo</a>` : '<a class="btn main" href="#/muc/g">Về Ngữ pháp</a>') : '<span>Đọc lại phần giải thích ở trên rồi làm lại nhé.</span>');
-    }, start);
+      put(key, { n: next % all.length });
+      $('.row button', out).textContent = next < all.length ? (whole ? 'Đoạn tiếp theo' : 'Lượt tiếp theo') : 'Làm lại từ đầu';
+      $('.row', out).insertAdjacentHTML('beforeend', after(score));
+    }, () => turn(lv, whole));
+    if (whole) $('#quiz').insertAdjacentHTML('afterbegin', part.text ? `<p class="soft">Đọc cả đoạn trước, rồi điền từng chỗ trống ở dưới.</p><div class="text" lang="en"><p>${esc(part.text)}</p></div>` : '<p class="soft">Đoạn này có câu đúng và câu sai. Sửa thẳng vào ô câu sai, để nguyên câu đúng.</p>');
   };
-  start();
+  show();
+}
+function writeDrill(i) {
+  const g = grams[i];
+  $('#turn').textContent = 'Viết 3-5 câu cho mỗi đề, rồi mới xem bài mẫu';
+  $('#quiz').innerHTML = g.writes.map((w, n) => `<section class="wtask"><label class="field"><b>Đề ${n + 1}.</b> ${esc(w.q)}<textarea lang="en" spellcheck="false" data-w="${n}">${esc(state[`w:${i}g${n}`]?.text || '')}</textarea></label>
+  <details><summary>Bài mẫu và cách tự soát</summary><p class="ex" lang="en">${esc(w.a)}</p><p>Tự hỏi:</p><ul>${g.check.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></details></section>`).join('') + '<p class="soft">Web tự lưu bài bạn viết, nhưng không chấm được. Bạn tự soát theo danh sách.</p>';
+  app.querySelectorAll('[data-w]').forEach((x) => { x.onchange = () => { put(`w:${i}g${x.dataset.w}`, { text: x.value }); }; });
 }
 
 const vocabPage = (i) => wordsPage(head(i, 'v'), days[i].words, (score) => { finish(i, 'v', { score }); return nextLink(i, 'v'); });
@@ -881,11 +912,11 @@ function errorPage(id) {
   // Giữ lời hướng dẫn của nhóm câu hỏi, vì câu đầu nhóm có thể không nằm trong sổ.
   let last;
   const q = keys.map((k) => {
-    const [a, b, c, d] = questionOf(k);
+    const [a, b, c, d, , , pre] = questionOf(k);
     const intro = x.all?.slice(0, +k.split(':')[1] + 1).findLast((y) => y[4])?.[4];
     const show = intro === last ? '' : intro;
     last = intro;
-    return [a, b, c, d, show];
+    return [a, b, c, d, show, false, pre];
   });
   const back = '<a class="btn main" href="#/so-loi">Về Sổ lỗi sai</a>';
   if (x.k === 'R' || x.k === 'L') practice(top, { ...x, q, q2: undefined, keys, open: true }, '', () => back);

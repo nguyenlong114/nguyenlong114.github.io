@@ -52,7 +52,7 @@ const questionsOf = (text) => new Map(text.trim().split(/^# /m).filter(Boolean).
 const grammar = questionsOf(moreGrammar);
 const second = questionsOf(secondSets);
 const byPart = questionsOf(readingQuestions + listeningQuestions);
-// q là bộ câu hỏi gốc, q2 là bộ thứ hai. Riêng ngữ pháp để chung 50 câu trong g.q, mỗi lần làm lấy 10.
+// q là bộ câu hỏi gốc, q2 là bộ thứ hai. Riêng ngữ pháp để chung 50 câu trong g.q, chia mức ở dưới.
 // Câu ngữ pháp 16-50: S sắp xếp, X sửa câu sai, V viết lại, D dịch. Dòng không có chữ đầu là trắc nghiệm hoặc điền từ.
 const ASK = { X: 'Sửa câu sai: ', V: 'Viết lại: ', D: 'Dịch sang tiếng Anh: ' };
 function gramLine(l) {
@@ -76,6 +76,16 @@ export const grams = [...days.map((d) => d.g), ...(adv1 + adv2).split('@@ ').sli
   const at = h.indexOf('\n');
   return { t: h.slice(0, at), h: h.slice(at + 1), q: q.split('\n').map(gramLine) };
 })];
+// Chia mức theo dạng câu: mỗi dạng 5 câu liền nhau, dạng 3-6 (sắp xếp, sửa, viết lại, dịch) là mức Vừa.
+// Trộn cách quãng để lượt nào cũng có đủ dạng.
+const mixed = (ids) => { const k = Math.ceil(ids.length / 10); return Array.from({ length: k }, (_, r) => ids.filter((_, n) => n % k === r)).flat(); };
+grams.forEach((g, i) => {
+  const first = i < days.length ? 15 : 0;
+  const typed = (n) => n >= first + 10 && n < first + 30;
+  const ids = g.q.map((_, n) => n);
+  g.easy = mixed(ids.filter((n) => !typed(n)));
+  g.mid = mixed(ids.filter(typed));
+});
 export const examWords = parse(examText);
 // [tên chặng, danh sách từ, id của nhóm đầu, nguồn nếu lấy từ nơi khác]. Tiến độ lưu theo id: không đổi id cũ, chặng mới lấy id chưa dùng.
 export const stages = [
