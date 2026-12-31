@@ -2,21 +2,53 @@
 export default [
 {
   g: { t: 'Hiện tại hoàn thành', h: `
-Cấu trúc: *have/has + quá khứ phân từ (V3)*. Nó nối quá khứ với hiện tại.
-# Ba cách dùng chính
+Thì này *nối quá khứ với hiện tại*. Việc xảy ra trước đây nhưng còn liên quan tới bây giờ.
+# Công thức
+| Loại câu | I, you, we, they | he, she, it
+| Khẳng định | have + V3 | has + V3
+| Phủ định | have not + V3 | has not + V3
+| Câu hỏi | Have you + V3? | Has she + V3?
+| Trả lời ngắn | Yes, I have. | No, she hasn't.
+V3 là quá khứ phân từ. Có quy tắc thì thêm ed: worked. Bất quy tắc phải học: go/*gone*, be/*been*, see/*seen*, do/*done*, write/*written*, eat/*eaten*.
+# Bốn cách dùng
 Trải nghiệm, không nói rõ lúc nào:
 > I have been to Japan. = Tôi từng đến Nhật.
-Việc bắt đầu trước đây và *vẫn tiếp tục*:
+> Have you ever tried Indian food? = Bạn đã từng thử món Ấn Độ chưa?
+Bắt đầu trước đây và *vẫn tiếp tục*:
 > She has lived here for ten years. = Cô ấy sống ở đây mười năm rồi (và vẫn sống).
-Việc vừa xong, có kết quả bây giờ:
+Vừa xong, có kết quả bây giờ:
 > I have lost my key. = Tôi mất chìa khóa rồi (giờ không có).
+Thay đổi từ trước tới nay:
+> Cities have grown quickly in recent years. = Những năm gần đây các thành phố lớn lên nhanh.
+# Các từ hay đi cùng
+| Từ | Nghĩa | Vị trí
+| ever | đã từng | câu hỏi, trước V3
+| never | chưa từng | trước V3
+| just | vừa mới | trước V3
+| already | đã rồi | trước V3
+| yet | chưa | cuối câu phủ định, câu hỏi
+> They have already bought the tickets. = Họ đã mua vé rồi.
+> He has not called me yet. = Anh ấy vẫn chưa gọi tôi.
 # for và since
-*for* + khoảng thời gian: for two years. *since* + mốc bắt đầu: since 2020.
+| Từ | Đi với | Ví dụ
+| for | khoảng thời gian | for two years, for a long time
+| since | mốc bắt đầu | since 2020, since Monday, since I was ten
 # So với quá khứ đơn
-Có thời điểm đã qua (yesterday, last year, in 2019) thì *phải* dùng quá khứ đơn.
+| | Hiện tại hoàn thành | Quá khứ đơn
+| Thời điểm | không nói rõ | nói rõ, đã qua
+| Dấu hiệu | ever, never, just, since, so far | yesterday, last year, in 2019, ago
+| Ví dụ | I have seen that film. | I saw it last week.
 > I went to Japan in 2019. = Tôi đến Nhật năm 2019.
+# Điểm dễ nhầm
+*have been to*: từng đến rồi về. *have gone to*: đã đi, giờ chưa về.
+> She has gone to Hue. = Cô ấy đi Huế rồi (giờ đang ở đó).
 ! Sai: I have seen him yesterday. Đúng: I *saw* him yesterday.
-! Sai: I live here since 2020. Đúng: I *have lived* here since 2020.`,
+! Sai: I live here since 2020. Đúng: I *have lived* here since 2020.
+! Sai: since three years. Đúng: *for* three years.
+! Sai: I have went. Đúng: I have *gone*. Sau have là V3, không phải quá khứ đơn.
+# Dùng trong IELTS
+Speaking: trả lời bằng hiện tại hoàn thành, rồi kể chi tiết bằng quá khứ đơn.
+> Yes, I have. I went to Laos in 2019. = Có rồi. Tôi đến Lào năm 2019.`,
   q: [
     ['She ___ in Hue since 2015.', ['has lived', 'lives', 'lived'], 'Since báo hiệu việc kéo dài đến nay.'],
     ['We ___ that film last week.', ['saw', 'have seen', 'have saw'], 'Last week là thời điểm đã qua.'],
@@ -56,23 +88,48 @@ up to date|cập nhật, hiện đại|Keep your software up to date.` },
 },
 {
   g: { t: 'Nói về tương lai', h: `
-# will + động từ gốc
-Dự đoán, quyết định ngay lúc nói, lời hứa.
+Tiếng Anh có nhiều cách nói về tương lai. Chọn theo *mức độ chắc chắn* và *đã có kế hoạch hay chưa*.
+# Chọn nhanh
+| Cách nói | Khi nào | Ví dụ
+| will + động từ gốc | quyết định ngay, dự đoán, hứa | I will help you.
+| be going to + động từ gốc | đã có ý định, có dấu hiệu rõ | I am going to move.
+| hiện tại tiếp diễn | đã hẹn, đã chốt | I am meeting Lan at six.
+| hiện tại đơn | lịch cố định của tàu, xe | The train leaves at nine.
+| may, might | có thể, chưa chắc | It might rain.
+# Phủ định và câu hỏi
+| | will | be going to
+| Phủ định | I will not (won't) go. | I am not going to go.
+| Câu hỏi | Will you go? | Are you going to go?
+# will
 > I think prices will rise. = Tôi nghĩ giá sẽ tăng.
-> I will help you. = Để tôi giúp bạn.
-# be going to + động từ gốc
-*Kế hoạch đã định trước* hoặc dự đoán có dấu hiệu rõ.
+> The phone is ringing. I will answer it. = Điện thoại reo kìa. Để tôi nghe.
+> I promise I won't tell anyone. = Tôi hứa sẽ không nói với ai.
+# be going to
 > I am going to study abroad next year. = Năm sau tôi sẽ đi du học (đã có kế hoạch).
 > Look at the clouds! It is going to rain. = Nhìn mây kìa! Sắp mưa rồi.
-# Hiện tại tiếp diễn: lịch hẹn đã chốt
-> I am meeting Lan at six. = Sáu giờ tôi gặp Lan.
-# Sau when, if, before, after
-Dùng *hiện tại đơn* dù nói về tương lai.
+> What are you going to do tonight? = Tối nay bạn định làm gì?
+# Hiện tại tiếp diễn cho lịch hẹn
+> She is seeing the dentist tomorrow. = Mai cô ấy đi khám răng.
+# Sau when, if, before, after, as soon as
+Dùng *hiện tại đơn* dù nói về tương lai. Will chỉ nằm ở vế chính.
 > I will call you when I arrive. = Khi đến nơi tôi sẽ gọi bạn.
-# Nói mức độ chắc chắn
-will certainly (chắc chắn), will probably (có lẽ), may hoặc might (có thể).
+> We will leave when the rain stops. = Chúng ta sẽ đi khi mưa tạnh.
+# Mức độ chắc chắn
+| Mức độ | Cách nói
+| gần như chắc | will certainly, will definitely
+| có lẽ | will probably, is likely to
+| có thể | may, might, could
+| có lẽ không | probably won't, is unlikely to
+> Robots may replace some workers. = Robot có thể thay một số công nhân.
+# Điểm dễ nhầm
+*will* là vừa nghĩ ra lúc nói. *be going to* là đã nghĩ từ trước.
+Probably đứng *sau will* nhưng *trước won't*: will probably, probably won't.
 ! Sai: when I will arrive. Đúng: when I *arrive*.
-! Sai: I will to go. Đúng: I will *go*.`,
+! Sai: I will to go. Đúng: I will *go*.
+! Sai: She going to study. Đúng: She *is* going to study.
+# Dùng trong IELTS
+Speaking hỏi dự định thì dùng be going to. Writing Task 1 có năm tương lai thì dùng will hoặc *is expected to*.
+> By 2050, the figure is expected to reach 9 million. = Đến 2050, con số được dự đoán sẽ đạt 9 triệu.`,
   q: [
     ['We have tickets. We ___ visit Hue in May.', ['are going to', 'will to', 'going to'], 'Đã có vé là kế hoạch định trước. Cần có are.'],
     ['I will text you when I ___ home.', ['get', 'will get', 'am going to get'], 'Sau when dùng hiện tại đơn.'],
@@ -118,21 +175,46 @@ The figure for buses did not change. In both years, 30% of people travelled by b
 },
 {
   g: { t: 'Động từ khuyết thiếu', h: `
-can, could, should, must, may, might đi với *động từ gốc*. Không thêm s, không thêm to.
-# Nghĩa
-*can*: có thể, biết làm. *could*: đã có thể, hoặc có khả năng xảy ra. *should*: nên. *must* và *have to*: phải. *may, might*: có lẽ.
+can, could, should, must, may, might là động từ khuyết thiếu. Chúng thêm nghĩa *có thể, nên, phải* cho động từ chính.
+# Công thức
+| Loại câu | Cách ghép | Ví dụ
+| Khẳng định | can/should... + động từ gốc | She can swim.
+| Phủ định | can/should... + not + động từ gốc | She cannot swim.
+| Câu hỏi | Can/Should... + chủ ngữ + động từ gốc? | Can she swim?
+Ba điều không làm: *không thêm s*, *không thêm to* phía sau, *không dùng do* để hỏi.
+# Nghĩa của từng từ
+| Từ | Nghĩa | Ví dụ
+| can | biết làm, được phép | Can I sit here?
+| could | đã biết làm (quá khứ), hỏi lịch sự | Could you help me?
+| should | nên | You should rest.
+| must | phải (người nói thấy cần) | I must go now.
+| have to | phải (do quy định, hoàn cảnh) | She has to work on Saturdays.
+| may, might | có lẽ | It might rain.
 > You should sleep more. = Bạn nên ngủ nhiều hơn.
+> When I was young, I could run very fast. = Hồi trẻ tôi chạy rất nhanh.
 > Students must wear a uniform. = Học sinh phải mặc đồng phục.
-> It might rain later. = Lát nữa có thể mưa.
+> He might be late tonight. = Tối nay có thể anh ấy đến muộn.
+# have to khác các từ kia
+Have to chia như động từ thường: she *has to*, he *doesn't have to*, *did* you *have to* wait? Nói "đã phải" trong quá khứ dùng *had to*, vì must không có dạng quá khứ.
+> I had to get up early yesterday. = Hôm qua tôi phải dậy sớm.
 # Hai dạng phủ định dễ nhầm
-*mustn't*: cấm. *don't have to*: không cần, làm cũng được.
-> You mustn't smoke here. = Bạn không được hút thuốc ở đây.
-> You don't have to come. = Bạn không cần đến cũng được.
-# Dùng trong Writing Task 2
-Nêu giải pháp bằng *should*. Nói nhẹ bớt bằng *can, may* để câu không quá tuyệt đối.
-> Social media can harm children. = Mạng xã hội có thể gây hại cho trẻ.
+| Dạng | Nghĩa | Ví dụ
+| mustn't | cấm | You mustn't smoke here.
+| don't have to | không cần, làm cũng được | You don't have to come.
+> We don't have to hurry. = Chúng ta không cần vội.
+# Đoán mức độ chắc chắn
+*must be*: chắc là. *might be*: có thể là. *can't be*: không thể là.
+> She must be tired after that long trip. = Chắc cô ấy mệt lắm sau chuyến đi dài đó.
+> That can't be true. = Chuyện đó không thể là thật.
+# Lỗi hay gặp
 ! Sai: She can sings. Đúng: She can *sing*.
-! Sai: You should to go. Đúng: You should *go*.`,
+! Sai: You should to go. Đúng: You should *go*.
+! Sai: Do you can help me? Đúng: *Can you* help me?
+! Sai: He don't have to come. Đúng: He *doesn't* have to come.
+# Dùng trong IELTS
+Nêu giải pháp bằng *should*. Nói nhẹ bớt bằng *can, may, might* để câu không quá tuyệt đối. Đừng viết always, all, never nếu không chắc.
+> The government should invest in public transport. = Chính phủ nên đầu tư vào giao thông công cộng.
+> Social media can harm children. = Mạng xã hội có thể gây hại cho trẻ.`,
   q: [
     ['He can ___ three languages.', ['speak', 'speaks', 'to speak'], 'Sau can là động từ gốc.'],
     ['Tomorrow is Sunday. I ___ get up early.', ["don't have to", "mustn't", "can't"], 'Không bắt buộc, không phải bị cấm.'],
@@ -169,20 +251,45 @@ Supporters believe that the four-day week will become normal. Others think that 
 },
 {
   g: { t: 'Câu bị động', h: `
-Dùng bị động khi *việc được làm* quan trọng hơn *người làm*, hoặc không biết ai làm.
-Cấu trúc: *to be + quá khứ phân từ (V3)*. Thì của câu nằm ở to be.
-> People speak English here. = Chủ động: Người ta nói tiếng Anh ở đây.
-> English is spoken here. = Bị động: Tiếng Anh được nói ở đây.
-# Các thì hay gặp
-Hiện tại: is/are made. Quá khứ: was/were made. Tương lai: will be made. Hoàn thành: has/have been made. Khuyết thiếu: can be made.
-> The bridge was built in 1902. = Cây cầu được xây năm 1902.
-> Plastic can be recycled. = Nhựa có thể được tái chế.
-Muốn nói ai làm, thêm *by*: It was written by Nam Cao.
-# Trong IELTS
-Task 1 mô tả quy trình dùng bị động gần như cả bài.
-> First, the leaves are picked. Then they are dried. = Đầu tiên lá được hái. Sau đó lá được phơi khô.
+Dùng bị động khi *việc được làm* quan trọng hơn *người làm*, hoặc không biết ai làm. Tiếng Việt hay dùng "được, bị".
+> English is spoken here. = Tiếng Anh được nói ở đây.
+# Công thức
+*to be + V3*. Thì của câu nằm ở to be, còn V3 không đổi.
+| Thì | To be | Ví dụ
+| Hiện tại đơn | am/is/are | Rice is grown here.
+| Hiện tại tiếp diễn | is/are being | A road is being built.
+| Quá khứ đơn | was/were | It was built in 1902.
+| Hiện tại hoàn thành | has/have been | It has been closed.
+| Tương lai | will be | It will be sent.
+| Khuyết thiếu | can/should be | It can be recycled.
+# Đổi từ chủ động sang bị động
+Bước 1: đưa *tân ngữ* lên làm chủ ngữ. Bước 2: thêm *to be* đúng thì. Bước 3: đổi động từ thành *V3*. Bước 4: thêm by + người làm nếu cần.
+> They built this school in 2005. = Chủ động: Họ xây trường này năm 2005.
+> This school was built in 2005. = Bị động: Trường này được xây năm 2005.
+> Someone cleans the room every day. = Chủ động: Có người dọn phòng mỗi ngày.
+> The room is cleaned every day. = Bị động: Phòng được dọn mỗi ngày.
+# Phủ định và câu hỏi
+> The letter was not sent. = Lá thư không được gửi.
+> When was this photo taken? = Bức ảnh này được chụp khi nào?
+> Is rice grown here? = Ở đây có trồng lúa không?
+# Khi nào thêm by?
+Chỉ thêm khi người làm *quan trọng*. Bỏ đi nếu là people, someone, they.
+> The book was written by Nam Cao. = Cuốn sách do Nam Cao viết.
+> My bike was stolen last night. = Xe đạp của tôi bị trộm tối qua (không biết ai lấy).
+# Động từ không có bị động
+Những động từ *không có tân ngữ*: happen, die, arrive, come, go, rise, fall, appear.
+> The accident happened at midnight. = Tai nạn xảy ra lúc nửa đêm.
+# Điểm dễ nhầm
+Sau to be là *V3*, không phải quá khứ đơn: was *eaten*, không phải was ate; was *stolen*, không phải was stole.
+To be chia theo *chủ ngữ mới*: The room *is* cleaned, The rooms *are* cleaned.
 ! Sai: The house built in 1990. Đúng: The house *was* built in 1990.
-! Happen, die, arrive không có dạng bị động. Sai: It was happened. Đúng: It *happened*.`,
+! Sai: It was happened. Đúng: It *happened*.
+! Sai: It can recycled. Đúng: It can *be* recycled.
+# Dùng trong IELTS
+Task 1 mô tả quy trình dùng bị động gần như cả bài. Nhiều động từ liền nhau thì chỉ cần một to be.
+> First, the leaves are picked. Then they are dried. = Đầu tiên lá được hái. Sau đó lá được phơi khô.
+> The grapes are picked, washed and dried. = Nho được hái, rửa và phơi khô.
+Task 2 nêu giải pháp: *More money should be spent on health care.*`,
   q: [
     ['This phone ___ in Vietnam.', ['is made', 'makes', 'is making'], 'Điện thoại được làm ra nên dùng bị động.'],
     ['The letter (send) was ___ yesterday.', '=sent', 'V3 của send là sent.'],
@@ -220,18 +327,48 @@ percentage|tỷ lệ phần trăm|The percentage of cyclists doubled.` },
 },
 {
   g: { t: 'Mệnh đề quan hệ', h: `
-Dùng để *nối hai câu* và nói rõ người hoặc vật nào. Đây là cách dễ nhất để có câu phức.
-*who*: người. *which*: vật. *that*: cả hai. *where*: nơi chốn. *whose*: của người đó.
+Mệnh đề quan hệ *nối hai câu* và nói rõ người hoặc vật nào. Đây là cách dễ nhất để có câu phức.
+> I like people who are honest. = Tôi thích người trung thực.
+# Chọn từ nào?
+| Từ | Dùng cho | Ví dụ
+| who | người | the man who called
+| which | vật, con vật | the bus which goes to Hue
+| that | người hoặc vật | the book that I bought
+| where | nơi chốn | the school where I studied
+| whose | của người đó | the girl whose father is a chef
+| when | thời gian | the day when we met
+# Cách nối hai câu
+Bước 1: tìm phần *trùng nhau*. Bước 2: thay nó bằng who, which... Bước 3: đặt mệnh đề *ngay sau danh từ* nó nói tới.
 > I have a friend. She lives in Paris. = Hai câu đơn.
 > I have a friend who lives in Paris. = Một câu phức: Tôi có người bạn sống ở Paris.
+> The bus goes to the airport. It leaves at six. = Hai câu đơn.
+> The bus which goes to the airport leaves at six. = Một câu phức: Xe buýt đi sân bay chạy lúc sáu giờ.
+# Ví dụ với where, whose
 > This is the school where I studied. = Đây là trường tôi từng học.
+> I know a boy whose father is a famous actor. = Tôi biết một cậu bé có bố là diễn viên nổi tiếng.
+# where hay which?
+Xem phần sau có thiếu gì không. *where I studied*: đã đủ ý. *which I visited*: thiếu tân ngữ của visit, nên dùng which.
+> This is the town where I grew up. = Đây là thị trấn nơi tôi lớn lên.
+> This is the town which I visited. = Đây là thị trấn tôi đã ghé thăm.
 # Có dấu phẩy hay không?
-*Không dấu phẩy*: thông tin cần thiết để biết là ai, cái nào. *Có dấu phẩy*: thông tin thêm, bỏ đi vẫn rõ. Khi có dấu phẩy thì không dùng that.
+| | Không dấu phẩy | Có dấu phẩy
+| Thông tin | cần thiết để biết là ai, cái nào | thêm vào, bỏ đi vẫn rõ
+| Dùng that | được | không được
+| Ví dụ | People who smoke... | My father, who is 60, ...
 > My mother, who is 50, works in a bank. = Mẹ tôi, 50 tuổi, làm ở ngân hàng.
-# Bỏ được who, which, that
-Khi ngay sau nó là một chủ ngữ khác.
+# Khi nào bỏ được who, which, that?
+Khi ngay sau nó là *một chủ ngữ khác*. Nếu ngay sau nó là động từ thì không bỏ được.
 > The book (that) I bought is good. = Cuốn sách tôi mua hay lắm.
-! Sai: The man who he called me. Đúng: The man *who called* me. Who đã là chủ ngữ rồi.`,
+> The man who called is my uncle. = Người đàn ông gọi điện là chú tôi (không bỏ who).
+# Điểm dễ nhầm
+Động từ sau who, which chia theo *danh từ đứng trước*: a man who *lives*, people who *live*.
+Câu vẫn cần *động từ chính*: The people who live here *are* friendly.
+! Sai: The man who he called me. Đúng: The man *who called* me.
+! Sai: The film that I saw it was great. Đúng: The film *that I saw* was great.
+! Sai: The boy which won. Đúng: The boy *who* won.
+# Dùng trong IELTS
+Mỗi bài viết nên có vài câu kiểu này để cho thấy bạn dùng được câu phức.
+> Children who read every day learn new words faster. = Trẻ đọc sách mỗi ngày học từ mới nhanh hơn.`,
   q: [
     ['The woman ___ lives next door is a doctor.', ['who', 'which', 'where'], 'Woman là người.'],
     ['This is the café ___ we first met.', ['where', 'which', 'who'], 'Nơi chúng tôi gặp nhau: where.'],
@@ -273,23 +410,44 @@ The reason why I remember her is that she believed in me. Other people thought I
 },
 {
   g: { t: 'Câu điều kiện', h: `
+Câu điều kiện có hai vế: vế *if* (điều kiện) và vế chính (kết quả). Chọn loại theo việc đó *có thật hay tưởng tượng*.
+# Công thức
+| Loại | Vế if | Vế chính | Khi nào
+| 0 | hiện tại đơn | hiện tại đơn | luôn đúng
+| 1 | hiện tại đơn | will + động từ gốc | có thể xảy ra
+| 2 | quá khứ đơn | would + động từ gốc | tưởng tượng, không có thật bây giờ
 # Loại 0: luôn đúng
-If + hiện tại đơn, hiện tại đơn.
 > If you heat ice, it melts. = Nếu đun nóng đá thì đá tan.
+> Plants die if they don't get water. = Cây chết nếu không có nước.
 # Loại 1: có thể xảy ra
-If + *hiện tại đơn*, *will* + động từ gốc.
 > If it rains, I will stay home. = Nếu mưa, tôi sẽ ở nhà.
-# Loại 2: tưởng tượng, không có thật ở hiện tại
-If + *quá khứ đơn*, *would* + động từ gốc. To be dùng were cho mọi ngôi.
+> What will you do if she says no? = Bạn sẽ làm gì nếu cô ấy nói không?
+Vế chính cũng dùng được *can, may, should* hoặc câu mệnh lệnh.
+> If you are tired, go to bed. = Nếu mệt thì đi ngủ đi.
+# Loại 2: tưởng tượng
+Hình thức là quá khứ, nhưng nghĩa là *hiện tại*. To be thường dùng *were* cho mọi ngôi. Khi nói, người bản xứ cũng dùng was.
 > If I had more money, I would travel. = Nếu có nhiều tiền hơn, tôi sẽ đi du lịch (thực tế không có).
+> If he were tall, he would play basketball. = Nếu cao, anh ấy sẽ chơi bóng rổ (thực tế không cao).
+Khuyên ai đó: *If I were you, I would...*
 > If I were you, I would apply. = Nếu là bạn, tôi sẽ nộp đơn.
+# Loại 1 hay loại 2?
+> If I have time, I will help you. = Có thể tôi sẽ rảnh.
+> If I had time, I would help you. = Tôi đang không rảnh, chỉ tưởng tượng.
 # unless: trừ khi
+Unless bằng *if ... not*. Vì đã có nghĩa phủ định nên không thêm not.
 > You will fail unless you study. = Bạn sẽ trượt trừ khi bạn học.
-If đứng đầu câu thì có dấu phẩy ở giữa. If đứng giữa thì không.
-# Trong Writing Task 2
-Loại 1 rất hợp để nêu kết quả của giải pháp.
+# Dấu phẩy
+If đứng *đầu câu* thì có dấu phẩy ở giữa. If đứng *giữa* thì không.
+# Điểm dễ nhầm
+Will và would *không nằm trong vế if*. Đây là lỗi hay gặp nhất.
+Hai vế phải *cùng loại*: had đi với would, have đi với will.
+! Sai: If it will rain. Đúng: If it *rains*.
+! Sai: If I had a car, I will drive. Đúng: If I had a car, I *would* drive.
+! Sai: Unless you don't hurry. Đúng: *Unless you hurry*.
+# Dùng trong IELTS
+Loại 1 hợp để nêu kết quả của giải pháp. Loại 2 hợp khi Speaking Part 3 hỏi chuyện giả định.
 > If governments invest in buses, traffic will improve. = Nếu chính phủ đầu tư xe buýt, giao thông sẽ khá hơn.
-! Sai: If it will rain. Đúng: If it *rains*.`,
+> If there were no cars, the air would be much cleaner. = Nếu không có ô tô, không khí sẽ sạch hơn nhiều.`,
   q: [
     ['If you ___ hard, you will pass.', ['study', 'will study', 'studied'], 'Loại 1: vế if dùng hiện tại đơn.'],
     ['If I ___ rich, I would buy a house.', ['were', 'am', 'will be'], 'Loại 2: tưởng tượng, dùng were.'],
@@ -326,24 +484,50 @@ Free transport can still be valuable. It gives poorer people access to jobs, sch
 },
 {
   g: { t: 'Động từ-ing hay to + động từ', h: `
-Khi hai động từ đi liền nhau, động từ thứ hai đổi dạng theo động từ thứ nhất.
-# Theo sau là động từ-ing
-enjoy, avoid, finish, suggest, consider, mind, practise, keep.
+Khi hai động từ đi liền nhau, động từ thứ hai *đổi dạng theo động từ thứ nhất*. Tiếng Việt không đổi, nên phải học thuộc.
+# Ba nhóm
+| Theo sau là | Động từ thứ nhất
+| động từ-ing | enjoy, avoid, finish, suggest, consider, mind, practise, keep
+| to + động từ | want, need, decide, hope, plan, learn, agree, refuse, would like
+| cả hai, nghĩa gần giống | like, love, hate, prefer, start, begin
 > I enjoy reading. = Tôi thích đọc sách.
-# Theo sau là to + động từ
-want, need, decide, hope, plan, learn, agree, refuse, would like.
+> Do you mind closing the door? = Bạn đóng cửa giúp được không?
 > She decided to leave. = Cô ấy quyết định rời đi.
+> We hope to see you soon. = Chúng tôi mong sớm gặp bạn.
+# Có người ở giữa
+| Cách ghép | Động từ | Ví dụ
+| động từ + người + to | want, ask, tell, help, allow | She asked me to wait.
+| động từ + người + động từ gốc | make, let, help | They let me go.
+> My parents let me travel. = Bố mẹ cho tôi đi du lịch.
+> My boss made me work late. = Sếp bắt tôi làm muộn.
+Help dùng được cả hai: help me *carry* hoặc help me *to carry*.
 # Sau giới từ luôn là ing
+Giới từ là in, at, of, for, about, without, before, after.
 > She is good at singing. = Cô ấy hát giỏi.
 > Thank you for helping me. = Cảm ơn bạn đã giúp tôi.
+> He left without saying goodbye. = Anh ấy đi mà không chào.
 # Ing làm chủ ngữ
+Muốn một việc làm chủ ngữ thì thêm ing. Động từ sau nó chia *số ít*.
 > Learning a language takes time. = Học một ngôn ngữ cần thời gian.
 # Nói mục đích: to + động từ
 > I went out to buy milk. = Tôi ra ngoài để mua sữa.
-# make và let + người + động từ gốc
-> My parents let me travel. = Bố mẹ cho tôi đi du lịch.
+# It is + tính từ + to
+> It is difficult to find a job. = Tìm việc rất khó.
+# Đổi nghĩa khi đổi dạng
+| | + ing | + to
+| stop | stop smoking: bỏ hút thuốc | stop to smoke: dừng lại để hút
+| remember | remember locking: nhớ là đã khóa | remember to lock: nhớ phải khóa
+| try | try calling: thử gọi xem sao | try to call: cố gọi
+# Điểm dễ nhầm
+Trong *look forward to* và *be used to*, chữ to là giới từ nên theo sau là ing: I look forward to *meeting* you.
+*Spend time* + ing: I spend a lot of time *playing* games.
 ! Sai: Learn English is hard. Đúng: *Learning* English is hard.
-! Sai: for buy milk. Đúng: *to buy* milk.`,
+! Sai: for buy milk. Đúng: *to buy* milk.
+! Sai: I enjoy to read. Đúng: I enjoy *reading*.
+! Sai: They let me to go. Đúng: They let me *go*.
+# Dùng trong IELTS
+Lấy ing làm chủ ngữ giúp câu trong Task 2 gọn và tự nhiên.
+> Building more parks would help people to stay healthy. = Xây thêm công viên sẽ giúp mọi người khỏe mạnh.`,
   q: [
     ['I want ___ a new language.', ['to learn', 'learning', 'learn'], 'Want + to + động từ.'],
     ['She avoids ___ at night.', ['driving', 'to drive', 'drive'], 'Avoid + ing.'],
@@ -384,19 +568,45 @@ share|chia sẻ|Think before you share a story.` },
 },
 {
   g: { t: 'Từ nối câu và ý', h: `
-Từ nối cho người đọc biết quan hệ giữa các ý. Chọn theo *nghĩa* và theo *cấu trúc*.
+Từ nối cho người đọc biết quan hệ giữa các ý. Chọn theo *nghĩa* và theo *cấu trúc* phía sau.
+# Ba nhóm theo cấu trúc
+| Nhóm | Theo sau là | Từ
+| nối hai vế trong một câu | câu đủ chủ ngữ, động từ | and, but, so, because, although, while
+| mở đầu câu mới | dấu phẩy rồi câu | However, Therefore, In addition
+| đi với danh từ | danh từ hoặc động từ-ing | because of, due to, despite
+# Chọn theo nghĩa
+| Nghĩa | Trong một câu | Mở câu mới | Với danh từ
+| thêm ý | and | In addition, Moreover | as well as
+| trái ngược | but, although, while | However, In contrast | despite
+| lý do | because, since, as | không có | because of, due to
+| kết quả | so | Therefore, As a result | không có
+| ví dụ | không có | For example | such as
 # Nối hai vế trong một câu
-and (và), but (nhưng), so (nên), because (vì), *although* (mặc dù), while (trong khi).
 > Although it was late, he kept working. = Mặc dù đã muộn, anh ấy vẫn làm việc.
-# Mở đầu câu mới, có dấu phẩy theo sau
-However (tuy nhiên), Therefore (do đó), In addition (thêm vào đó), For example (ví dụ), As a result (kết quả là), In contrast (ngược lại).
+> He was tired, so he went to bed early. = Anh ấy mệt nên đi ngủ sớm.
+> I like tea, while my sister prefers coffee. = Tôi thích trà, còn chị tôi thích cà phê hơn.
+# Mở đầu câu mới
 > Cars are fast. However, they cause pollution. = Ô tô nhanh. Tuy nhiên, chúng gây ô nhiễm.
-# Đi với danh từ, không đi với câu
-because of, due to (do), despite (bất chấp).
+> It rained all night. As a result, the road was closed. = Mưa suốt đêm. Kết quả là đường bị đóng.
+> Cycling is cheap. In addition, it is good for you. = Đi xe đạp rẻ. Thêm nữa, nó tốt cho sức khỏe.
+# Đi với danh từ
 > The match stopped because of the rain. = Trận đấu dừng vì mưa.
-! Sai: Although he is rich, but he is sad. Đúng: *Although* he is rich, he is sad. Chỉ dùng một trong hai.
+> We went out despite the rain. = Chúng tôi vẫn ra ngoài bất chấp trời mưa.
+> I like sports such as football. = Tôi thích các môn thể thao như bóng đá.
+# Ba cách nói cùng một ý
+> Although it was raining, we went out. = Although + câu.
+> Despite the rain, we went out. = Despite + danh từ.
+> It was raining. However, we went out. = Hai câu riêng.
+# Điểm dễ nhầm
+Tiếng Việt nói "mặc dù ... nhưng", "vì ... nên". Tiếng Anh *chỉ dùng một* trong hai từ.
+*Because* + câu, *because of* + danh từ. *Although* + câu, *despite* + danh từ.
+! Sai: Although he is rich, but he is sad. Đúng: *Although* he is rich, he is sad.
+! Sai: Because I was hungry, so I ate. Đúng: *Because* I was hungry, I ate.
 ! Sai: It is cheap, however it is slow. Đúng: It is cheap. *However,* it is slow.
-! Đừng bắt đầu mọi câu bằng từ nối. Giám khảo coi đó là máy móc.`,
+! Sai: Despite he was tired. Đúng: *Although* he was tired.
+# Dùng trong IELTS
+Đừng bắt đầu mọi câu bằng từ nối, bài sẽ nghe máy móc. Mỗi đoạn dùng vài từ, đúng nghĩa là đủ. Task 1 hay dùng *while, whereas* để so sánh.
+> Sales of tea rose, whereas sales of coffee fell. = Doanh số trà tăng, còn cà phê giảm.`,
   q: [
     ['___ it was raining, we went out.', ['Although', 'Despite', 'But'], 'Sau đó là một mệnh đề đủ chủ ngữ và động từ.'],
     ['The flight was cancelled ___ the storm.', ['because of', 'because', 'although'], 'The storm là danh từ nên dùng because of.'],
@@ -434,22 +644,49 @@ Một đoạn chỉ có *một ý chính*. Nhiều ý mà không giải thích t
 {
   g: { t: 'Viết câu dài mà vẫn đúng', h: `
 Muốn đạt band 6 trở lên, bạn cần *trộn câu đơn và câu phức*. Câu dài mà sai thì không giúp ích.
+> When it rains, I take the bus. = Khi trời mưa, tôi đi xe buýt.
+# Ba loại câu
+| Loại | Cách ghép | Ví dụ
+| Câu đơn | một chủ ngữ + động từ | Buses are cheap.
+| Câu ghép | câu, and/but/so câu | Buses are cheap, but they are slow.
+| Câu phức | mệnh đề chính + mệnh đề phụ | Many people use buses because they are cheap.
 # Mệnh đề chính và mệnh đề phụ
-Mệnh đề phụ bắt đầu bằng because, although, when, if, who, which, that. Nó *không đứng một mình* được.
-> Because buses are cheap. = SAI: mới có nửa câu.
-> Many people use buses because they are cheap. = ĐÚNG: đủ hai vế.
+Mệnh đề phụ bắt đầu bằng *because, although, when, if, while, who, which, that*. Nó *không đứng một mình* được.
+! Sai: Because buses are cheap. (mới có nửa câu) Đúng: Many people use buses *because they are cheap*.
+Mệnh đề phụ đứng trước thì có dấu phẩy: *When I got home, my mother was cooking.* Đứng sau thì thường không cần.
 # Hai câu không nối bằng dấu phẩy
-> Cities are noisy, people feel stressed. = SAI.
-> Cities are noisy, so people feel stressed. = ĐÚNG: có từ nối so.
+! Sai: Cities are noisy, people feel stressed.
+Có ba cách sửa:
+> Cities are noisy. People feel stressed. = Tách thành hai câu.
+> Cities are noisy, so people feel stressed. = Thêm từ nối so.
+> Because cities are noisy, people feel stressed. = Dùng mệnh đề phụ.
+# Bốn cách kéo dài câu
+| Cách | Ví dụ
+| thêm lý do | I like my job because it is creative.
+| thêm mệnh đề quan hệ | I have a job that I enjoy.
+| thêm điều kiện | If I had time, I would travel.
+| thêm mệnh đề that | I believe that education is important.
 # Mệnh đề that sau động từ
+Đi sau think, believe, say, know, agree. Khi nói có thể bỏ that.
 > I believe that education is important. = Tôi tin rằng giáo dục quan trọng.
+> I agree that education should be free. = Tôi đồng ý rằng giáo dục nên miễn phí.
 # Cụm danh từ
-Tính từ đứng *trước* danh từ, ngược với tiếng Việt. Trong cụm hai danh từ, từ chính đứng *cuối*.
+Tính từ đứng *trước* danh từ, ngược với tiếng Việt. Trong cụm hai danh từ, từ chính đứng *cuối*, từ đứng trước thường là số ít.
 > a serious problem = một vấn đề nghiêm trọng
 > air pollution = ô nhiễm không khí
+> an English teacher = giáo viên tiếng Anh
+Nhiều tính từ thì xếp: *ý kiến, kích thước, tuổi, màu*: a nice big old red car.
 # Cách tự kiểm tra
-Đếm động từ đã chia. Có hai động từ chia thì cần một từ nối.
-! Sai: a problem serious. Đúng: a *serious problem*.`,
+Đếm *động từ đã chia* trong câu. Hai động từ thì cần *một* từ nối. Ba động từ thì cần *hai* từ nối.
+> People who live in cities often feel stressed. = Hai động từ (live, feel), một từ nối (who). Đúng.
+# Lỗi hay gặp
+! Sai: a problem serious. Đúng: *a serious problem*.
+! Sai: There are many people live here. Đúng: There are many people *who live* here.
+! Sai: Students who study abroad they learn a lot. Đúng: Students who study abroad *learn* a lot.
+! Sai: In my opinion, I think that... Đúng: chỉ dùng *In my opinion* hoặc *I think*.
+# Dùng trong IELTS
+Mỗi đoạn văn nên có cả câu ngắn và câu dài. Câu ngắn nêu ý, câu dài giải thích.
+> Cities offer more jobs. However, many people who move there find that life is expensive. = Thành phố có nhiều việc hơn. Tuy nhiên, nhiều người chuyển đến thấy cuộc sống đắt đỏ.`,
   q: [
     ['Câu nào hoàn chỉnh?', ['I stayed home because I was ill.', 'Because I was ill.', 'When I was ill and tired.'], 'Hai câu còn lại chỉ là mệnh đề phụ.'],
     ['Câu nào đúng?', ['It was late, so we left.', 'It was late, we left.', 'It was late so, we left.'], 'Cần từ nối so đứng sau dấu phẩy.'],
@@ -488,23 +725,61 @@ I think people will probably study online more often. As a result, lessons may b
 {
   g: { t: 'Tổng ôn: các lỗi hay gặp nhất', h: `
 Bài này gom lỗi của người Việt học tiếng Anh. Dùng nó làm danh sách soát bài trước khi nộp.
+# Danh sách soát bài
+| Kiểm tra | Tự hỏi
+| Động từ | Câu nào cũng có động từ chưa?
+| Chữ s | he, she, it đã thêm s chưa?
+| Thì | Có lẫn quá khứ và hiện tại không?
+| Danh từ | Số nhiều có s, số ít có a, an, the chưa?
+| Từ nối | Có dùng thừa but, so không?
 # 1. Chủ ngữ và động từ phải hợp nhau
-> The number of cars is rising. = The number of đi với động từ số ít.
-> A number of people are waiting. = A number of đi với động từ số nhiều.
-Everyone, each, nobody đi với *số ít*: Everyone *has* a phone.
+| Chủ ngữ | Động từ | Ví dụ
+| The number of + số nhiều | số ít | The number of cars is rising.
+| A number of + số nhiều | số nhiều | A number of shops have closed.
+| everyone, each, nobody | số ít | Everyone has a phone.
+| one of + số nhiều | số ít | One of my friends lives in Japan.
+| people, children, police | số nhiều | People are friendly.
+> The number of cars is rising. = Số lượng ô tô đang tăng.
+> A number of people are waiting. = Một số người đang đợi.
 # 2. Thì phải nhất quán
 Kể chuyện đã qua thì giữ quá khứ đến hết. Nêu ý kiến chung thì dùng hiện tại đơn.
+> He opened the door and saw a dog. = Anh ấy mở cửa và thấy một con chó.
 # 3. Thiếu to be
-> She is afraid of dogs. = Afraid là tính từ, phải có is.
+> She is afraid of dogs. = Cô ấy sợ chó. Afraid là tính từ, phải có is.
 # 4. Tính từ đuôi ing và ed
-*ing*: gây ra cảm giác. *ed*: cảm thấy.
+*ing*: thứ gây ra cảm giác. *ed*: người cảm thấy.
+| Gây ra | Cảm thấy
+| boring | bored
+| interesting | interested
+| tiring | tired
+| surprising | surprised
+| shocking | shocked
 > The lesson is boring, so I am bored. = Bài học gây chán nên tôi thấy chán.
+> I was surprised by the news. = Tôi ngạc nhiên vì tin đó.
 # 5. Giới từ hay sai
-depend *on*, listen *to*, good *at*, interested *in*, discuss (không có about).
-# 6. Quên s
-Kiểm tra danh từ số nhiều và động từ của he, she, it.
+| Cụm từ | Nghĩa
+| depend on | phụ thuộc vào
+| listen to | nghe
+| good at, bad at | giỏi, kém về
+| interested in | quan tâm tới
+| married to | kết hôn với
+| afraid of | sợ
+| different from | khác với
+> It depends on the weather. = Còn tùy thời tiết.
+# 6. Động từ không cần giới từ
+*discuss* the plan, *enter* the room, *marry* him, *lack* money. Tiếng Việt có "về, vào, với" nhưng tiếng Anh không có.
+> We discussed the plan. = Chúng tôi thảo luận về kế hoạch.
+Explain thì cần to trước người: She explained the rule *to me*.
+# 7. Vị trí của very và very much
+*very* + tính từ: very happy. *very much* đứng cuối câu, sau tân ngữ.
+> I like this city very much. = Tôi rất thích thành phố này.
+# Lỗi hay gặp
 ! Sai: We discussed about the plan. Đúng: We *discussed the plan*.
-! Sai: I very like it. Đúng: I like it *very much*.`,
+! Sai: I very like it. Đúng: I like it *very much*.
+! Sai: He is boring with his job. Đúng: He is *bored* with his job.
+! Sai: Everybody have a dream. Đúng: Everybody *has* a dream.
+# Dùng trong IELTS
+Dành *3 phút cuối* mỗi bài viết để soát theo bảng ở đầu bài. Soát mỗi lượt một loại lỗi thì dễ thấy hơn.`,
   q: [
     ['The number of students ___ rising.', ['is', 'are', 'be'], 'The number of đi với số ít.'],
     ['I was ___ in the film, so I left.', ['not interested', 'not interesting', 'no interest'], 'Người cảm thấy thì dùng đuôi ed.'],

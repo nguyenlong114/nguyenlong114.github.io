@@ -16,6 +16,9 @@ days.forEach((d, i) => {
     assert(!seen.has(w.en), `trùng từ ${w.en}`);
     seen.add(w.en);
   }
+  // Lý thuyết: bảng đều cột, ví dụ có nghĩa tiếng Việt, chữ đậm đóng đủ dấu *.
+  for (const t of d.g.h.match(/(?:^\|.*\n?)+/gm)) assert.equal(new Set(t.trim().split('\n').map((r) => r.split('|').length)).size, 1, `${at}: bảng lệch cột`);
+  for (const l of d.g.h.split('\n')) assert(l.split('*').length % 2 && (!l.startsWith('> ') || l.split(' = ').length === 2), `${at}: ${l}`);
   assert.equal(d.g.q.length, 50, at);
   assert.equal(new Set(d.g.q.map((q) => `${q[0]}${q[1]}`)).size, 50, `${at}: trùng câu`);
   for (const [q, a, why] of d.g.q) {

@@ -250,6 +250,7 @@ function sourcesPage() {
   <h2>Bài đọc và bài nghe</h2><p>Bài của cơ quan chính phủ Mỹ, nhìn chung không có bản quyền tại Mỹ. Web đã rút gọn và chỉnh nhẹ câu chữ. Câu hỏi và lời giải do web tự soạn.</p><ul>${exams.filter((e) => e.src).map((e) => outLink(e.src)).join('')}</ul>
   <p class="soft">Quy định dùng lại: <a href="https://www.nps.gov/aboutus/disclaimer.htm" target="_blank" rel="noopener">National Park Service</a>, <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/" target="_blank" rel="noopener">NASA</a>, <a href="https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications" target="_blank" rel="noopener">NIST</a>, <a href="https://oceanservice.noaa.gov/disclaimer.html" target="_blank" rel="noopener">NOAA</a>.</p>
   <h2>Bài Speaking</h2><p>Câu hỏi và bài mẫu do web tự soạn. Cấu trúc phần thi theo <a href="https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-speaking" target="_blank" rel="noopener">IELTS.org</a>, độ khó dựa theo <a href="https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-speaking-band-descriptors.pdf" target="_blank" rel="noopener">bảng tiêu chí chấm nói</a>. Chủ đề chọn từ các nhóm chủ đề quen thuộc mà <a href="https://ielts.idp.com/bangladesh/about/news-and-articles/article-ielts-speaking-topics" target="_blank" rel="noopener">IDP</a> và <a href="https://www.ieltsliz.com/ielts-speaking-topics" target="_blank" rel="noopener">IELTS Liz</a> nhắc tới. IELTS không công bố trước đề nói, nên đây không phải đề dự đoán.</p>
+  <h2>Ngữ pháp</h2><p>Lời giải thích, ví dụ và bài tập do web tự soạn. Trang để tra cứu thêm:</p><ul>${[['Cambridge Dictionary: English Grammar Today', 'https://dictionary.cambridge.org/grammar/british-grammar/'], ['British Council LearnEnglish: Grammar', 'https://learnenglish.britishcouncil.org/free-resources/grammar']].map(outLink).join('')}</ul>
   <h2>Đề chính thức</h2><p>Đề của IELTS, British Council, IDP và Cambridge có bản quyền. Web không chép, chỉ dẫn link.</p><ul>${OFFICIAL.map(outLink).join('')}</ul>
   <p class="warn">Đây là trang tự học cá nhân, không thuộc và không được IELTS, British Council, IDP, Cambridge, NASA, NIST, NOAA hay National Park Service bảo trợ. Các tên này thuộc về chủ sở hữu của chúng.</p>`;
 }
@@ -395,7 +396,12 @@ const head = (i, p) => `${stepper(i, p)}<p class="crumb"><a href="#/ngay/${i + 1
 
 function rich(text) {
   const inline = (s) => esc(s).replace(/\*(.+?)\*/g, '<strong>$1</strong>');
-  return text.trim().split('\n').map((l) => {
+  // Các dòng bắt đầu bằng | nằm liền nhau là một bảng, dòng đầu là tiêu đề cột.
+  return text.match(/(?:^\|.*\n?)+|^.+$/gm).map((l) => {
+    if (l.startsWith('|')) {
+      const [first, ...rest] = l.trim().split('\n').map((r) => r.slice(1).split('|').map((c) => inline(c.trim())));
+      return `<div class="gt" tabindex="0"><table><tr>${first.map((c) => `<th scope="col">${c}</th>`).join('')}</tr>${rest.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+    }
     if (l.startsWith('# ')) return `<h2>${inline(l.slice(2))}</h2>`;
     if (l.startsWith('! ')) return `<p class="warn">${inline(l.slice(2))}</p>`;
     if (l.startsWith('> ')) { const [en, vi] = l.slice(2).split(' = '); return `<p class="ex"><b class="en" lang="en">${inline(en)}</b><span>${inline(vi || '')}</span></p>`; }
