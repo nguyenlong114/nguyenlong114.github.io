@@ -1,6 +1,7 @@
 import { days, grams, LESSONS, exams, examWords, packs, stages, gaps, notes, byWord, dict, families, formPages, formQuestion, formsText, synGroups, synWrong, synBlank, related, lookup, sentences, blanks, sameWord, compareText, parseGrade, mocks, mockParts, bandOf, dueAfter, grade, isRight, norm, merge } from './logic.js';
 import { tips, tipSources, countedSources } from './meo.js';
 import sounds from './phat-am.js';
+import { officialFull, officialParts } from './chinh-thuc.js';
 import * as cloud from './sync.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -239,7 +240,7 @@ function examList() {
   app.innerHTML = `<h1>Luyện đề IELTS Academic</h1><p>Bài đọc dài, đủ dạng câu hỏi và có đồng hồ như thi thật. Độ khó khoảng band 6.0-6.5. Mỗi bài là một phần riêng, bạn chọn đúng phần mình yếu để luyện. Muốn làm trọn 40 câu thì chọn Thi thử. Speaking thật gồm 3 phần, dài 11-14 phút. <a href="#/meo">Xem mẹo làm bài</a></p>
   <section class="group"><h2>Thi thử trọn 40 câu</h2><div>${mocksHtml()}</div></section>
   ${[['v', 'Từ vựng, nên học trước'], ['R', 'Reading'], ['L', 'Listening'], ['W', 'Writing'], ['S', 'Speaking']].map(([k, name]) => `<section class="group"><h2 class="withchip">${chip(k)}${name}</h2><div>${examsHtml(k)}</div></section>`).join('')}
-  <h2>Đề miễn phí từ đơn vị tổ chức thi</h2><p>Các đề này có bản quyền, nên web chỉ dẫn link để bạn làm trên trang của họ.</p><ul>${OFFICIAL.map(outLink).join('')}</ul>
+  <h2>Đề thi thử chính thức</h2><p>Đề của IELTS.org, IDP và Cambridge, làm trên trang của họ.</p><p><a class="btn" href="#/de-chinh-thuc">Xem đề chính thức</a></p>
   <p class="soft">Câu hỏi trong web tự soạn theo khuôn IELTS, không phải đề thi chính thức. <a href="#/nguon">Nguồn và bản quyền</a></p>`;
 }
 const outLink = ([t, url]) => `<li><a href="${url}" target="_blank" rel="noopener">${t}</a></li>`;
@@ -249,6 +250,19 @@ const OFFICIAL = [
   ['IDP: đề luyện Academic', 'https://ielts.idp.com/srilanka/prepare/ielts-academic-practice-test'],
   ['Cambridge English: tài liệu ôn IELTS', 'https://www.cambridgeenglish.org/exams-and-tests/ielts/preparation/'],
 ];
+const ext = (label, url, title) => `<a href="${url}" target="_blank" rel="noopener"${title ? ` aria-label="${esc(`${label}: ${title}`)}"` : ''}>${esc(label)}</a>`;
+const officialRows = (list) => `<ul class="out">${list.map(([t, note, by, url, more]) => `<li><b>${ext(t, url)}</b><span class="soft">${by}. ${note}</span>${more.length ? `<span class="keys">${more.map(([l, u]) => ext(l, u, t)).join('')}</span>` : ''}</li>`).join('')}</ul>`;
+function officialPage() {
+  app.className = 'wide';
+  app.innerHTML = `<p class="crumb"><a href="#/de">Luyện đề</a> <span class="soft">/ Đề chính thức</span></p><h1>Đề thi thử chính thức</h1>
+  <p>Đề mẫu do chính các đơn vị tổ chức thi IELTS đăng miễn phí: IELTS.org, IDP và Cambridge. Đây là đề mẫu và đề luyện, không phải đề của một kỳ thi vừa diễn ra.</p>
+  <ul><li>Bấm vào tên đề thì trang của họ mở ở tab mới. Đề có bản quyền nên web chỉ dẫn link, không chép về.</li><li>Kết quả không lưu vào web này. Bạn tự so với đáp án rồi ghi lại số câu đúng.</li><li>Đề làm trên máy nên mở bằng máy tính.</li></ul>
+  <section class="group"><h2>Đề trọn bộ từng kỹ năng</h2><div>${Object.keys(SKILL).map((k) => `<h3 class="withchip">${chip(k)}${NAMES[k]}</h3>${officialRows(officialFull.filter((x) => x[0] === k).map((x) => x.slice(1)))}`).join('')}</div></section>
+  <h2>Đề lẻ, chia theo từng part</h2><p>Phần lớn Reading và Listening ở đây là trích đoạn, chỉ có vài câu. Speaking là bộ câu hỏi rút gọn.</p>
+  ${Object.keys(SKILL).map((k) => `<section class="group"><h2 class="withchip">${chip(k)}${NAMES[k]}</h2><div>${k === 'L' ? '<p>Cả ba đề lẻ nằm trong một tệp nén của Cambridge (8 MB). Tải về, giải nén, mở thư mục <strong>Listening</strong> để lấy câu hỏi, đáp án và lời thoại. Audio ở thư mục <strong>Tasks Auido</strong>.</p>' : ''}${officialParts.filter((x) => x[0] === k).map(([, part, list]) => `<details class="stage part"><summary><b>${part}</b><span class="soft">${list.length} đề</span></summary>${officialRows(list)}</details>`).join('')}${k === 'L' ? '<p class="soft">Part 4 chưa tìm được đề lẻ còn mở được. Bạn làm Part 4 trong đề Listening trọn 40 câu ở trên.</p>' : ''}</div></section>`).join('')}
+  <h2>Trang gốc</h2><p>Các đơn vị có thể thêm hoặc gỡ đề. Link nào hỏng thì vào thẳng trang gốc:</p><ul>${OFFICIAL.map(outLink).join('')}${outLink(['British Council: thi làm quen cả 4 kỹ năng (phải nhập tên và email)', 'https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/ielts-familiarisation-test'])}</ul>
+  <p class="soft">Web này không thuộc và không được các đơn vị trên bảo trợ. Link kiểm tra ngày 1/1/2027.</p>`;
+}
 function sourcesPage() {
   const by = '<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>';
   const list = (name, url, n, change) => `<li><a href="${url}" target="_blank" rel="noopener">${name}</a>, tác giả Charles Browne, Brent Culligan và Joseph Phillips. Giấy phép ${by}. Web lấy ${n} từ chưa có, ${change}đổi sang chính tả Anh, tự thêm nghĩa tiếng Việt và cụm từ. Phần đã chỉnh này cũng theo giấy phép ${by}.</li>`;
@@ -384,7 +398,7 @@ function planPage() {
 const NAMES = { g: 'Ngữ pháp', v: 'Từ vựng', ...SKILL };
 const tally = (k) => { const l = lessons(k); return [l.filter((i) => done(i, partOf(k))).length, l.length]; };
 function skillsPage() {
-  app.innerHTML = `<h1>Kỹ năng</h1><ul class="tiles">${Object.keys(NAMES).map((k) => { const [a, b] = tally(k); return `<li><a href="#/muc/${k}">${chip(k)}<b>${NAMES[k]}</b><small>${a}/${b} bài</small></a></li>`; }).join('')}<li><a href="#/chep">${chip('L')}<b>Nghe chép chính tả</b><small>${dictations.filter((x) => done('d', x.id)).length}/${dictations.length} bài</small></a></li><li><a href="#/phat-am"><span class="chip k-S">${icon('sound')}</span><b>Phát âm</b><small>${sounds.filter((_, n) => done('a', n)).length}/${sounds.length} bài</small></a></li><li><a href="#/so-loi"><span class="chip k-W">${icon('note')}</span><b>Sổ lỗi sai</b><small>${openErrors().length} câu</small></a></li><li><a href="#/meo"><span class="chip k-R">${icon('tip')}</span><b>Mẹo làm bài</b><small>${tips.length} phần</small></a></li></ul>`;
+  app.innerHTML = `<h1>Kỹ năng</h1><ul class="tiles">${Object.keys(NAMES).map((k) => { const [a, b] = tally(k); return `<li><a href="#/muc/${k}">${chip(k)}<b>${NAMES[k]}</b><small>${a}/${b} bài</small></a></li>`; }).join('')}<li><a href="#/de-chinh-thuc"><span class="chip k-v">${icon('target')}</span><b>Đề chính thức</b><small>Link IELTS.org, IDP</small></a></li><li><a href="#/chep">${chip('L')}<b>Nghe chép chính tả</b><small>${dictations.filter((x) => done('d', x.id)).length}/${dictations.length} bài</small></a></li><li><a href="#/phat-am"><span class="chip k-S">${icon('sound')}</span><b>Phát âm</b><small>${sounds.filter((_, n) => done('a', n)).length}/${sounds.length} bài</small></a></li><li><a href="#/so-loi"><span class="chip k-W">${icon('note')}</span><b>Sổ lỗi sai</b><small>${openErrors().length} câu</small></a></li><li><a href="#/meo"><span class="chip k-R">${icon('tip')}</span><b>Mẹo làm bài</b><small>${tips.length} phần</small></a></li></ul>`;
 }
 function stagesHtml() {
   const next = packs[nextPack()];
@@ -1164,6 +1178,7 @@ function route() {
   else if (page === 'tai-khoan') accountPage();
   else if (page === 'de') { const e = EXAM.find((x) => x.id === n); if (e) examPage(e); else examList(); }
   else if (page === 'thi-thu' && mocks.some((m) => m.id === n)) mockPage(mocks.find((m) => m.id === n));
+  else if (page === 'de-chinh-thuc') officialPage();
   else if (page === 'phat-am') { if (sounds[i]) soundPage(i); else soundsPage(); }
   else if (page === 'ke-hoach') planPage();
   else if (page === 'nguon') sourcesPage();
@@ -1180,7 +1195,7 @@ function route() {
   else if (page === 'muc' && (SKILL[n] || n === 'g' || n === 'v')) listPage(n);
   else if (page === 'ngay' && days[i]) ({ g: grammarPage, v: vocabPage, s: skillPage }[part] || dayPage)(i);
   else home();
-  const active = page === 'tu' || page === 'ho-tu' || page === 'gan-nghia' ? '#/muc/v' : page === 'nang-cao' || page === 'tron' ? '#/muc/g' : page === 'chep' ? '#/chep' : page === 'phat-am' ? '#/phat-am' : page === 'thi-thu' ? '#/de' : page === 'so-loi' ? '#/so-loi' : page === 'ke-hoach' ? '#/ke-hoach' : page === 'muc' ? (n ? `#/muc/${n}` : '#/muc') : page === 'on-tap' || page === 'tai-khoan' || page === 'de' || page === 'meo' ? `#/${page}` : '#/';
+  const active = page === 'tu' || page === 'ho-tu' || page === 'gan-nghia' ? '#/muc/v' : page === 'nang-cao' || page === 'tron' ? '#/muc/g' : page === 'chep' ? '#/chep' : page === 'phat-am' ? '#/phat-am' : page === 'thi-thu' ? '#/de' : page === 'so-loi' ? '#/so-loi' : page === 'ke-hoach' ? '#/ke-hoach' : page === 'muc' ? (n ? `#/muc/${n}` : '#/muc') : page === 'on-tap' || page === 'tai-khoan' || page === 'de' || page === 'de-chinh-thuc' || page === 'meo' ? `#/${page}` : '#/';
   document.querySelectorAll('nav a').forEach((a) => { if (a.getAttribute('href') === active || (page === 'muc' && a.classList.contains('only-phone'))) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   document.title = `${$('h1')?.textContent || 'Bài học'} | IELTS mỗi ngày`;
   scrollTo(0, 0);

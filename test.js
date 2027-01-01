@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import { mocks, mockParts, bandOf, days, grams, LESSONS, exams, examWords, packs, stages, gaps, families, formPages, formQuestion, lookup, sentences, blanks, compareText, parseGrade, notes, synGroups, synWrong, synBlank, dict, grade, dueAfter, isRight, merge } from './logic.js';
 import { tips } from './meo.js';
 import sounds from './phat-am.js';
+import { officialFull, officialParts } from './chinh-thuc.js';
 
 assert.equal(days.length, 20);
 // Đáp án điền từ phải có nguyên văn trong bài (ít nhất một cách viết).
@@ -192,4 +193,11 @@ for (const e of writing) {
   for (const l of e.tip.split('\n')) assert(l.split('*').length % 2 && (!l.startsWith('> ') || l.split(' = ').length === 2), `${e.id}: ${l}`);
 }
 assert.equal(new Set(exams.map((e) => e.id)).size, exams.length);
+// Đề chính thức: link https đúng trang của đơn vị tổ chức, không lặp đề, đủ bốn kỹ năng.
+const hosts = ['demo-ielts.inspera.com', 'ielts.inspera.com', 'assets.ctfassets.net', 'images.ctfassets.net', 'ielts.org', 'www.cambridgeenglish.org'];
+const official = [...officialFull.map((x) => x.slice(1)), ...officialParts.flatMap((x) => x[2])];
+for (const [t, note, by, url, more] of official) for (const u of [url, ...more.map((m) => m[1])]) assert(t && note && by && u.startsWith('https://') && hosts.includes(new URL(u).host), `${t}: ${u}`);
+const once = official.map((x) => x[3]).filter((u) => !u.endsWith('.zip'));
+assert.equal(new Set(once).size, once.length);
+for (const k of ['R', 'L', 'W', 'S']) assert(officialFull.some((x) => x[0] === k) && officialParts.some((x) => x[0] === k), k);
 console.log('Tất cả đều đạt');
