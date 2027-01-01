@@ -3,24 +3,31 @@
 // Đề trọn phần: [kỹ năng, tên, mô tả, đơn vị, link, [[nhãn, link đáp án]]].
 export const officialFull = [
   ['L', 'Đề làm quen Listening', '4 part, 40 câu, làm ngay trên máy', 'IELTS.org', 'https://demo-ielts.inspera.com/player/?assessmentRunId=131012334&context=exam', [['Đáp án', 'https://assets.ctfassets.net/unrdeg6se4ke/3FAYhbYOQElb7L6r4Rv8DR/8331f2b5f2d50b7489b4c14affb75544/IELTS_familiarisation_test_Listening_answers.pdf']]],
+  ['L', 'Đề mẫu Listening', '4 part, 40 câu, bản PDF. Audio 46 phút, mỗi đoạn phát hai lần; thi thật chỉ nghe một lần', 'IELTS.org', 'https://ielts.org/cdn/ielts-access-arrangements-sample-tests/ielts-listening-extra-time/ielts-listening-access-arrangements-extra-time-question-paper.pdf', [['Audio', 'https://ielts.org/cdn/ielts-access-arrangements-sample-tests/ielts-listening-extra-time/ielts-listening-access-arrangements-audio.mp3'], ['Đáp án', 'https://ielts.org/cdn/ielts-access-arrangements-sample-tests/ielts-listening-extra-time/ielts-listening-access-arrangements-extra-time-answer-key.pdf']]],
   ['R', 'Đề làm quen Reading', '3 part, 40 câu, làm ngay trên máy', 'IELTS.org', 'https://demo-ielts.inspera.com/player/?assessmentRunId=131013388&context=exam', [['Đáp án', 'https://assets.ctfassets.net/unrdeg6se4ke/2ggjbjdFDSU7xXTp7Eqxjp/ef3ce074fbb5d9e47db8ee4b3ad45cb0/IELTS_familiarisation_test_Reading_answers.pdf']]],
   ['R', 'Practice Test A', '3 bài đọc, 40 câu, 60 phút, bản PDF', 'IDP', 'https://assets.ctfassets.net/unrdeg6se4ke/66u1u4P2VHvJlVAtqiMH6k/32cebfc393c3d9473692f045c27585a6/IELTS_Academic_Practice_Reading_test__1__-_Questions.pdf', [['Đáp án', 'https://assets.ctfassets.net/unrdeg6se4ke/53TjA2Re8t75scac3y6dUg/bd5817cb641f5ba1ec776f192ad18571/IELTS_Academic_Practice_Reading_test__1__-_Answers.pdf']]],
   ['R', 'Practice Test B', '3 bài đọc, 40 câu, 60 phút, bản PDF', 'IDP', 'https://assets.ctfassets.net/unrdeg6se4ke/4MmcNNrInc2gJDrg4IRujq/dc83e15670a8decad10a03c06fb1f27f/IELTS_Academic_Practice_Reading_test__2__-_Questions.pdf', [['Đáp án', 'https://assets.ctfassets.net/unrdeg6se4ke/79OtUZK4b4Rybz7FcKGZIK/ff4be1efba7d07636f24bcee77ab537b/IELTS_Academic_Practice_Reading_test__2__-_Answers.pdf']]],
+  ['R', 'Đề mẫu Reading', '3 bài đọc, 40 câu, bản PDF chữ to. Link này là câu hỏi, bài đọc ở tệp riêng', 'IELTS.org', 'https://ielts.org/cdn/ielts-access-arrangements-sample-tests/ielts-modified-large-print/ielts-academic-reading-access-arrangement-modified-large-print-question-booklet.pdf', [['Bài đọc', 'https://ielts.org/cdn/ielts-access-arrangements-sample-tests/ielts-modified-large-print/ielts-academic-reading-access-arrangement-modified-large-print-text-booklet.pdf'], ['Đáp án', 'https://ielts.org/cdn/ielts-access-arrangements-sample-tests/ielts-modified-large-print/ielts-academic-reading-access-arrangement-modified-large-print-sample-test-answer-key.pdf']]],
   ['W', 'Đề làm quen Writing', 'Task 1 và Task 2, làm ngay trên máy', 'IELTS.org', 'https://demo-ielts.inspera.com/player/?assessmentRunId=131013741&context=exam', []],
   ['W', 'Trẻ em chơi thể thao ở Úc, và phim ảnh', 'Task 1 và Task 2, bản PDF', 'IDP', 'https://assets.ctfassets.net/unrdeg6se4ke/5hLCITBJNL1cPoG0K5H7so/6ef98820ced400651c65f947a0add546/IELTS_A1216_Academic_Writing_Task_1_and_Task_2__06__-_Questions.pdf', []],
   ['W', 'Nhiệt độ và lượng mưa, và đọc sách', 'Task 1 và Task 2, bản PDF', 'IDP', 'https://assets.ctfassets.net/unrdeg6se4ke/6Gco2nQ3T69UrTmi6vpIO1/435a43113e54d733e2954f4ebb9e139d/IELTS_Academic_Writing_Task_1_and_2__03__-_Question_.pdf', []],
+  ['W', 'Đi xe đạp, và nghiên cứu khoa học', 'Task 1 và Task 2, bản PDF chữ to', 'IELTS.org', 'https://ielts.org/cdn/ielts-access-arrangements-sample-tests/ielts-modified-large-print/ielts-academic-writing-access-arrangement-modified-large-print-question-paper.pdf', []],
   ['S', 'Câu hỏi mẫu Speaking', 'Đủ 3 part, bản PDF, có lời thoại mẫu', 'IELTS.org', 'https://ielts.org/cdn/ielts-downloadable-assets/ielts-sample-tests/ielts-speaking-sample-tasks-2023.pdf', []],
 ];
 // Trích đoạn: [kỹ năng, part, [[tên, dạng câu hỏi, đơn vị, link, [[nhãn, link đáp án]]]]].
 export const officialParts = [
   ['L', 'Part 1', [
-    ['Gửi hàng đi Kenya', 'Điền mẫu đơn, trắc nghiệm, câu 1-10', 'Cambridge', 'https://www.cambridgeenglish.org/Images/23435-ielts-sample-papers.zip', []],
+    ['Gửi hàng đi Kenya', 'Điền mẫu đơn, câu 1-8', 'IDP', 'https://assets.ctfassets.net/unrdeg6se4ke/5uMqncuUdZXWLtAH4LOilw/db45cbcc0a8fc8c67bc00700593baa36/Listening_Sample_Task_Form_Completion.pdf', [['Audio', 'https://assets.ctfassets.net/unrdeg6se4ke/WODNlKDwpZvgu6FiDipMc/d4c0b8f146a2823d04ccd67dd8a7c9da/Audio_-_Free_practice_test_-_Listening_-_Form_completion.mp3']]],
+    ['Văn phòng du lịch', 'Nối thông tin, câu 1-4', 'IDP', 'https://assets.ctfassets.net/unrdeg6se4ke/1Y8yEsbcjdtW2uH1c4prLO/abadb827c749ab86c7d1c7df13a1e60b/Listening_Sample_Task_Matching_2.pdf', [['Audio', 'https://assets.ctfassets.net/unrdeg6se4ke/6nGVxGcaw4NxE8pejWcm2/f6e4a9b8019259a33701bf41aa2009d6/Audio_-_Free_practice_test_-_Listening_-_Matching_-_Sample_2.mp3']]],
   ]],
   ['L', 'Part 2', [
+    ['Thư viện thị trấn', 'Điền sơ đồ, câu 11-15', 'IDP', 'https://assets.ctfassets.net/unrdeg6se4ke/2hqIorLXrUXsplSMIt5XN/df4cbae1249423f89354d645b1517774/Listening_Sample_Task_Plan_Map_Diagram_Labelling.pdf', [['Audio', 'https://assets.ctfassets.net/unrdeg6se4ke/3cB4ifvDTH8J8I5h7SCGQ8/7f6eeefce8ab4ff4fa4c7ce081ce8402/Audio_-_Free_practice_test_-_Listening_-_Plan__map__diagram__labelling.mp3']]],
     ['Giao tiếp ở nước ngoài', 'Trả lời ngắn, câu 11-16', 'Cambridge', 'https://www.cambridgeenglish.org/Images/23435-ielts-sample-papers.zip', []],
   ]],
   ['L', 'Part 3', [
-    ['Học ở Open University', 'Hoàn thành câu, câu 27-30', 'Cambridge', 'https://www.cambridgeenglish.org/Images/23435-ielts-sample-papers.zip', []],
+    ['Chọn môn học', 'Nối thông tin, câu 21-25', 'IDP', 'https://assets.ctfassets.net/unrdeg6se4ke/6w1NxvekWXmQVefHoMQbYX/836df70e5c5e0b8f2e48a08152d3079a/Listening_Sample_Task_Matching_1.pdf', [['Audio', 'https://assets.ctfassets.net/unrdeg6se4ke/01j1JoOBFtl8k5Ny9tRTfQ/1ca47ffd441a1992a897a01d1b85ccf1/Audio_-_Free_practice_test_-_Listening_-_Matching_-_Sample_1.mp3']]],
+    ['Đại dương', 'Điền ghi chú, điền hình, nối thông tin, câu 21-30. Không có đáp án, bạn so với lời thoại', 'IDP', 'https://assets.ctfassets.net/unrdeg6se4ke/4dG7lp7gFMFhqoJYcsVhbv/67e8ac17522ad4acfde924d7b59b8f8c/Listening_Sample_Task_Short_Answer_2.pdf', [['Audio', 'https://downloads.ctfassets.net/unrdeg6se4ke/3dKcbOPAu3EpCwDtBs2e3d/bfc0c6868a8d8ca41c0caddc05f997c4/Audio_-_Free_practice_test_-_Listening_-_Short_answer_questions_-_Sample_2.mp3'], ['Lời thoại (trang 54)', 'https://info.ielts.idp.com/rs/561-EIU-022/images/IELTS%20Focus%20-%20Listening%20-%20Student%20Updated.pdf#page=54']]],
+    ['Học ở Open University', 'Hoàn thành câu, câu 27-30', 'IDP', 'https://assets.ctfassets.net/unrdeg6se4ke/7tQdqgYize8c9zvN9qXHuG/6f5b27dd92e4fa2358fc0d70b382ebbb/Listening_Sample_Task_Sentence_Completion.pdf', [['Audio', 'https://assets.ctfassets.net/unrdeg6se4ke/6Ck9N5f4N74I085sfawnSO/95ad1936d134d6d08252bb83dc79aef8/Audio_-_Free_practice_test_-_Listening_-_Sentence_completion.mp3']]],
   ]],
   ['R', 'Passage 1', [
     ['Bọ hung (A Remarkable Beetle)', 'Điền nhãn hình, câu 6-8', 'IDP', 'https://assets.ctfassets.net/unrdeg6se4ke/nSr9AcL0qT5AR63WzxAja/10f2239e0af5372ceeae542e67f6ed02/IELTS_Academic_Reading_Diagram_label_completion_-_Questions__2_.pdf', [['Đáp án', 'https://assets.ctfassets.net/unrdeg6se4ke/pXBBfbuaQNZZxUw9hW2Ms/7fdf5bd48dd2cd1d3b04e2f3bd1255a1/IELTS_Academic_Reading_Diagram_label_completion_-_Answer.pdf']]],
@@ -61,5 +68,21 @@ export const officialParts = [
   ]],
   ['S', 'Part 3', [
     ['Giá trị và quảng cáo', 'Thảo luận', 'IDP', 'https://assets.ctfassets.net/unrdeg6se4ke/Bt1gEbzNQOKl9ExvbP8zo/f12e6c1cf46c800f736c4a5e96b5e60a/IELTS_Speaking_Part_3_-_question__.pdf', [['Lời thoại', 'https://assets.ctfassets.net/unrdeg6se4ke/10WOVTS9z5LV3SNNT2r3eV/1ab2271036d0689cd72fbe5104836db0/IELTS_Speaking_Part_3_-_answers.pdf']]],
+  ]],
+];
+// Đề không chính thức, cùng kiểu với officialParts. IELTS Buddy có 4 đề, bỏ 2 đề vì trùng sách Cambridge:
+// đề 1 (ielts-listening-test.html) trùng Cambridge IELTS 6 Test 1, đề 4 (host family) trùng Cambridge IELTS 5 Test 4.
+export const unofficial = [
+  ['L', 'Đề 1', [
+    ['Part 1: Đặt khách sạn', 'Câu 1-10, có đáp án và lời thoại', 'IELTS Buddy', 'https://www.ieltsbuddy.com/ielts-listening-test-part-1-practice.html', []],
+    ['Part 2: Tình nguyện ở nước ngoài', 'Câu 11-20, có đáp án và lời thoại', 'IELTS Buddy', 'https://www.ieltsbuddy.com/ielts-listening-test-part-2-practice.html', []],
+    ['Part 3: Khóa học truyền thông', 'Câu 21-30, có đáp án và lời thoại', 'IELTS Buddy', 'https://www.ieltsbuddy.com/ielts-listening-test-part-3-practice.html', []],
+    ['Part 4: Đường sắt Ấn Độ', 'Câu 31-40, có đáp án và lời thoại', 'IELTS Buddy', 'https://www.ieltsbuddy.com/ielts-listening-test-part-4-practice.html', []],
+  ]],
+  ['L', 'Đề 2', [
+    ['Part 1: Xe tham quan London', 'Câu 1-10, có đáp án và lời thoại', 'IELTS Buddy', 'https://www.ieltsbuddy.com/ielts-listening-practice-test-online.html', []],
+    ['Part 2: Gấu trúc', 'Câu 11-20, có đáp án và lời thoại', 'IELTS Buddy', 'https://www.ieltsbuddy.com/ielts-listening-practice-part-two.html', []],
+    ['Part 3: Khóa học kinh doanh', 'Câu 21-30, có đáp án và lời thoại', 'IELTS Buddy', 'https://www.ieltsbuddy.com/ielts-listening-practice-part-3.html', []],
+    ['Part 4: Cá heo', 'Câu 31-40, có đáp án và lời thoại', 'IELTS Buddy', 'https://www.ieltsbuddy.com/ielts-listening-practice-online.html', []],
   ]],
 ];
