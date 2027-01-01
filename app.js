@@ -59,7 +59,7 @@ function badge() {
   $('#exam').textContent = `${EXAM.filter((e) => done('x', e.id)).length}/${EXAM.length}`;
   document.querySelectorAll('[data-k]').forEach((b) => { const l = lessons(b.dataset.k); b.textContent = `${l.filter((i) => done(i, partOf(b.dataset.k))).length}/${l.length}`; });
 }
-const EXAM = [...exams, { id: 'v1', k: 'v', t: '24 từ học thuật band 6-7', words: examWords }];
+const EXAM = [...exams, { id: 'v1', k: 'v', t: '24 từ học thuật', words: examWords }];
 const partOf = (k) => (SKILL[k] ? 's' : k);
 const lessons = (k) => days.map((_, i) => i).filter((i) => !SKILL[k] || days[i].s.k === k);
 let toastTimer;
@@ -200,7 +200,7 @@ function home() {
   const started = Object.keys(state).length;
   app.className = 'wide';
   const lesson = cur < 0 ? '' : `<a class="btn${n ? '' : ' main'}" href="#/ngay/${cur + 1}/${next}">${n ? 'Học bài mới luôn' : started ? 'Học tiếp' : 'Bắt đầu học'}</a>`;
-  app.innerHTML = `${started ? '' : '<p>Web tự học IELTS miễn phí cho người mất gốc, mục tiêu 6.0-6.5. Không cần tài khoản.</p>'}<div class="dash">
+  app.innerHTML = `${started ? '' : '<p>Web tự học IELTS miễn phí cho người mất gốc. Không cần tài khoản.</p>'}<div class="dash">
   <section class="hero">
     <div class="hero-main"><h1>${n ? `Ôn ${n} thẻ cũ trước khi học bài mới` : cur < 0 ? 'Bạn đã học xong 20 ngày lấy gốc' : `${next === 'v' ? '10 từ mới: ' : ''}${esc(partName(days[cur], next))}`}</h1>
       <p>${cur < 0 ? 'Bước tiếp theo: <a href="#/de">Luyện đề IELTS</a>.' : `Ngày ${cur + 1} trên ${days.length}, phần ${kind(days[cur], next)}, khoảng ${minutes(next)} phút.`}</p>
@@ -210,7 +210,7 @@ function home() {
   </section>
   ${planPanel()}
   ${stats()}
-  <section class="road"><h2>Lộ trình 20 ngày lấy lại gốc</h2><p class="soft">Đây là phần nền, khoảng band 3-4. Thấy quá dễ? <a href="#/de">Sang Luyện đề IELTS</a>, độ khó 6.0-6.5.</p>${STAGES.map((name, w) => `<h3>${name}</h3><ol class="trail">${days.slice(w * 5, w * 5 + 5).map((d, x) => {
+  <section class="road"><h2>Lộ trình 20 ngày lấy lại gốc</h2><p class="soft">Đây là phần nền, khoảng band 3-4. Thấy quá dễ? <a href="#/de">Sang Luyện đề</a>.</p>${STAGES.map((name, w) => `<h3>${name}</h3><ol class="trail">${days.slice(w * 5, w * 5 + 5).map((d, x) => {
     const i = w * 5 + x;
     const c = PARTS.filter(([p]) => done(i, p)).length;
     return `<li class="${i === cur ? 'now' : ''}${c === 3 ? ' full' : ''}"><a href="#/ngay/${i + 1}"><span class="node" style="--p:${Math.round((c / 3) * 100)}%"><span class="sr">Ngày </span>${i + 1}</span>${i === cur ? DRAGON : ''}<b>${esc(d.g.t)}</b><small class="k-${d.s.k}">${SKILL[d.s.k]}</small><span class="sr">, xong ${c} trên 3 phần</span></a></li>`;
@@ -237,7 +237,7 @@ function partsHtml(k) {
 const examsHtml = (k) => (LEVELS[k] ? partsHtml(k) : examRows(EXAM.filter((e) => e.k === k)));
 function examList() {
   app.className = 'wide';
-  app.innerHTML = `<h1>Luyện đề IELTS Academic</h1><p>Bài đọc dài, đủ dạng câu hỏi và có đồng hồ như thi thật. Độ khó khoảng band 6.0-6.5. Mỗi bài là một phần riêng, bạn chọn đúng phần mình yếu để luyện. Muốn làm trọn 40 câu thì chọn Thi thử. Speaking thật gồm 3 phần, dài 11-14 phút. <a href="#/meo">Xem mẹo làm bài</a></p>
+  app.innerHTML = `<h1>Luyện đề IELTS Academic</h1><p>Bài đọc dài, đủ dạng câu hỏi và có đồng hồ như thi thật. Mỗi bài là một phần riêng, bạn chọn đúng phần mình yếu để luyện. Muốn làm trọn 40 câu thì chọn Thi thử. Speaking thật gồm 3 phần, dài 11-14 phút. <a href="#/meo">Xem mẹo làm bài</a></p>
   <section class="group"><h2>Thi thử trọn 40 câu</h2><div>${mocksHtml()}</div></section>
   ${[['v', 'Từ vựng, nên học trước'], ['R', 'Reading'], ['L', 'Listening'], ['W', 'Writing'], ['S', 'Speaking']].map(([k, name]) => `<section class="group"><h2 class="withchip">${chip(k)}${name}</h2><div>${examsHtml(k)}</div></section>`).join('')}
   <h2>Đề thi thử chính thức</h2><p>Đề của IELTS.org, IDP và Cambridge, làm trên trang của họ.</p><p><a class="btn" href="#/de-chinh-thuc">Xem đề chính thức</a></p>
@@ -394,7 +394,7 @@ function planPage() {
   <p class="warn"><strong>Muốn lên 6.0-6.5, cả tuần nên học khoảng 12 giờ.</strong> Bạn chia thế nào cũng được, ngày ít ngày nhiều. Nếu cả tuần chỉ học 3-6 giờ, mức thực tế hơn là khoảng 4.5-5.0. Hôm nào bận nhất, hãy ôn thẻ 15 phút để không quên từ cũ.</p>
   <h2>Học hôm nay</h2><div class="panel">${dayPlanner()}</div>
   <h2>Sáu chặng</h2><ol class="plan">${PLAN.map(([m, a, b, name, todo, goal]) => `<li class="${p && p.week >= a && p.week <= b ? 'now' : ''}"><small>${m}, tuần ${a}-${b}</small><h3>${name}</h3><ul>${todo.map((x) => `<li>${x}</li>`).join('')}</ul><p><b>Mốc kiểm tra:</b> ${goal}</p></li>`).join('')}</ol>
-  <p class="soft">Web hiện có hơn 6.000 từ, ${exams.filter((e) => e.k === 'R').length} bài Reading và ${exams.filter((e) => e.k === 'L').length} phần Listening, ${exams.filter((e) => e.k === 'W').length} bài Writing, ${exams.filter((e) => e.k === 'S').length} bài Speaking. Chặng 1-5 là phần cần cho 6.0-6.5, Chặng 6-9 học thêm nếu còn thời gian. Từ tháng 3, bạn cần thêm đề: xem <a href="#/de">link đề miễn phí chính thức</a> hoặc sách Cambridge IELTS.</p>`;
+  <p class="soft">Web hiện có hơn 6.000 từ, ${exams.filter((e) => e.k === 'R').length} bài Reading và ${exams.filter((e) => e.k === 'L').length} phần Listening, ${exams.filter((e) => e.k === 'W').length} bài Writing, ${exams.filter((e) => e.k === 'S').length} bài Speaking. Học Chặng 1-5 trước, Chặng 6-9 học thêm nếu còn thời gian. Từ tháng 3, bạn cần thêm đề: xem <a href="#/de">link đề miễn phí chính thức</a> hoặc sách Cambridge IELTS.</p>`;
   if (!p) $('#begin').onclick = () => { state.plan = { t: Date.now(), start: Date.now() }; save(); planPage(); };
 }
 const NAMES = { g: 'Ngữ pháp', v: 'Từ vựng', ...SKILL };
@@ -404,7 +404,7 @@ function skillsPage() {
 }
 function stagesHtml() {
   const next = packs[nextPack()];
-  return `<h2>Kho từ theo chặng</h2><p class="soft">Mỗi nhóm 20 từ. Chặng 1-5 là phần cần cho 6.0-6.5, Chặng 6-9 học thêm nếu còn thời gian.</p>${stages.map((s, n) => {
+  return `<h2>Kho từ theo chặng</h2><p class="soft">Mỗi nhóm 20 từ. Học Chặng 1-5 trước, Chặng 6-9 học thêm nếu còn thời gian.</p>${stages.map((s, n) => {
     const got = s.packs.filter((p) => done('t', p.id)).length;
     return `<details class="stage" ${s.packs.includes(next) ? 'open' : ''}><summary><b>Chặng ${n + 1}: ${s.t}</b><span class="soft">${s.packs.length * 20} từ, xong ${got}/${s.packs.length} nhóm</span><span class="meter" aria-hidden="true"><i style="width:${(got / s.packs.length) * 100}%"></i></span></summary>
     ${stageSrc(s)}<ol class="rows">${s.packs.map((p) => row(`#/tu/${packs.indexOf(p) + 1}`, done('t', p.id) ? 1 : 0, p.t, '')).join('')}</ol></details>`;
