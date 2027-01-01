@@ -140,7 +140,7 @@ fieldset input[type=text] { max-width: 18rem; } fieldset input.long[type=text] {
 textarea { min-height: 17rem; line-height: 1.7; resize: vertical; margin-top: .4rem; }
 .why { clear: both; padding: .7rem 1rem; border-radius: .6rem; max-width: none; } .why.ok { background: var(--green-bg); } .why.no { background: var(--red-bg); }
 .why b { font-weight: 600; } .ok b { color: var(--green); } .no b { color: var(--red); }
-.result { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; margin-top: 1rem; padding: 1.1rem 1.25rem; background: var(--raised); border-radius: .9rem; outline: none; } .result .row { flex-basis: 100%; margin: .5rem 0 0; }
+.result { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; margin-top: 1rem; padding: 1.1rem 1.25rem; background: var(--raised); border-radius: .9rem; outline: none; } .result ul { flex-basis: 100%; margin: 0; } .result .row { flex-basis: 100%; margin: .5rem 0 0; }
 .donut { width: 2.6rem; height: 2.6rem; background: conic-gradient(var(--green) var(--p), var(--edge) 0); mask: radial-gradient(closest-side, #0000 68%, #000 70%); } .score { font-size: 1.25rem; font-weight: 600; margin: 0; }
 
 .card { background: var(--ink); border-radius: 1rem; padding: 4rem 1.25rem; text-align: center; }
@@ -170,13 +170,16 @@ label.field { display: block; margin: .9rem 0; } audio { width: 100%; margin-top
 }
 
 /* Luyện đề */
-.do { margin: 2rem 0 .5rem; padding: .75rem 1rem; background: var(--raised); border-radius: .6rem; font-weight: 500; max-width: none; } form > .do:first-child { margin-top: .5rem; } .do + fieldset { border: 0; }
+.do { margin: 2rem 0 .5rem; padding: .75rem 1rem; background: var(--raised); border-radius: .6rem; font-weight: 500; max-width: none; } form > .do:first-child { margin-top: .5rem; } .do + fieldset, .bank + fieldset, .memo + fieldset, figure + fieldset { border: 0; }
+.bank { list-style: none; margin: .5rem 0; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .6rem; line-height: 1.6; } .bank li { margin: .2rem 0; }
+.memo { margin: 1.1rem 0 0; font-weight: 600; } .memo + .memo { margin-top: .3rem; font-weight: 400; } .memo + fieldset { padding-top: .5rem; }
+legend input[type=text], legend select { display: inline-block; width: 11rem; max-width: 100%; min-height: 2.4rem; margin: .1rem .2rem; padding: .25rem .7rem; }
 select { font: inherit; color: inherit; background: var(--panel); border: 1px solid #6d789f; border-radius: .6rem; min-height: 2.9rem; padding: 0 .7rem; width: 100%; }
 .examtop { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; margin-bottom: .8rem; } #clock { font-variant-numeric: tabular-nums; } p#clock { margin: 0; padding: .6rem 1rem; border: 1px solid; border-radius: .6rem; } #real { flex: 1 1 16rem; margin: 0; } #clock.on { position: fixed; z-index: 2; top: .75rem; right: 1.25rem; background: var(--raised); border-color: var(--accent); }
 .withchip { display: flex; align-items: center; gap: .7rem; }
 .group { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 0 2rem; margin-top: 2.25rem; padding-top: 1.5rem; border-top: 1px solid var(--line); } .group h2 { margin: .4rem 0; align-self: start; position: sticky; top: 1.5rem; } .group .rows { margin: 0; }
 @media (max-width: 48rem) { .group { grid-template-columns: minmax(0, 1fr); } .group h2 { position: static; margin-bottom: .6rem; } }
-figure { margin: 1rem 0 .3rem; white-space: normal; } figcaption { font-size: .92rem; color: var(--soft); line-height: 1.5; margin-bottom: .5rem; } figure svg { width: 100%; display: block; } figure text { fill: var(--soft); font: 500 12px var(--ui); }
+figure { margin: 1rem 0 .3rem; white-space: normal; } figcaption { font-size: .92rem; color: var(--soft); line-height: 1.5; margin-bottom: .5rem; } figure svg { width: 100%; display: block; } .plan-fig { max-width: 24rem; } figure text { fill: var(--soft); font: 500 12px var(--ui); }
 
 /* Kế hoạch và kho từ */
 .sift { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: .5rem; } .sift .opt { margin: 0; } .sift input { accent-color: var(--accent); width: 1.15rem; height: 1.15rem; flex: none; }

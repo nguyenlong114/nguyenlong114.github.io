@@ -2,15 +2,16 @@
 import d1 from './data1.js';
 import d2 from './data2.js';
 import sets, { words as examText } from './exam.js';
-import moreSets from './exam2.js';
-import newestSets from './exam3.js';
-import partReading from './exam4.js';
-import partListening from './exam5.js';
+import doc1 from './doc1.js';
+import doc2 from './doc2.js';
+import doc3 from './doc3.js';
+import nghe1 from './nghe1.js';
+import nghe2 from './nghe2.js';
+import nghe3 from './nghe3.js';
+import nghe4 from './nghe4.js';
 import partSpeaking from './exam6.js';
 import writing1 from './exam7.js';
 import writing2 from './exam8.js';
-import hardReading, { questions as hardReadingQuestions } from './exam9.js';
-import hardListening, { questions as hardListeningQuestions } from './exam10.js';
 import realListening from './real.js';
 import starter from './vocab0.js';
 import vocab from './vocab.js';
@@ -31,8 +32,6 @@ import gram2 from './gram2.js';
 import adv1 from './adv1.js';
 import adv2 from './adv2.js';
 import secondSets from './more2.js';
-import readingQuestions from './more3.js';
-import listeningQuestions from './more4.js';
 import noteText from './notes.js';
 import synText from './syn.js';
 import { families as familyText, verbs as verbText, nouns as nounText } from './forms.js';
@@ -43,25 +42,47 @@ import kho4 from './kho4.js';
 import tron from './tron.js';
 
 const parse = (text) => text.trim().split('\n').map((l) => { const [en, vi, ex] = l.split('|'); return { en, vi, ex }; });
-// Câu hỏi thêm: "# tên" mở một phần, "> hướng dẫn :: danh sách chọn" mở một nhóm, còn lại mỗi dòng một câu.
+// Câu hỏi: "# tên" mở một phần, "> hướng dẫn :: danh sách chọn" mở một nhóm, còn lại mỗi dòng một câu.
+// Đáp án: T, F, N; "=từ/cách viết khác"; "@B" là chọn B trong danh sách; "&B,D" là một trong hai chữ của câu chọn hai; hoặc đáp án đúng rồi các đáp án sai.
 const optionsOf = (s) => (!s ? undefined : s.includes(';') ? s.split(';').map((x) => [x.trim().split('.')[0], x.trim()]) : [...s.trim()].map((c) => [c, `Đoạn ${c}`]));
-const questionsOf = (text) => new Map(text.trim().split(/^# /m).filter(Boolean).map((part) => {
-  const [id, ...lines] = part.trim().split('\n');
-  let intro = ''; let options;
+// Dòng "+ " là chữ có sẵn trong bản ghi chú, hiện ngay trên câu đứng sau nó.
+const listOf = (lines) => {
+  let intro = ''; let options; let memo = '';
   const list = [];
   for (const l of lines) {
     if (l.startsWith('> ')) { const [a, b] = l.slice(2).split(' :: '); intro = a; options = optionsOf(b); continue; }
+    if (l.startsWith('+ ')) { memo += `${memo && '\n'}${l.slice(2)}`; continue; }
     const f = l.split('|');
     const a = f.slice(1, -1);
     const q = [f[0], a.length > 1 ? a : a[0][0] === '=' ? a[0].replaceAll('/', '|') : a[0], f.at(-1)];
-    list.push(intro || options ? [...q, options, intro] : q);
-    intro = '';
+    list.push(intro || options || memo ? [...q, options, intro, false, undefined, memo] : q);
+    intro = ''; memo = '';
   }
-  return [id, list];
+  return list;
+};
+const questionsOf = (text) => new Map(text.trim().split(/^# /m).filter(Boolean).map((part) => {
+  const [id, ...lines] = part.trim().split('\n');
+  return [id, listOf(lines)];
 }));
+// Đề Reading và Listening. Mỗi đề mở bằng "@@ mã|phần|tên", rồi dòng "tip: " và có thể có "src: tên|link".
+// Tiếp theo là bài đọc, mỗi đoạn một dòng, hoặc lời thoại, mỗi lượt một dòng "A: ...". Trong lời thoại, dòng "--" là chỗ nghỉ để đọc câu 6-10.
+// Dòng "===" ngăn bài với bộ câu hỏi thứ nhất, rồi tới bộ thứ hai.
+const papersOf = (text) => text.split(/^@@ /m).slice(1).map((b) => {
+  const [head, ...sets] = b.trim().split('\n===\n');
+  const [first, ...lines] = head.split('\n').filter(Boolean);
+  const [id, part, name] = first.split('|');
+  const note = (k) => lines.find((l) => l.startsWith(`${k}: `))?.slice(k.length + 2);
+  const body = lines.filter((l) => !/^(tip|src): /.test(l));
+  const [q, q2] = sets.map((s) => listOf(s.trim().split('\n')).map(([ask, a, why, options, intro = '', ...rest]) => [ask, a, why, options, intro, ...rest]));
+  const listen = id[0] === 'l';
+  const mid = body.indexOf('--');
+  return {
+    id, k: listen ? 'L' : 'R', part: +part, t: `${listen ? 'Part' : 'Passage'} ${part}: ${name}`, min: listen ? 10 : 20, tip: note('tip'), src: note('src')?.split('|'), exam: true, q, q2,
+    ...(listen ? { mid, s: body.filter((l) => l !== '--').map((l) => [l[0], l.slice(3)]) } : { p: body.join('\n\n') }),
+  };
+});
 const grammar = questionsOf(moreGrammar);
 const second = questionsOf(secondSets);
-const byPart = questionsOf(readingQuestions + listeningQuestions + hardReadingQuestions + hardListeningQuestions);
 // q là bộ câu hỏi gốc, q2 là bộ thứ hai. Riêng ngữ pháp để chung 50 câu trong g.q, chia mức ở dưới.
 // Câu ngữ pháp 16-50: S sắp xếp, X sửa câu sai, V viết lại, D dịch. Dòng không có chữ đầu là trắc nghiệm hoặc điền từ.
 const ASK = { X: 'Sửa câu sai: ', V: 'Viết lại: ', D: 'Dịch sang tiếng Anh: ' };
@@ -135,36 +156,19 @@ export const packs = stages.flatMap((s) => s.packs);
 // Câu đoán từ của Chặng 1-2: từ -> hai câu, mỗi câu { câu có chỗ trống _, ba lựa chọn sai }.
 export const gaps = new Map();
 for (const l of [gaps1, gaps2, gaps3, gaps4].flatMap((t) => t.trim().split('\n'))) { const [en, text, wrong] = l.split('|'); gaps.set(en, [...(gaps.get(en) || []), { text, wrong: wrong.split(', ') }]); }
-// Câu hỏi của đề: [câu hỏi, đáp án, giải thích, danh sách chọn, hướng dẫn của nhóm]
-export const exams = [
-  ...[...sets, ...moreSets, ...newestSets].map((e) => (e.groups ? { ...e, q2: second.get(e.id), q: e.groups.flatMap((g) => g.q.map((x, n) => [...x, g.options, n ? '' : g.do])) } : e)),
-  ...[...partReading, ...partListening, ...hardReading, ...hardListening].map((e) => ({ ...e, groups: [], q: byPart.get(e.id), q2: byPart.get(`${e.id}-2`) })),
-  ...partSpeaking,
-  ...writing1,
-  ...writing2,
-  ...realListening,
-];
-// Đề trọn 40 câu ghép từ các bài có sẵn. hard: 1 là mức khó, cỡ đề thật. Reading chỉ có 39 câu nên bài cuối lấy thêm một câu của bộ kia: [số thứ tự trong q2, số thứ tự trong q].
-export const mocks = [
-  ...[['l3', 'l4', 'l5', 'l6'], ['l7', 'l8', 'l9', 'l10'], ['l11', 'l14', 'l17', 'l20'], ['l12', 'l15', 'l18', 'l21'], ['l1', 'l16', 'l19', 'l2']].map((parts, n) => ({ id: `ml${n + 1}`, k: 'L', t: `Đề Listening ${n + 1}`, parts })),
-  ...[[['r5', 'r1', 'r2'], [10, 8]], [['r7', 'r3', 'r8'], [4, 12]], [['r9', 'r4', 'r12'], [9, 9]], [['r10', 'r6', 'r18'], [11, 12]], [['r13', 'r11', 'r21'], [8, 5]], [['r14', 'r16', 'r22'], [10, 11]]].map(([parts, extra], n) => ({ id: `mr${n + 1}`, k: 'R', t: `Đề Reading ${n + 1}`, parts, extra })),
-  ...[23, 27, 31].map((a, n) => ({ id: `ml${n + 6}`, k: 'L', hard: 1, t: `Đề Listening khó ${n + 1}`, parts: [a, a + 1, a + 2, a + 3].map((x) => `l${x}`) })),
-  ...[[23, [7, 12]], [26, [11, 9]], [29, [8, 11]]].map(([a, extra], n) => ({ id: `mr${n + 7}`, k: 'R', hard: 1, t: `Đề Reading khó ${n + 1}`, parts: [a, a + 1, a + 2].map((x) => `r${x}`), extra })),
-];
+const reading = [doc1, doc2, doc3].map(papersOf);
+const listening = [nghe1, nghe2, nghe3, nghe4].map(papersOf);
+export const exams = [...reading.flat(), ...listening.flat(), ...sets, ...partSpeaking, ...writing1, ...writing2, ...realListening];
+// Đề trọn 40 câu: đề thứ n ghép bài thứ n của mỗi phần.
+const mocksOf = (groups, k, name) => Array.from({ length: Math.min(...groups.map((g) => g.length)) }, (_, n) => ({ id: `t${k.toLowerCase()}${n + 1}`, k, t: `${name} ${n + 1}`, parts: groups.map((g) => g[n].id) }));
+export const mocks = [...mocksOf(listening, 'L', 'Đề Listening'), ...mocksOf(reading, 'R', 'Đề Reading')];
 // Câu hỏi của đề theo từng phần. keys: khóa của câu trong Sổ lỗi sai, trùng với khóa khi làm bài lẻ.
 export function mockParts(m, turn) {
   let from = 0;
   return m.parts.map((id) => {
     const e = exams.find((x) => x.id === id);
-    const at = (set, n) => `${id}:${set ? e.q.length + n : n}`;
-    const qs = (turn ? e.q2 : e.q).map(([q, a, why, options, intro]) => [q, a, why, options, (intro || '').replace(/^(Questions? )(\d+)(?:-(\d+))?/, (_, w, a, b) => w + (+a + from) + (b ? `-${+b + from}` : ''))]);
-    const keys = qs.map((_, n) => at(turn, n));
-    if (m.extra && id === m.parts.at(-1)) {
-      const n = m.extra[turn];
-      const x = (turn ? e.q : e.q2)[n];
-      qs.push([x[0], x[1], x[2], null, `Question ${from + qs.length + 1}. ${x[1][0] === '=' ? 'Choose ONE WORD AND/OR A NUMBER from the passage.' : 'TRUE, FALSE or NOT GIVEN?'}`]);
-      keys.push(at(1 - turn, n));
-    }
+    const qs = (turn ? e.q2 : e.q).map(([q, a, why, options, intro, ...rest]) => [q, a, why, options, intro.replace(/^(Questions? )(\d+)(?:-(\d+))?/, (_, w, x, y) => w + (+x + from) + (y ? `-${+y + from}` : '')), ...rest]);
+    const keys = qs.map((_, n) => `${id}:${turn ? e.q.length + n : n}`);
     from += qs.length;
     return { e, qs, keys };
   });
@@ -193,6 +197,7 @@ export const norm = (s) => s.toLowerCase().replace(/[’‘`]/g, "'").replace(/[
 const full = (s, had) => norm(s).replace(/[.,;!?]+(?=\s|$)/g, '').replace(/\bwon't\b/g, 'will not').replace(/\bcan't\b|\bcannot\b/g, 'can not').replace(/n't\b/g, ' not').replace(/'d (not )?have\b/g, ' would $1have').replace(/'d\b/g, had ? ' had' : ' would').replace(/\bi'm\b/g, 'i am').replace(/'re\b/g, ' are').replace(/'ve\b/g, ' have').replace(/'ll\b/g, ' will').replace(/\b(it|he|she|that|there|what|where|who|how)'s\b/g, had ? '$1 has' : '$1 is');
 export function isRight(answer, given) {
   if (Array.isArray(answer)) return given === answer[0];
+  if (answer[0] === '&') return answer.slice(1).split(',').includes(given);
   if (answer[0] === '=') return answer.slice(1).split('|').some((a) => full(a) === full(given) || full(a, true) === full(given, true));
   return given === answer.replace(/^@/, '');
 }
@@ -319,7 +324,7 @@ for (const w of parse(EXTRA)) if (!dict.has(w.en)) dict.set(w.en, w);
 const lower = new Map([...dict.values()].sort((a, b) => (a.en === a.en.toLowerCase()) - (b.en === b.en.toLowerCase())).map((w) => [w.en.toLowerCase(), w]));
 const baseOf = new Map();
 for (const x of irregulars) for (const w of [...(x[2] || []), ...(x[3] || []), ...(x.p || [])]) if (w !== x.base) baseOf.set(w, x.base);
-const SMALL = { an: 'a', me: 'i', repaid: 'repay', panicked: 'panic', farther: 'far', centre: 'center', centres: 'center', am: 'be', is: 'be', are: 'be', has: 'have', does: 'do', better: 'good', best: 'good', worse: 'bad', worst: 'bad', "didn't": 'did', "don't": 'do', program: 'programme', programs: 'programme' };
+const SMALL = { an: 'a', me: 'i', repaid: 'repay', overheard: 'overhear', misled: 'mislead', workmen: 'workman', herdsmen: 'herdsman', panicked: 'panic', farther: 'far', centre: 'center', centres: 'center', am: 'be', is: 'be', are: 'be', has: 'have', does: 'do', better: 'good', best: 'good', worse: 'bad', worst: 'bad', "didn't": 'did', "don't": 'do', program: 'programme', programs: 'programme' };
 const ENDINGS = [[/ies$/, 'y'], [/es$/, ''], [/s$/, ''], [/ied$/, 'y'], [/ed$/, ''], [/ed$/, 'e'], [/ing$/, ''], [/ing$/, 'e'], [/(.)\1(ed|ing|er|est)$/, '$1'], [/ier$/, 'y'], [/iest$/, 'y'], [/er$/, ''], [/er$/, 'e'], [/est$/, ''], [/est$/, 'e'], [/ily$/, 'y'], [/ly$/, ''], [/ly$/, 'le']];
 const BRITISH = [[/or(s?)$/, 'our$1'], [/iz(e|ed|es|ing|ation)$/, 'is$1'], [/er(s?)$/, 're$1']];
 // Tìm từ gốc của một từ trong bài: tối đa hai kết quả (ví dụ "found": thành lập, và quá khứ của "find").

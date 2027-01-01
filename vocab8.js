@@ -189,7 +189,7 @@ pint|đơn vị pint, khoảng nửa lít|a pint of milk
 kilogram|ki-lô-gam|a kilogram of rice
 suck|mút, hút|suck your thumb
 uncontrolled|không kiểm soát được|uncontrolled growth
-# Từ trong đề mới
+# Từ trong đề 1
 naval|thuộc hải quân|a naval officer
 inspector|thanh tra viên|a school inspector
 keeper|người trông coi|a lighthouse keeper
@@ -252,7 +252,7 @@ certainty|sự chắc chắn|say it with certainty
 violin|đàn vĩ cầm|play the violin
 violinist|người chơi vĩ cầm|a famous violinist
 beginner|người mới học|a class for beginners
-# Từ trong đề khó 1
+# Từ trong đề 2
 voyage|chuyến đi biển|a long voyage across the Atlantic
 crate|thùng gỗ thưa|a crate of apples
 detachable|tháo rời được|a coat with a detachable hood
@@ -273,7 +273,7 @@ fungal|thuộc về nấm|a fungal disease
 fungi|các loại nấm (số nhiều của fungus)|fungi grow in the soil
 birch|cây bạch dương|a birch forest
 fir|cây linh sam|a tall fir tree
-# Từ trong đề khó 2
+# Từ trong đề 3
 distinguishable|phân biệt được|the twins are hardly distinguishable
 ruthless|tàn nhẫn, không thương xót|ruthless competition
 overshadow|che khuất, làm lu mờ|one tree overshadows the others
@@ -294,7 +294,7 @@ imprison|bỏ tù, giam giữ|he was imprisoned for two years
 crumble|vỡ vụn|the old wall began to crumble
 limestone|đá vôi|limestone caves
 kiln|lò nung|heat the clay in a kiln
-# Từ trong đề khó 3
+# Từ trong đề 4
 volcanic|thuộc về núi lửa|volcanic rock
 ash|tro|ash from the fire
 marvel|kinh ngạc thán phục|visitors marvel at the building
@@ -315,7 +315,7 @@ glide|lướt nhẹ|the bird glided over the lake
 chick|chim non, gà con|feed the chicks
 hatch|nở (trứng)|the eggs hatch in spring
 heave|nhấc hoặc đẩy bằng hết sức|heave a heavy box
-# Từ trong đề khó 4
+# Từ trong đề 5
 cruelty|sự độc ác|cruelty to animals
 stupidity|sự ngu ngốc|an act of stupidity
 marsh|đầm lầy|birds live in the marsh
@@ -336,7 +336,7 @@ housekeeper|người giúp việc quản nhà|hire a housekeeper
 tiptoe|đầu ngón chân|stand on tiptoe
 perverse|ngang ngược, trái lẽ thường|a perverse result
 forcefully|một cách mạnh mẽ|argue forcefully
-# Từ trong đề khó 5
+# Từ trong đề 6
 mercy|lòng thương xót|show mercy
 vulgar|thô, tầm thường|vulgar language
 dashboard|bảng đồng hồ xe, bảng chỉ số|check the dashboard
@@ -357,7 +357,7 @@ tow|kéo theo sau|tow a broken car
 collaboration|sự cộng tác|in collaboration with a university
 submarine|tàu ngầm|a submarine under the ice
 anaesthetist|bác sĩ gây mê|the anaesthetist checked the patient
-# Từ trong đề khó 6
+# Từ trong đề 7
 dummy|đồ giả, hình nộm|a dummy tablet
 ache|đau âm ỉ|my back aches
 whatsoever|bất cứ chút nào|no evidence whatsoever
@@ -378,7 +378,7 @@ pasture|đồng cỏ|cows in the pasture
 herdsman|người chăn gia súc|a herdsman with his cows
 doomed|chắc chắn sẽ thất bại|the plan was doomed
 wicked|xấu xa|a wicked king
-# Từ trong đề khó 7
+# Từ trong đề 8
 tragedy|bi kịch|a family tragedy
 fishery|ngư trường, nghề cá|protect the fishery
 pamphlet|cuốn sách mỏng|a free pamphlet
@@ -399,7 +399,7 @@ valuation|sự định giá|a valuation of the house
 cancellation|sự hủy bỏ|a late cancellation
 renew|gia hạn, làm mới|renew your passport
 prayer|lời cầu nguyện|say a prayer
-# Từ trong đề khó 8
+# Từ trong đề 9
 psychiatrist|bác sĩ tâm thần|see a psychiatrist
 equator|đường xích đạo|a country near the equator
 therapist|nhà trị liệu|talk to a therapist
@@ -420,7 +420,7 @@ helicopter|máy bay trực thăng|a rescue helicopter
 walker|người đi bộ|a path for walkers
 dizzy|chóng mặt|feel dizzy
 footpath|đường mòn cho người đi bộ|follow the footpath
-# Từ trong đề khó 9
+# Từ trong đề 10
 villa|biệt thự|a villa by the sea
 scrape|cạo, nạo|scrape the paint off
 bead|hạt chuỗi|a string of beads
@@ -441,4 +441,256 @@ paperback|sách bìa mềm|a cheap paperback
 madness|sự điên rồ|it would be madness to go
 fairness|sự công bằng|in fairness to him
 unbroken|liền mạch, không đứt đoạn|eight hours of unbroken sleep
+# Từ trong đề 11
+disrespect|sự thiếu tôn trọng|show disrespect to someone
+robin|chim cổ đỏ|a robin sang in the garden
+basket|cái giỏ|a shopping basket
+detective|thám tử|a detective story
+indefinitely|vô thời hạn|postponed indefinitely
+pity|điều đáng tiếc; lòng thương|what a pity
+tonne|tấn|ten tonnes of rubbish
+aggravate|làm cho tệ hơn|stress can aggravate the illness
+cannon|khẩu pháo|fire a cannon
+default|mặc định|the default setting
+exceedingly|cực kỳ|exceedingly rare
+glare|ánh sáng chói|the glare of the sun
+hesitant|ngập ngừng|a hesitant reply
+laborious|tốn nhiều công sức|a laborious task
+nickname|biệt danh; đặt biệt danh|his nickname is Red
+perish|chết, hỏng|many perished in the storm
+reintroduce|đưa trở lại|reintroduce wolves to the park
+shoreline|đường bờ biển|a rocky shoreline
+theatrical|thuộc sân khấu, đầy kịch tính|a theatrical gesture
+unquestionably|chắc chắn, không còn nghi ngờ|unquestionably the best
+# Từ trong đề 12
+dweller|người sống ở một nơi|a city dweller
+schoolwork|bài vở ở trường|help with schoolwork
+bin|thùng rác|put it in the bin
+disguise|cải trang; lớp che giấu|a thief in disguise
+infuriate|làm ai tức điên|his attitude infuriates me
+precious|quý giá|precious stones
+torch|đèn pin|bring a torch
+allowance|khoản trợ cấp, mức được phép|a monthly allowance
+cart|xe kéo|a horse and cart
+dim|mờ, yếu ánh sáng|a dim light
+excellence|sự xuất sắc|academic excellence
+goodwill|thiện chí|a gesture of goodwill
+hillside|sườn đồi|houses on the hillside
+laden|chất đầy|a table laden with food
+nourish|nuôi dưỡng|milk nourishes the baby
+pierce|đâm thủng|pierce the skin
+reluctance|sự miễn cưỡng|show reluctance to help
+showman|người giỏi trình diễn|a natural showman
+thermometer|nhiệt kế|a digital thermometer
+upstream|ngược dòng, phía thượng lưu|salmon swim upstream
+# Từ trong đề 13
+footwear|giày dép nói chung|winter footwear
+supervise|giám sát|supervise the workers
+biscuit|bánh quy|a packet of biscuits
+drawer|ngăn kéo|the top drawer
+leaflet|tờ rơi|hand out leaflets
+recording|bản ghi âm|a recording of her voice
+tray|cái khay|carry drinks on a tray
+archive|kho lưu trữ|a film archive
+chore|việc vặt trong nhà|do the household chores
+disagreeable|khó chịu|a disagreeable smell
+flake|mảnh mỏng nhỏ|a flake of paint
+gown|áo dài trang trọng|a silk gown
+humidity|độ ẩm không khí|high humidity
+lowland|vùng đất thấp|the tropical lowlands
+oatmeal|bột yến mạch|a bowl of oatmeal
+pouch|túi nhỏ|a leather pouch
+replay|phát lại|replay the video
+shuffle|lê chân; xáo trộn|shuffle along the corridor
+threefold|gấp ba lần|a threefold increase
+utter|thốt ra|without uttering a word
+# Từ trong đề 14
+heading|tiêu đề của một đoạn|choose the correct heading
+toast|bánh mì nướng|a slice of toast
+booklet|sách mỏng|an information booklet
+dreadful|kinh khủng|dreadful weather
+librarian|thủ thư|ask the librarian
+rot|thối, mục|the wood began to rot
+treasure|kho báu|hidden treasure
+arouse|gợi lên, khơi dậy|arouse interest in the topic
+clockmaking|nghề làm đồng hồ|a town famous for clockmaking
+disarmingly|theo cách khiến người khác hết đề phòng|a disarmingly honest answer
+flattering|làm ai hãnh diện, tôn lên|a flattering remark
+gravel|sỏi|a gravel path
+imitation|sự bắt chước, đồ nhái|a cheap imitation
+luxuriant|um tùm, sum suê|luxuriant vegetation
+oneself|chính mình|talk to oneself
+practicable|có thể làm được|a practicable plan
+resolutely|một cách kiên quyết|resolutely refuse to go
+siege|cuộc bao vây|a city under siege
+timepiece|dụng cụ đo giờ|an accurate timepiece
+vacate|rời đi để lại chỗ trống|vacate the room by noon
+# Từ trong đề 15
+icy|phủ băng, lạnh buốt|an icy road
+uneconomical|không có lãi|an uneconomical route
+brass|đồng thau|a brass handle
+drown|chết đuối|he nearly drowned
+locker|tủ có khóa|a locker at the gym
+sandwich|bánh mì kẹp|a cheese sandwich
+tyre|lốp xe|a flat tyre
+ashore|lên bờ|the crew came ashore
+coarse|thô, không mịn|coarse sand
+discredit|làm mất uy tín|discredit a theory
+foil|giấy bạc|wrap the fish in foil
+graze|gặm cỏ|sheep graze on the hill
+implausible|khó tin|an implausible excuse
+magnetism|từ tính|the magnetism of iron
+onwards|trở đi|from 1990 onwards
+prohibitive|cao tới mức không mua nổi|prohibitive costs
+retreat|rút lui|the army began to retreat
+skinny|gầy gò|a skinny boy
+transit|sự vận chuyển|goods damaged in transit
+vibrate|rung|the phone began to vibrate
+# Từ trong đề 16
+ignorance|sự thiếu hiểu biết|ignorance of the law
+unintended|ngoài ý muốn|an unintended result
+caffeine|chất gây tỉnh táo trong cà phê|avoid caffeine at night
+entangled|bị vướng, bị mắc vào|entangled in a net
+lottery|xổ số|win the lottery
+scrap|mẩu vụn; đồ bỏ|a scrap of paper
+vet|bác sĩ thú y|take the cat to the vet
+aspire|khao khát đạt tới|aspire to become a doctor
+collision|sự va chạm|a collision between two cars
+disintegrate|tan rã, vỡ vụn|the rock slowly disintegrated
+fond|yêu thích|fond of animals
+greatness|sự vĩ đại|achieve greatness
+inaugural|đầu tiên, khai trương|the inaugural flight
+mariner|thủy thủ|an experienced mariner
+opening|lỗ hở; lễ khai trương|a small opening in the wall
+prospective|có thể sẽ trở thành|prospective customers
+rim|vành, mép|the rim of a cup
+slaughter|giết mổ hàng loạt|slaughter cattle for meat
+unavoidable|không tránh được|an unavoidable delay
+vibration|sự rung|feel the vibration
+# Từ trong đề 17
+inspection|sự kiểm tra|a safety inspection
+unrelated|không liên quan|two unrelated events
+cardboard|bìa cứng|a cardboard box
+fieldwork|việc khảo sát thực địa|three weeks of fieldwork
+lounge|phòng ngồi chờ, phòng khách chung|the departure lounge
+smelly|có mùi hôi|smelly shoes
+warden|người trông coi khu nhà|the warden has a spare key
+assortment|nhiều loại gộp lại|an assortment of cakes
+colonise|tới sống và lan ra ở nơi mới|plants quickly colonise bare ground
+distressed|đau buồn, lo lắng|she was distressed by the news
+fondly|một cách trìu mến|remember him fondly
+grip|nắm chặt|grip the rail
+incapable|không có khả năng|incapable of lying
+meantime|khoảng thời gian chờ|in the meantime, please wait here
+oppressive|ngột ngạt; áp bức|oppressive heat
+reading|số đo trên máy|take a temperature reading
+ruinously|tới mức cạn tiền|ruinously expensive
+smoke|khói; hút thuốc|smoke from the fire
+unaware|không hay biết|unaware of the danger
+vindicate|chứng minh là đúng|the results vindicated her
+# Từ trong đề 18
+jet|máy bay phản lực|a private jet
+unresolved|chưa giải quyết xong|an unresolved question
+cloakroom|phòng gửi đồ|leave your coat in the cloakroom
+fox|con cáo|a fox in the garden
+marvellous|tuyệt diệu|a marvellous view
+soak|ngâm nước|soak the beans overnight
+abrupt|đột ngột|the meeting came to an abrupt end
+attributable|do một nguyên nhân gây ra|illness attributable to smoking
+commonplace|phổ biến, bình thường|mobile phones are commonplace
+downstream|xuôi dòng, phía hạ lưu|the boat drifted downstream
+fro|qua lại, trong cụm to and fro|walk to and fro
+groundless|vô căn cứ|groundless fears
+incomparably|không gì sánh được|incomparably better
+microscopic|cực nhỏ|microscopic creatures
+orchard|vườn cây ăn quả|an apple orchard
+recipient|người nhận|the recipient of the letter
+sacred|linh thiêng|a sacred place
+sole|duy nhất|the sole survivor
+unceasing|không ngừng|unceasing noise
+wearisome|gây mệt mỏi|a wearisome journey
+# Từ trong đề 19
+lunchtime|giờ ăn trưa|meet me at lunchtime
+unwanted|không ai cần|unwanted clothes
+coordinator|điều phối viên|a project coordinator
+fuss|sự làm ầm lên|make a fuss about nothing
+maze|mê cung|a maze of narrow streets
+solitude|sự ở một mình|enjoy the solitude
+academy|học viện|a music academy
+authorise|cho phép chính thức|authorise the payment
+courtesy|phép lịch sự|treat people with courtesy
+duplicate|bản sao|keep a duplicate of the key
+frond|lá dài của dương xỉ hoặc tảo|the fronds of a fern
+guesswork|sự phỏng đoán|it was pure guesswork
+indistinct|không rõ nét|an indistinct shape
+mill|nhà máy xay, xưởng|a paper mill
+outset|lúc bắt đầu|from the outset
+recombine|kết hợp lại theo cách mới|the same parts can recombine
+sacrifice|hy sinh|sacrifice her free time
+splendour|vẻ lộng lẫy|the splendour of the palace
+underfed|bị thiếu ăn|underfed horses
+westwards|về phía tây|travel westwards
+# Từ trong đề 20
+misjudge|đánh giá sai|misjudge the distance
+unwelcome|không được chào đón|an unwelcome change
+cram|nhồi nhét|cram clothes into a bag
+gigantic|khổng lồ|a gigantic wave
+mend|sửa đồ hỏng|mend a fence
+spotless|sạch bong|a spotless kitchen
+accustomed|quen với|accustomed to the cold
+await|chờ đợi|await further news
+customarily|thường lệ, theo tục lệ|gifts are customarily given
+endear|làm cho được yêu mến|his humour endeared him to everyone
+furnish|cung cấp; sắm đồ đạc|furnish a new flat
+handful|một nắm, một số ít|only a handful of people came
+inquire|hỏi thông tin|inquire about the price
+miniature|thu nhỏ|a miniature railway
+overloaded|quá tải|an overloaded truck
+reconstruction|sự dựng lại|a reconstruction of the event
+scrupulous|hết sức cẩn thận|scrupulous attention to detail
+succession|chuỗi liên tiếp|a succession of visitors
+undisturbed|không bị quấy rầy|work undisturbed
+wholly|hoàn toàn|a wholly different problem
+# Từ trong đề 21
+overnight|qua đêm|stay overnight
+wartime|thời chiến|wartime shortages
+daytime|ban ngày|daytime temperatures
+grumble|càu nhàu|grumble about the food
+padlock|ổ khóa móc|a padlock on the gate
+storey|tầng nhà|a two-storey house
+admirable|đáng khâm phục|an admirable effort
+besiege|bao vây|the army besieged the city
+customary|theo phong tục|it is customary to bring a gift
+equitable|công bằng, hợp lý cho mọi bên|an equitable system
+gallop|phi nước đại|the horse galloped away
+haul|kéo, chở vật nặng|haul the logs to the river
+insulate|cách nhiệt, cách điện|insulate the roof
+misread|đọc nhầm, hiểu nhầm|misread the instructions
+paradise|thiên đường|a tropical paradise
+refinement|cải tiến nhỏ|make a few refinements
+seeker|người tìm kiếm|a job seeker
+sunlight|ánh nắng|direct sunlight
+unjust|bất công|an unjust law
+workman|thợ làm việc chân tay|a skilled workman
+# Từ trong đề 22
+reversible|có thể đảo ngược|a reversible change
+worldwide|trên toàn thế giới|sold worldwide
+deer|con nai|a herd of deer
+hen|gà mái|keep hens in the garden
+pigeon|chim bồ câu|feed the pigeons
+terrifying|đáng sợ|a terrifying experience
+afresh|lại từ đầu|start afresh tomorrow
+bestow|ban tặng|bestow a title on someone
+decompose|phân hủy|leaves decompose slowly
+erect|dựng lên|erect a statue
+glamorous|hào nhoáng|a glamorous job
+heartless|nhẫn tâm|a heartless decision
+jubilant|hân hoan|a jubilant crowd
+motionless|bất động|lie motionless
+paralyse|làm tê liệt|the strike paralysed the city
+regrettable|đáng tiếc|a regrettable mistake
+serviceable|còn dùng tốt|a serviceable old car
+texture|kết cấu bề mặt|a smooth texture
+unmistakable|không thể nhầm|an unmistakable smell
+wrestle|vật lộn|wrestle with a problem
 `;

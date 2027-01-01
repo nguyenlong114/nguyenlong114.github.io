@@ -1,6 +1,7 @@
 import assert from 'node:assert';
 import { existsSync } from 'node:fs';
 import { mocks, mockParts, bandOf, days, grams, LESSONS, exams, examWords, packs, stages, gaps, families, formPages, formQuestion, lookup, sentences, blanks, compareText, parseGrade, notes, synGroups, synWrong, synBlank, dict, grade, dueAfter, isRight, merge } from './logic.js';
+import plans from './so-do.js';
 import { tips } from './meo.js';
 import sounds from './phat-am.js';
 import { officialFull, officialParts, unofficial, keyNotes } from './chinh-thuc.js';
@@ -93,16 +94,38 @@ for (const [en, g] of [...gaps].flatMap(([k, two]) => two.map((x) => [k, x]))) {
 assert.equal(lookup('may')[0].en, 'may');
 for (const e of exams) {
   if (!e.q) { assert(e.sample.split(/\s+/).length >= e.min, `${e.id}: bài mẫu quá ngắn`); continue; }
-  for (const set of [e.q, e.q2]) assert.equal(set.length, e.k === 'R' ? 13 : 10, e.id);
+  // Cỡ đề thật: Passage 1-2 có 13 câu, Passage 3 có 14 câu, mỗi Part Listening có 10 câu.
+  for (const set of [e.q, e.q2]) assert.equal(set.length, e.k === 'L' ? 10 : e.part === 3 ? 14 : 13, e.id);
   assert(e.q2[0][4], `${e.id}: bộ 2 thiếu hướng dẫn`);
-  if (e.k === 'R') assert(e.p.split(/\s+/).length >= 650, `${e.id}: ${e.p.split(/\s+/).length} từ`);
   const source = (e.p || e.s.map((l) => l[1]).join(' ')).toLowerCase();
-  for (const [q, a, why, options] of [...e.q, ...e.q2]) {
+  const size = source.split(/\s+/).length;
+  if (e.exam) assert(e.k === 'R' ? size >= 750 && size <= 950 : size >= 530 && size <= 900, `${e.id}: ${size} từ`);
+  for (const [q, a, why, options, intro] of [...e.q, ...e.q2]) {
     assert(why, q);
-    assert(options || a[0] !== '@', `${e.id}: thiếu danh sách chọn: ${q}`);
-    if (options) assert(options.some((o) => `@${o[0]}` === a), q);
+    assert(options || !'@&'.includes(a[0]), `${e.id}: thiếu danh sách chọn: ${q}`);
+    if (options) assert(a.slice(1).split(',').every((x) => options.some((o) => o[0] === x)), q);
     else if (Array.isArray(a)) assert.equal(new Set(a).size, e.k === 'L' ? 3 : 4, q); // Listening của IELTS chỉ có A, B, C
-    else if (a[0] === '=' && !/^=0/.test(a)) assert(a.slice(1).split('|').some((x) => source.includes(x)), `${e.id}: ${q}`);
+    // Số đọc thành từng chữ số thì trong lời thoại là chữ, nên không tìm được nguyên văn.
+    else if (a[0] === '=' && !/^=(0|\d{5,}(\||$))/.test(a)) assert(a.slice(1).split('|').some((x) => source.includes(x)), `${e.id}: ${q}`);
+    // Câu trích trong lời giải phải có thật trong bài.
+    if (e.exam) for (const [, x] of why.matchAll(/"([^"]+)"/g)) assert(x.length < 12 || source.replaceAll('"', '').includes(x.toLowerCase()), `${e.id}: câu trích không có trong bài: ${x}`);
+    const [, name] = intro?.match(/\[plan:(\w+)\]/) || [];
+    if (name) assert(options.every((o) => plans[name]?.includes(`>${o[0]}</text>`)), `${e.id}: sơ đồ ${name}`);
+  }
+  // Listening: câu hỏi đi theo thứ tự băng, chỗ nghỉ nằm giữa câu 5 và câu 6.
+  if (e.exam && e.k === 'L') {
+    assert(e.part === 4 ? e.mid < 0 : e.mid > 0, `${e.id}: chỗ nghỉ`);
+    for (const set of [e.q, e.q2]) {
+      let last = 0;
+      set.forEach(([q, , why], n) => {
+        const quote = why.match(/"([^"]{12,})"/)?.[1].toLowerCase();
+        const line = quote ? e.s.findIndex((l) => l[1].toLowerCase().includes(quote)) : -1;
+        if (line < 0) return;
+        assert(line >= last, `${e.id}: câu ${n + 1} ngược thứ tự băng: ${q}`);
+        if (e.mid > 0) assert(n < 5 ? line < e.mid : line >= e.mid, `${e.id}: câu ${n + 1} sai nửa: ${q}`);
+        last = line;
+      });
+    }
   }
 }
 for (const e of exams.filter((x) => x.audio)) assert(existsSync(e.audio), e.audio);
@@ -115,7 +138,8 @@ for (const m of mocks) for (const turn of [0, 1]) {
   // Khóa phải trỏ về đúng câu gốc.
   for (const p of parts) p.keys.forEach((k, i) => assert.equal([...p.e.q, ...p.e.q2][k.split(':')[1]][0], p.qs[i][0], k));
 }
-assert.equal(new Set(mocks.flatMap((m) => m.parts)).size, 59);
+assert.deepEqual(['L', 'R'].map((k) => mocks.filter((m) => m.k === k).length), [8, 10]);
+assert.equal(new Set(mocks.flatMap((m) => m.parts)).size, 8 * 4 + 10 * 3);
 assert.deepEqual([14, 15, 22, 23, 30, 35].map((n) => bandOf(n, 'R')), ['dưới 5.0', '5.0-5.5', '5.0-5.5', '6.0-6.5', '7.0-7.5', '8.0 trở lên']);
 assert(isRight('@iii', 'iii') && !isRight('@iii', 'ii'));
 
