@@ -1,7 +1,9 @@
 import assert from 'node:assert';
-import { existsSync } from 'node:fs';
+import { existsSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { mocks, mockParts, bandOf, days, grams, LESSONS, exams, examWords, packs, stages, gaps, families, formPages, formQuestion, lookup, sentences, blanks, compareText, notes, synGroups, synWrong, synBlank, dict, grade, dueAfter, isRight, merge } from './logic.js';
 import plans from './so-do.js';
+import tapes from './bang.js';
 import { tips } from './meo.js';
 import sounds from './phat-am.js';
 import { officialFull, officialParts, unofficial, keyNotes } from './chinh-thuc.js';
@@ -129,6 +131,16 @@ for (const e of exams) {
   }
 }
 for (const e of exams.filter((x) => x.audio)) assert(existsSync(e.audio), e.audio);
+// Băng thu sẵn: đủ mọi phần, thu đúng lời thoại đang dùng, mốc giây tăng dần và khớp độ dài file (64 kbps, 8000 byte mỗi giây).
+for (const e of [...exams.filter((x) => x.k === 'L' && !x.audio), { id: 'loi-dan' }]) {
+  const tape = tapes[e.id];
+  assert(tape, `${e.id}: chưa có băng`);
+  if (e.s) assert.equal(tape.of, createHash('md5').update(JSON.stringify(e.s)).digest('hex').slice(0, 8), `${e.id}: lời thoại đã sửa, phải thu lại băng`);
+  assert(tape.at.every((x, i) => !i || x > tape.at[i - 1]), `${e.id}: mốc giây`);
+  assert(e.mid > 0 ? tape.at.some((x) => x < tape.mid) && tape.at.at(-2) > tape.mid : !tape.mid, `${e.id}: chỗ nghỉ`);
+  assert(Math.abs(statSync(`audio/${e.id}.mp3`).size / 8000 - tape.at.at(-1)) < 1, `${e.id}: độ dài băng`);
+}
+assert.equal(tapes['loi-dan'].at.length, 12); // 11 lời dẫn của đề thi thử
 for (const m of mocks) for (const turn of [0, 1]) {
   const parts = mockParts(m, turn);
   const qs = parts.flatMap((p) => p.qs);

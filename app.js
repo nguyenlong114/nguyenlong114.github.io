@@ -4,6 +4,7 @@ import { tips, tipSources, countedSources } from './meo.js';
 import sounds from './phat-am.js';
 import { officialFull, officialParts, unofficial, keyNotes } from './chinh-thuc.js';
 import * as cloud from './sync.js';
+import tapes from './bang.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const app = $('#app');
@@ -69,9 +70,7 @@ function toast(msg) { $('#toast').textContent = msg; clearTimeout(toastTimer); t
 /* ---------- Đọc tiếng Anh ---------- */
 let playing = 0;
 function stopSpeech() { playing++; window.speechSynthesis?.cancel(); $('#real')?.pause(); }
-// Part 2 và Part 4 của đề đổi vùng giọng, vì IELTS dùng nhiều giọng Anh, Úc, Mỹ. Máy không có thì dùng giọng Anh.
-const ACCENT = { 2: 'AU', 4: 'US' };
-async function speak(lines, rate = () => 0.9, from = 0, onLine = () => {}, accent = 'GB') {
+async function speak(lines, rate = () => 0.9, from = 0, onLine = () => {}) {
   stopSpeech();
   const mine = playing;
   if (!window.speechSynthesis) return toast('Trình duyệt này không đọc được tiếng Anh. Hãy dùng Chrome, Edge hoặc Safari.');
@@ -80,8 +79,8 @@ async function speak(lines, rate = () => 0.9, from = 0, onLine = () => {}, accen
     await new Promise((r) => { speechSynthesis.addEventListener('voiceschanged', r, { once: true }); setTimeout(r, 1000); });
     all = speechSynthesis.getVoices();
   }
-  // Giọng tự nhiên trước, rồi mới xét vùng.
-  const rank = (v) => (/natural|online|google|premium|enhanced/i.test(v.name) ? 0 : 3) + (v.lang.toUpperCase().endsWith(accent) ? 0 : /GB$/i.test(v.lang) ? 1 : 2);
+  // Giọng tự nhiên trước, rồi mới tới giọng Anh.
+  const rank = (v) => (/natural|online|google|premium|enhanced/i.test(v.name) ? 0 : 2) + (/GB$/i.test(v.lang) ? 0 : 1);
   const voices = all.filter((v) => /^en/i.test(v.lang)).sort((a, b) => rank(a) - rank(b));
   if (!voices.length) toast('Máy chưa có giọng đọc tiếng Anh nên âm thanh có thể sai.');
   for (let i = from; i < lines.length; i++) {
@@ -251,7 +250,7 @@ function partsHtml(k) {
 const examsHtml = (k) => (LEVELS[k] ? partsHtml(k) : examRows(EXAM.filter((e) => e.k === k)));
 function examList() {
   app.className = 'wide';
-  app.innerHTML = `<h1>Luyện đề IELTS Academic</h1><p>Muốn biết mình ở đâu so với đề thật, hãy làm <strong>Thi thử trọn 40 câu</strong> trước. Sau đó chọn phần mình yếu để luyện riêng. <a href="#/meo">Xem mẹo làm bài</a></p><p>Mọi bài Reading và Listening ở đây được soạn theo cỡ đề mẫu chính thức: độ dài, dạng câu hỏi, thời gian. IELTS chỉ có một mức đề cho mọi band, nên lúc đầu sai nhiều là bình thường. Khác đề thật ở hai điểm: Listening dùng giọng máy, và chưa có giáo viên kiểm tra các bài này.</p>
+  app.innerHTML = `<h1>Luyện đề IELTS Academic</h1><p>Muốn biết mình ở đâu so với đề thật, hãy làm <strong>Thi thử trọn 40 câu</strong> trước. Sau đó chọn phần mình yếu để luyện riêng. <a href="#/meo">Xem mẹo làm bài</a></p><p>Mọi bài Reading và Listening ở đây được soạn theo cỡ đề mẫu chính thức: độ dài, dạng câu hỏi, thời gian. IELTS chỉ có một mức đề cho mọi band, nên lúc đầu sai nhiều là bình thường. Khác đề thật ở hai điểm: băng Listening do giọng AI đọc, và chưa có giáo viên kiểm tra các bài này.</p>
   <section class="group"><h2>Thi thử trọn 40 câu</h2><div>${mocksHtml()}</div></section>
   ${[['v', 'Từ vựng, nên học trước'], ['R', 'Reading'], ['L', 'Listening'], ['W', 'Writing'], ['S', 'Speaking']].map(([k, name]) => `<section class="group"><h2 class="withchip">${chip(k)}${name}</h2><div>${examsHtml(k)}</div></section>`).join('')}
   <h2>Đề thi thử chính thức</h2><p>Đề của IELTS.org, IDP và Cambridge, làm trên trang của họ.</p><p><a class="btn" href="#/de-chinh-thuc">Xem đề chính thức</a></p>
@@ -285,6 +284,7 @@ function sourcesPage() {
   app.innerHTML = `<h1>Nguồn và bản quyền</h1><p>Web chỉ chép nội dung từ nơi cho phép dùng lại. Phần không ghi nguồn ở đây do web tự soạn.</p>
   <h2>Từ vựng</h2><ul>${list('New General Service List (NGSL) 1.2', 'https://www.newgeneralservicelist.com/new-general-service-list', 800, '')}${list('New Academic Word List (NAWL) 1.2', 'https://www.newgeneralservicelist.com/new-academic-word-list', 380, 'bỏ thuật ngữ hẹp, ')}<li>Cấp độ A1-B2 của từ gần nghĩa: <span lang="en">The CEFR-J Wordlist Version 1.5</span>, Yukio Tono, <span lang="en">Tokyo University of Foreign Studies</span>, lấy từ <a href="http://www.cefr-j.org/download.html" target="_blank" rel="noopener">cefr-j.org</a>.</li><li>Cấp độ C1-C2 của từ gần nghĩa: <a href="https://github.com/openlanguageprofiles/olp-en-cefrj" target="_blank" rel="noopener">Octanove Vocabulary Profile C1/C2</a>, <span lang="en">Octanove Labs</span>. Giấy phép ${by}. Web chỉ lấy cấp độ, tự chọn từ và tự soạn nghĩa, câu ví dụ, ghi chú. Tệp từ gần nghĩa cũng theo giấy phép ${by}.</li></ul>
   <h2>Bài đọc và bài nghe</h2><p>Bài của cơ quan chính phủ Mỹ, nhìn chung không có bản quyền tại Mỹ. Web lấy thông tin ở đó rồi viết lại thành bài cỡ đề thi. Câu hỏi và lời giải do web tự soạn.</p><ul>${exams.filter((e) => e.src).map((e) => outLink(e.src)).join('')}</ul>
+  <p>Băng của 34 phần Listening trong Luyện đề: giọng AI, tạo bằng <a href="https://huggingface.co/hexgrad/Kokoro-82M" target="_blank" rel="noopener">Kokoro-82M</a>, giấy phép Apache 2.0. Tốc độ nói đo theo đề mẫu của IELTS.org và IDP.</p>
   <p>Bản ghi âm giọng người thật: sáu bản của VOA Learning English và NOAA, giữ nguyên, lưu trên web này. Lời thoại và câu hỏi do web làm.</p>
   <p class="soft">Quy định dùng lại: <a href="https://learningenglish.voanews.com/p/6861.html" target="_blank" rel="noopener">VOA Learning English</a>, <a href="https://www.nps.gov/aboutus/disclaimer.htm" target="_blank" rel="noopener">National Park Service</a>, <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/" target="_blank" rel="noopener">NASA</a>, <a href="https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications" target="_blank" rel="noopener">NIST</a>, <a href="https://oceanservice.noaa.gov/disclaimer.html" target="_blank" rel="noopener">NOAA</a>.</p>
   <h2>Bài Writing</h2><p>Đề, số liệu, hình vẽ và bài mẫu do web tự soạn. Cấu trúc phần thi theo <a href="https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing" target="_blank" rel="noopener">IELTS.org</a>. Bài mẫu chưa được giám khảo chấm.</p>
@@ -568,19 +568,21 @@ function practice(top, s, key, onDone, back) {
   if (s.k === 'W' || s.k === 'S') return producePage(top, s, key, onDone, back);
   const listen = s.k === 'L';
   const script = listen && s.s.map(([w, t]) => (new Set(s.s.map((x) => x[0])).size > 1 ? `${w}: ${t}` : t)).join('\n\n');
+  const tape = tapes[s.id];
   const questions = '<h2>Câu hỏi</h2><div id="quiz"></div><div id="script"></div>';
   app.className = listen ? '' : 'wide';
   app.innerHTML = `${top}<p class="tip">${esc(s.tip)}</p>
   ${listen && s.audio ? `<div class="player"><audio id="real" controls preload="none" src="${s.audio}"></audio>
     <div class="seg" role="group" aria-label="Tốc độ">${[[0.75, 'Chậm'], [1, 'Gốc']].map(([v, l]) => `<button data-rate="${v}" aria-pressed="${v === 1}">${l}</button>`).join('')}</div></div>
-    <p class="soft">Bản ghi gốc, người thật đọc: <a href="${s.src[1]}" target="_blank" rel="noopener">${esc(s.src[0])}</a>. Câu hỏi do web soạn. Lời thoại hiện ra sau khi chấm bài.</p>${questions}` : listen ? `<div class="player"><button class="main" id="play" aria-label="Phát">${icon('play')}</button><button id="again" aria-label="Nghe lại câu vừa rồi">${icon('back')}</button>
+    <p class="soft">Bản ghi gốc, người thật đọc: <a href="${s.src[1]}" target="_blank" rel="noopener">${esc(s.src[0])}</a>. Câu hỏi do web soạn. Lời thoại hiện ra sau khi chấm bài.</p>${questions}` : listen ? `<div class="player">${tape ? `<audio id="real" preload="none" src="audio/${s.id}.mp3"></audio>` : ''}<button class="main" id="play" aria-label="Phát">${icon('play')}</button><button id="again" aria-label="Nghe lại câu vừa rồi">${icon('back')}</button>
     <div class="track"><div class="meter" aria-hidden="true"><i id="bar"></i></div><small id="pos"></small></div>
-    <div class="seg" role="group" aria-label="Tốc độ đọc">${[[0.7, 'Chậm'], [0.85, 'Vừa'], [1, 'Như thi']].map(([v, l]) => `<button data-rate="${v}" aria-pressed="${v === (s.exam ? 1 : 0.85)}">${l}</button>`).join('')}</div></div>
-    <p class="soft">Đọc trước câu hỏi. Lúc này bạn nghe bao nhiêu lần cũng được. Lời thoại hiện ra sau khi chấm bài.${s.src ? ` Bài dựa theo <a href="${s.src[1]}" target="_blank" rel="noopener">${esc(s.src[0])}</a>, đã viết lại.` : ''}</p>${questions}`
+    <div class="seg" role="group" aria-label="Tốc độ đọc">${[[0.7, 'Chậm'], [0.85, 'Vừa'], [1, 'Như thi']].map(([v, l]) => `<button data-rate="${v}" aria-pressed="${v === (tape ? 1 : 0.85)}">${l}</button>`).join('')}</div></div>
+    <p class="soft">Đọc trước câu hỏi. Lúc này bạn nghe bao nhiêu lần cũng được. Lời thoại hiện ra sau khi chấm bài.${tape ? ' Băng do giọng AI đọc.' : ''}${s.src ? ` Bài dựa theo <a href="${s.src[1]}" target="_blank" rel="noopener">${esc(s.src[0])}</a>, đã viết lại.` : ''}</p>${questions}`
     : `<div class="split"><div class="text pane" lang="en" tabindex="0" role="region" aria-label="Bài đọc"><div id="look"></div>${passage(s.p)}${s.src ? `\n\n<small lang="vi">Viết lại theo nguồn: <a href="${s.src[1]}" target="_blank" rel="noopener">${esc(s.src[0])}</a>.</small>` : ''}</div><div>${questions}</div></div>`}`;
-  if (s.audio) app.querySelectorAll('[data-rate]').forEach((b) => { b.onclick = () => { $('#real').playbackRate = +b.dataset.rate; app.querySelectorAll('[data-rate]').forEach((x) => x.setAttribute('aria-pressed', x === b)); }; });
-  else if (listen) player(s.s, s.exam ? 1 : 0.85, ACCENT[s.part]);
+  if (s.audio || tape) app.querySelectorAll('[data-rate]').forEach((b) => { b.onclick = () => { $('#real').defaultPlaybackRate = $('#real').playbackRate = +b.dataset.rate; app.querySelectorAll('[data-rate]').forEach((x) => x.setAttribute('aria-pressed', x === b)); }; });
+  else if (listen) player(s.s, 0.85);
   else if (s.open || !s.exam) enableLookup(); else $('#look').innerHTML = '<p class="soft" lang="vi">Chấm bài xong, bạn bấm được vào từng từ để tra nghĩa.</p>';
+  if (tape) tapePlayer(tape.at);
   const start = () => {
     const seen = s.seen;
     const other = s.q2 && turnOf(s.id, 2, seen) === 1;
@@ -597,7 +599,31 @@ function practice(top, s, key, onDone, back) {
   start();
 }
 
-function player(lines, rate, accent) {
+// Băng thu sẵn. at: giây bắt đầu của từng câu, số cuối là độ dài băng.
+function tapePlayer(at) {
+  const [a, play, bar, pos] = ['#real', '#play', '#bar', '#pos'].map((s) => $(s));
+  const total = at.length - 1;
+  const now = () => Math.max(0, at.filter((t) => t <= a.currentTime + 0.05).length - 1);
+  const run = () => {
+    if (a.error) { const t = a.currentTime; a.onloadedmetadata = () => { a.currentTime = t; }; a.load(); } // mất mạng giữa chừng thì phát tiếp đúng chỗ
+    a.play().catch(() => {});
+  };
+  const where = () => {
+    bar.style.width = `${(a.currentTime / at[total]) * 100}%`;
+    pos.textContent = a.currentTime ? `Câu ${Math.min(now() + 1, total)} trên ${total}` : `${total} câu`;
+  };
+  a.ontimeupdate = where;
+  a.onplay = a.onpause = () => {
+    play.innerHTML = icon(a.paused ? 'play' : 'pause');
+    play.setAttribute('aria-label', a.paused ? 'Phát' : 'Tạm dừng');
+  };
+  a.onerror = () => toast('Không tải được băng. Hãy kiểm tra mạng rồi bấm Phát lại.');
+  play.onclick = () => { if (a.paused) run(); else a.pause(); };
+  $('#again').onclick = () => { a.currentTime = at[Math.max(0, now() - 1)]; run(); };
+  where();
+}
+
+function player(lines, rate) {
   let at = 0;
   let on = false;
   const [btn, bar, pos] = [$('#play'), $('#bar'), $('#pos')];
@@ -611,7 +637,7 @@ function player(lines, rate, accent) {
     on = true;
     at = from;
     paint();
-    speak(lines, () => rate, from, (i) => { at = i; if (i === lines.length) { on = false; paint(); at = 0; } else paint(); }, accent);
+    speak(lines, () => rate, from, (i) => { at = i; if (i === lines.length) { on = false; paint(); at = 0; } else paint(); });
   };
   btn.onclick = () => { if (on) { on = false; stopSpeech(); paint(); } else start(at); };
   $('#again').onclick = () => start(Math.max(0, at - 1));
@@ -962,7 +988,7 @@ function mockPage(m) {
   if (draft?.id !== m.id || draft.end < Date.now()) draft = null;
   app.className = 'wide';
   app.innerHTML = `<p class="crumb"><a href="#/de">Luyện đề</a> <span class="soft">/ Thi thử</span></p><h1>${m.t}</h1>
-  <ul>${(listen ? ['4 phần, 40 câu, khoảng 30 phút. Chỉ nghe <strong>một lần</strong>, không tua lại được.', 'Có giờ đọc câu hỏi trước khi nghe. Part 1 đến Part 3 có chỗ nghỉ ở giữa, Part 4 thì không.', 'Hết bài có 2 phút soát lại, rồi web tự chấm, như thi trên máy.', 'Dùng giọng đọc của máy. Rời trang giữa chừng thì phải làm lại từ đầu.'] : ['3 bài đọc, 40 câu, 60 phút. Hết giờ web tự chấm.', 'Bài làm dở được lưu trên máy này, đồng hồ vẫn chạy.']).map((x) => `<li>${x}</li>`).join('')}</ul>
+  <ul>${(listen ? ['4 phần, 40 câu, khoảng 30 phút. Chỉ nghe <strong>một lần</strong>, không tua lại được.', 'Có giờ đọc câu hỏi trước khi nghe. Part 1 đến Part 3 có chỗ nghỉ ở giữa, Part 4 thì không.', 'Hết bài có 2 phút soát lại, rồi web tự chấm, như thi trên máy.', 'Băng do giọng AI đọc, theo nhịp đề mẫu chính thức. Cần có mạng, tốn khoảng 10 MB.', 'Rời trang giữa chừng thì phải làm lại từ đầu.'] : ['3 bài đọc, 40 câu, 60 phút. Hết giờ web tự chấm.', 'Bài làm dở được lưu trên máy này, đồng hồ vẫn chạy.']).map((x) => `<li>${x}</li>`).join('')}</ul>
   <p class="soft">Câu để trống tính là sai, nên không biết cũng hãy đoán. Đề ghép từ các bài trong Luyện đề: bài nào bạn đã làm rồi thì điểm sẽ cao hơn thực tế.</p>
   <div class="row"><button class="main" id="go">${draft ? 'Làm tiếp bài đang dở' : 'Bắt đầu'}</button></div><div id="quiz"></div>`;
   $('#go').onclick = () => startMock(m, draft);
@@ -974,7 +1000,7 @@ function startMock(m, draft) {
   const keys = parts.flatMap((p) => p.keys);
   const end = draft?.end || Date.now() + 60 * 60000;
   const title = (p, n) => (listen ? `Part ${n + 1}` : `Passage ${n + 1}: ${esc(p.e.t.replace(/^Passage \d: /, ''))}`);
-  app.innerHTML = `<div class="examtop"><h1>${m.t}</h1><p id="clock" class="on" role="timer"></p></div><div id="quiz"></div>`;
+  app.innerHTML = `<div class="examtop"><h1>${m.t}</h1><p id="clock" class="on" role="timer"></p></div>${listen ? '<audio id="real"></audio>' : ''}<div id="quiz"></div>`;
   const layout = (fields) => parts.map((p, n) => {
     const mine = fields.splice(0, p.qs.length).join('');
     return `<section><h2>${title(p, n)}</h2>${listen ? mine : `<div class="split"><div class="text pane" lang="en" tabindex="0" role="region" aria-label="Bài đọc ${n + 1}">${passage(p.e.p)}</div><div>${mine}</div></div>`}</section>`;
@@ -1011,32 +1037,54 @@ function startMock(m, draft) {
 }
 // Nhịp giống băng thi: đọc trước câu hỏi, nghỉ giữa Part 1-3, soát lại sau mỗi phần, cuối bài có 2 phút soát cả đề.
 async function playMock(parts) {
+  stopSpeech();
+  const mine = playing;
+  const gone = () => mine !== playing; // rời trang hoặc đã nộp bài
+  const a = $('#real');
   const say = (t) => { const el = $('#clock'); if (el) el.textContent = t; };
-  // read và wait trả về false nếu người học rời trang hoặc đã nộp bài.
-  const read = async (lines, accent) => { let whole = false; await speak(lines, () => 1, 0, (n) => { whole = n === lines.length; }, accent); return whole; };
+  // Phát băng từ giây from tới giây to. Trả về false nếu người học rời trang hoặc đã nộp bài.
+  const hear = (text, id, from = 0, to = Infinity) => new Promise((done) => {
+    let last = from;
+    const run = () => { if (a.error) a.load(); a.play().catch(stuck); };
+    // Có cuộc gọi, rút tai nghe hoặc mất mạng thì băng dừng: để người học bấm nghe tiếp đúng chỗ đó.
+    const stuck = () => {
+      if (gone()) return done(false);
+      $('#clock').innerHTML = 'Băng bị dừng. <button type="button">Nghe tiếp</button>';
+      $('#clock button').onclick = run;
+    };
+    const end = () => { a.onplay = a.onpause = a.onerror = a.onended = a.ontimeupdate = null; a.pause(); done(true); };
+    a.onplay = () => say(text);
+    a.onpause = () => { if (a.paused && !a.ended) stuck(); };
+    a.onerror = stuck;
+    a.onended = end;
+    a.onloadedmetadata = () => { a.currentTime = last; };
+    a.ontimeupdate = () => { last = Math.max(last, a.currentTime); if (last >= to) end(); };
+    a.src = `audio/${id}.mp3`;
+    run();
+  });
   const wait = async (what, seconds) => {
-    const mine = playing;
     for (let left = seconds; left; left--) {
       say(`${what}: còn ${left} giây`);
       await new Promise((r) => setTimeout(r, 1000));
-      if (mine !== playing) return false;
+      if (gone()) return false;
     }
     return true;
   };
+  // Mọi lời dẫn nằm chung một băng, phát lần lượt. Dùng một thẻ audio cho cả đề: iPhone chỉ cho thẻ đã được bấm phát tự phát tiếp.
+  let step = 0;
+  const guide = (text) => hear(text, 'loi-dan', tapes['loi-dan'].at[step], tapes['loi-dan'].at[++step]);
   for (const [n, { e }] of parts.entries()) {
     const name = `Part ${n + 1}`;
-    const halves = e.mid > 0 ? [e.s.slice(0, e.mid), e.s.slice(e.mid)] : [e.s];
+    const { mid } = tapes[e.id];
+    const halves = mid ? [[0, mid], [mid]] : [[0]];
     const size = 10 / halves.length;
-    for (const [h, lines] of halves.entries()) {
-      const from = n * 10 + h * size + 1;
-      say(`${name}: đọc câu hỏi`);
-      // Câu mở đầu phải đọc ngay khi vừa bấm nút, nếu không iPhone sẽ chặn âm thanh.
-      if (!await read([['A', `${h ? 'Before you hear the rest of the recording' : `${name}. First`}, you have some time to look at questions ${from} to ${from + size - 1}.`]])) return;
-      if (!await wait(`${name}, đọc câu ${from}-${from + size - 1}`, size * 6)) return;
-      say(`${name}: đang đọc`);
-      if (!await read(lines, ACCENT[n + 1])) return;
+    for (const [h, [from, to]] of halves.entries()) {
+      const first = n * 10 + h * size + 1;
+      if (!await guide(`${name}: đọc câu hỏi`)) return;
+      if (!await wait(`${name}, đọc câu ${first}-${first + size - 1}`, size * 6)) return;
+      if (!await hear(`${name}: đang đọc`, e.id, from, to)) return;
     }
-    if (!await read([['A', `That is the end of part ${n + 1}. You now have half a minute to check your answers.`]])) return;
+    if (!await guide(`${name}: hết băng`)) return;
     if (!await wait(`${name}, soát lại`, 30)) return;
   }
   if (!await wait('Hết phần nghe, soát cả đề', 120)) return;
