@@ -200,4 +200,6 @@ for (const [t, note, by, url, more] of official) for (const u of [url, ...more.m
 const once = official.map((x) => x[3]).filter((u) => !u.endsWith('.zip'));
 assert.equal(new Set(once).size, once.length);
 for (const k of ['R', 'L', 'W', 'S']) assert(officialFull.some((x) => x[0] === k) && officialParts.some((x) => x[0] === k), k);
+// Trắc nghiệm Reading, Listening: đáp án đúng không được dài hơn hẳn, kẻo đoán được mà không cần đọc.
+for (const e of exams.filter((x) => x.k === 'R' || x.k === 'L')) for (const [q, a] of [...e.q, ...(e.q2 || [])]) if (Array.isArray(a)) assert(a[0].length - Math.max(...a.slice(1).map((x) => x.length)) < 8, `${e.id}: ${q}`);
 console.log('Tất cả đều đạt');

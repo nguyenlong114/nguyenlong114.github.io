@@ -40,7 +40,7 @@ Parking is free for ___ hours.|=2/two|"It is free for two hours".
 # l12-2
 > Questions 1-5. Choose the correct answer, A, B or C.
 Why does Tom pay less?|He works at a hospital.|He is a student.|He comes only in the daytime.|"Hospital staff get ten per cent off".
-Why does Tom choose the full price?|He wants to come in the evening too.|He wants to use the pool.|He works every morning.|"I would like to come in the evening too".
+Why does Tom choose the full price?|He wants to come in the evening too.|He wants to use the swimming pool.|He works at the hospital every morning.|"I would like to come in the evening too".
 What does the meeting with a trainer cost?|nothing|ten pounds|forty pounds|"It is free for new members".
 Why can Tom not come on Thursday?|He is working.|The gym is closed.|The trainer is away.|"I am working on Thursday".
 How can Tom NOT book a class?|by email|by phone|on the app|"You can also ring us, but not by email".
@@ -91,7 +91,7 @@ Two condors died because they swallowed ___.|=coins|"they swallowed coins". Ph�
 # l14-2
 > Questions 1-5. Choose the correct answer, A, B or C.
 How does the condor save energy?|It rides on warm air.|It sleeps all day.|It flies only at night.|"It does this by riding on warm air".
-What did scientists do in 1983?|They began to raise young birds.|They closed the park.|They counted the eggs.|"In 1983 scientists began to raise young birds in captivity".
+What did scientists do in 1983?|They began to raise young birds.|They closed the park to visitors.|They counted the eggs in the caves.|"In 1983 scientists began to raise young birds in captivity".
 How does a condor fly?|flat and steady|from side to side|in fast circles|"A condor flies flat and steady, like a plane".
 What colour is the head of a young condor?|black|orange|white|"A young one has a black head".
 What happens at the studio every day in summer?|a talk|a film|a drawing class|"there is a talk at the studio every day during the summer".
@@ -246,7 +246,7 @@ Next week's lecture is about a ___.|=disease|"we will look at a disease that is 
 # l20-2
 > Questions 1-4. Choose the correct answer, A, B or C.
 What does the lecturer want to show?|Bats are useful.|Bats are dangerous.|Bats are easy to study.|"we would be much poorer without them".
-What does the lecturer compare with two hundred burgers?|what a bat eats in one night|the weight of a bat|the food of a farmer|Một con dơi ăn lượng côn trùng bằng nửa cân nặng của nó.
+What does the lecturer compare with two hundred burgers?|what a bat eats in one night|the weight of the largest bat|what a farmer eats in a week|Một con dơi ăn lượng côn trùng bằng nửa cân nặng của nó.
 How do fruit bats help forests?|They drop seeds far away.|They eat dead trees.|They keep animals away.|"They swallow the seeds and drop them far away".
 What may happen in a cave if the bats leave?|Other animals may disappear.|Plants may start to grow.|It may become colder.|"the whole community may disappear".
 > Questions 5-10. Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.
@@ -271,7 +271,7 @@ A fibre can be used about ___ times.|=6/six|"A fibre can be used about six times
 # l21-2
 > Questions 1-4. Choose the correct answer, A, B or C.
 What does the lecturer say about Cai Lun?|He probably improved an older method.|He was the first to write on silk.|He sold paper to Japan.|"paper is older than that, but he probably improved the method".
-Why did one emperor reject documents on paper?|He thought that they would not last.|They were too expensive.|He could not read them.|"he feared that they would not last".
+Why did one emperor reject documents on paper?|He thought that they would not last.|They were more expensive than skin.|He could not read the new writing.|"he feared that they would not last".
 Why was there not enough paper after printing began?|There were not enough old clothes.|There was not enough water.|The mills had closed.|Giấy làm từ quần áo cũ, "there were not enough of them".
 How is our use of paper changing today?|We use more boxes.|We print more newspapers.|We use no paper at work.|"we use far more boxes, because we shop online".
 > Questions 5-10. Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.

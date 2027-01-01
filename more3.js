@@ -63,7 +63,7 @@ The first rider later became a famous actor.|N|Bài không nói người đầu 
 The Pony Express made its owners rich.|F|Đoạn G: "made its owners poorer and not richer".
 It is easy to see the original path today.|F|Đoạn G: "Very little of the original path can still be seen".
 > Questions 11-13. Choose the correct answer, A, B, C or D.
-Why was a faster service needed in 1858?|The government had reduced its mail service.|A war had started in the east.|Letters had become heavier.|The railway had closed.|Đoạn A: "When the government reduced its own mail service in 1858".
+Why was a faster service needed in 1858?|The government had reduced its mail service.|A war had started near Pyramid Lake.|Letters had become heavier and more expensive.|The railway had closed.|Đoạn A: "When the government reduced its own mail service in 1858".
 What did the owners hope for?|payment from the government|a cheaper kind of horse|a job with the telegraph company|more passengers|Đoạn E: mong chính phủ trả tiền để họ chở thư chính thức.
 Why, according to the writer, is the Pony Express still remembered?|It is a story about people.|It lasted a long time.|It was very successful.|It changed the whole country.|Đoạn G: "The story survives because it is about people".
 # r15
@@ -132,7 +132,7 @@ The temples were discovered by a satellite.|N|Bài không nói các ngôi đền
 > Questions 11-13. Choose the correct answer, A, B, C or D.
 How many trees were burnt to make one square metre of floor?|about twenty|about two|about thirty|about five hundred|Đoạn C: "about twenty trees were burnt for each square metre".
 What did better harvests lead to, according to Oglesby?|a larger population|cooler weather|fewer canals|more forest|Đoạn F: "better harvests led to a larger population".
-What did the satellite picture of the late 1980s show?|a clear difference between two countries|a new city in the forest|the remains of a temple|a large forest fire|Đoạn G: một bên là đất trống, một bên là rừng.
+What did the satellite picture of the late 1980s show?|a clear difference between two countries|a new city in the middle of the forest|the remains of temples under the trees|a large forest fire|Đoạn G: một bên là đất trống, một bên là rừng.
 # r17
 > Questions 1-7. TRUE, FALSE or NOT GIVEN?
 Nobody had seen the stones move before this study was carried out.|T|Đoạn A: "until recently nobody had ever seen one move"; đoạn D: "something that no one had ever reported".
@@ -158,7 +158,7 @@ the weight of the heaviest stones|@A|Đoạn A: "about 320 kilograms".
 equipment that measured the wind|@C|Đoạn C: trạm thời tiết nhỏ đo gió mỗi giây.
 how slowly the stones travelled|@F|Đoạn F: "at a few metres a minute".
 > Questions 7-10. Choose the correct answer, A, B, C or D.
-Why was the wind theory difficult to accept?|The wind would have to be extremely strong.|There is never any wind there.|The tracks were too short.|The stones were too round.|Đoạn B: gió phải mạnh như "a violent storm".
+Why was the wind theory difficult to accept?|The wind would have to be extremely strong.|There is never any wind in that part of the park.|The tracks were too short to be made by wind.|The stones were too round.|Đoạn B: gió phải mạnh như "a violent storm".
 What could the devices on the stones record?|their position|their temperature|their weight|the sound of the ice|Đoạn C: "record its position as soon as it moved".
 Why might tourists not notice the movement?|All the stones may move together.|It happens only at night.|The stones are under the ice.|The lake is closed in winter.|Đoạn F: khó nhận ra khi mọi hòn đá cùng chuyển động.
 Why have most people worked on this problem?|It is an interesting question.|It brings a lot of money.|The park asked them to.|It helps drivers in the desert.|Đoạn G: "it was too good a question to leave alone".
@@ -185,7 +185,7 @@ Critics said that a ___ is not the same as an ocean.|=bottle|Đoạn E: "A bottl
 Martin was afraid that his findings would be ___.|=misused|Đoạn G: "his greatest worry was that his findings would be misused".
 # r18-2
 > Questions 1-5. Choose the correct answer, A, B, C or D.
-How could more phytoplankton cool the earth?|by taking carbon to the bottom of the sea|by blocking the light of the sun|by making more rain|by covering the ice|Đoạn A: khi chết chúng chìm xuống và mang carbon theo.
+How could more phytoplankton cool the earth?|by taking carbon to the bottom of the sea|by blocking the light of the sun from the sea|by making more rain fall over the oceans|by covering the ice|Đoạn A: khi chết chúng chìm xuống và mang carbon theo.
 Why did Martin doubt what most experts believed?|Animals on land need metals too.|He had found an old mistake in a book.|His students had proved it wrong.|He had lived on an island.|Đoạn B: động vật trên cạn cần sắt, kẽm, "so why should the sea be different?"
 How did Martin feel about upsetting other scientists?|He enjoyed it.|He was ashamed.|He was surprised.|He tried to hide it.|Đoạn C: "he rather enjoyed this".
 What was the usual explanation for the empty areas of the sea?|Tiny animals ate the plants.|The water was too cold.|There was no light.|Ships had poisoned the water.|Đoạn D: "tiny animals ate the plants as fast as they grew".
@@ -230,7 +230,7 @@ The design of 1913 was improved a few years later.|T|Đoạn D: "An improved ver
 Ordinary shops began to buy zips as soon as the war started.|F|Đoạn E: "Ordinary shops remained doubtful".
 Plastic zips are stronger than metal ones.|N|Đoạn G chỉ nói nhựa thay kim loại trong nhiều sản phẩm.
 > Questions 11-13. Choose the correct answer, A, B, C or D.
-Why did Howe not sell his fastener?|His other machine was making him rich.|He could not get a patent.|It was too dangerous.|A shop had copied it.|Đoạn B: "His sewing machine was making him rich".
+Why did Howe not sell his fastener?|His other machine was making him rich.|He could not get a patent for the idea.|It opened suddenly while people wore it.|A shop had copied it.|Đoạn B: "His sewing machine was making him rich".
 What was wrong with hooks, according to Sundback?|They would never be reliable.|They were too heavy.|They were hard to paint.|They cost too much.|Đoạn D: "hooks would never be reliable".
 Why do good manufacturers choose zips carefully?|A cheap part can make a coat useless.|Zips are the most expensive part.|Customers ask who made them.|The law requires it.|Đoạn G: áo đắt tiền thành vô dụng nếu một bộ phận rẻ tiền bị hỏng.
 # r20
@@ -260,7 +260,7 @@ The new police methods are very expensive.|F|Đoạn F: "None of this costs much
 People who have lost their memory may find it hard to imagine the future.|T|Đoạn G: khó hình dung tuần tới mình làm gì.
 > Questions 8-10. Choose the correct answer, A, B, C or D.
 The writer compares remembering to|telling a story.|using a camera.|reading a map.|watching a film twice.|Đoạn A: "Remembering is closer to telling a story".
-What can make a witness more certain?|friendly remarks from the police|a long time in prison|a better photograph|the advice of a doctor|Đoạn E: "After friendly remarks from the police".
+What can make a witness more certain?|friendly remarks from the police|a long time in prison|a clearer photograph of the suspect|careful advice from a family doctor|Đoạn E: "After friendly remarks from the police".
 What is the writer's view of mistakes in memory?|They are the price of a useful ability.|They show that memory is useless.|They can be removed by training.|They happen only in court.|Đoạn G: "the price we pay for a mind that looks forward as well as back".
 > Questions 11-13. Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
 The officer who shows the photographs does not know who the ___ is.|=suspect|Đoạn F: "does not know which one is the suspect".
@@ -299,7 +299,7 @@ Macnamara's team used the results of ___ studies.|=88|Đoạn E: "the results of
 > Questions 11-13. Choose the correct answer, A, B, C or D.
 Why is the idea of ten thousand hours so popular?|It suggests that effort is rewarded.|It is easy to reach.|It was proved in Berlin.|It says that talent is everything.|Đoạn A: thành công là "a reward for effort".
 What did Ericsson say that Gladwell had left out?|the kind of practice|the names of the students|the cost of lessons|the age of the teachers|Đoạn C: Gladwell không nhắc "the kind of practice that was involved".
-In which area did practice explain almost nothing?|the professions|chess|music|sport|Đoạn E: "in the professions it was close to zero".
+In which area did practice explain almost nothing?|the professions|games such as chess|music|sport|Đoạn E: "in the professions it was close to zero".
 # r22
 > Questions 1-6. Which paragraph contains the following information? :: ABCDEFG
 a comparison between roads and pipes|@A|Đoạn A: "use a bigger pipe. But traffic is not water".

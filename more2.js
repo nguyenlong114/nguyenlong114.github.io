@@ -99,8 +99,8 @@ The green corridors have brought more birds and insects.|T|Đoạn E: "the corri
 Everyone agrees that a heat official without a budget is useful.|F|Đoạn G: "Critics reply that such posts achieve little without a budget".
 > Questions 6-9. Choose the correct answer, A, B, C or D.
 What do asphalt and concrete do?|They store heat and let it out at night.|They reflect most of the sunlight.|They stop the wind from entering streets.|They release moisture into the air.|Đoạn B: hấp thụ năng lượng ban ngày và "release it slowly after dark".
-What did the test in Los Angeles show?|A cooler surface can still make people feel hotter.|Pale roads become hotter than dark ones.|Laboratory results are always correct.|White roofs are too expensive.|Đoạn D: mặt đường mát hơn nhưng người đi bộ buổi trưa có thể thấy nóng hơn.
-According to paragraph F, where is shade most important?|where people walk or wait|on large roofs|near rivers|in car parks|Đoạn F: "Shade matters most where people walk or wait".
+What did the test in Los Angeles show?|A cooler surface can still make people feel hotter.|Pale roads become hotter than dark ones by midday.|Laboratory results are the same as results in the street.|White roofs are too expensive.|Đoạn D: mặt đường mát hơn nhưng người đi bộ buổi trưa có thể thấy nóng hơn.
+According to paragraph F, where is shade most important?|where people walk or wait|on large roofs that nobody sees|along the banks of rivers|in car parks|Đoạn F: "Shade matters most where people walk or wait".
 Why is delay costly, according to paragraph G?|Poor buildings last a long time and are hard to correct.|Building materials become more expensive each year.|Officials must be paid for longer.|Politicians change their plans too often.|Đoạn G: nhà có thể tồn tại sáu mươi năm, sửa sau luôn đắt hơn.
 > Questions 10-13. Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
 Tall buildings trap heat and also block the ___.|=wind|Đoạn B: "Tall buildings trap this heat and block the wind".
@@ -132,10 +132,10 @@ Almond farmers in California pay more for bees every year.|N|Đoạn B nói hạ
 Esaias understood from the beginning how useful the scale would be.|F|Đoạn C: "it was only later that Esaias realized what an important tool it was".
 Trees near Esaias's home were affected later than those in Washington, D.C.|T|Đoạn E: Washington bị ảnh hưởng trước khoảng 15 năm.
 > Questions 6-9. Choose the correct answer, A, B, C or D.
-What happens to the weight of a hive outside the nectar season?|It falls as the bees eat their stores.|It stays the same.|It rises slowly.|It changes from day to night.|Đoạn C: "the weight of the hive dwindles as bees sustain themselves on what they have stored".
+What happens to the weight of a hive outside the nectar season?|It falls as the bees eat their stores.|It stays the same until the next spring.|It rises slowly as more bees are born.|It changes from day to night.|Đoạn C: "the weight of the hive dwindles as bees sustain themselves on what they have stored".
 What did the records from 1922-23 help to show?|Flowering now peaks almost a month earlier.|Bees used to make more honey.|The weather was more variable in the past.|There were fewer flowers in the 1920s.|Đoạn D: "an advance in peak flowering time of almost a month".
 What does Esaias think is the main cause of the changes?|the growth of cities|the use of chemicals|the loss of native bees|new kinds of crops|Đoạn E: "urbanization is mostly responsible for the changes".
-Why does Esaias think bees are useful to climate science?|They already collect the information that is needed.|They can be followed by satellites.|They live in every part of the world.|They cost less than weather stations.|Đoạn G: "The bees are already collecting these data for us".
+Why does Esaias think bees are useful to climate science?|They already collect the information that is needed.|They can be followed from the air by satellites.|They live in every part of the world.|They cost much less to keep than weather stations.|Đoạn G: "The bees are already collecting these data for us".
 > Questions 10-13. Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
 Native pollinators need a food ___ that is varied and lasts all season.|=supply|Đoạn B: "a diverse and season-long food supply".
 Worker bees look for food within about 5 kilometres of the ___.|=hive|Đoạn C: "over a radius of up to about 5 kilometers from the hive".
@@ -152,7 +152,7 @@ an invention that was officially registered but did not bring fame|@B|Đoạn B:
 What did Sullivan's customers do by mistake?|They put the whole bag into the pot.|They threw the bags away unopened.|They sent the samples back.|They used cold water.|Đoạn C: "dropped the whole bag into the pot".
 Why did manufacturers stop using silk?|It cost too much.|It changed the taste.|It let the leaves escape.|It was hard to clean.|Đoạn D: "Silk was too expensive for large-scale production".
 What delayed the use of tea bags in Britain in the 1940s?|a lack of materials|high prices of tea|a law against them|poor advertising|Đoạn E: "shortages of materials during the Second World War delayed its arrival further".
-What does the writer suggest in the last sentence?|The tea bag has caused the problem it was meant to solve.|Loose leaves are always better.|Tea bags will soon disappear.|Plastic is needed to seal bags.|Đoạn G: phát minh để tránh lãng phí, nay bị chê vì tạo ra rác.
+What does the writer suggest in the last sentence?|The tea bag has caused the problem it was meant to solve.|Loose leaves always make better tea than any kind of bag.|Tea bags will soon disappear because people want less waste.|Plastic is needed to seal bags.|Đoạn G: phát minh để tránh lãng phí, nay bị chê vì tạo ra rác.
 > Questions 10-13. Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
 The patent for the tea leaf holder was granted in ___.|=1903|Đoạn B: "The patent was granted in 1903".
 Sullivan's samples had usually been sent in ___.|=tins|Đoạn C: "in small silk bags instead of the usual tins".
@@ -167,7 +167,7 @@ an unexpected problem with water|@D|Đoạn D: năm 2016 nước chảy vào đ�
 the use of the vault by scientists who had lost access to their centre|@F|Đoạn F: trung tâm gần Aleppo xin lại bản sao.
 > Questions 6-9. Choose the correct answer, A, B, C or D.
 Why can a variety with poor harvests be valuable?|It may contain useful genes.|It is easier to store.|It tastes better.|It needs less land.|Đoạn B: "a forgotten variety with poor harvests but useful genes".
-Who may ask for a box to be opened?|only the institution that sent it|the Norwegian government|any scientist|the managers of the vault|Đoạn E: "only the depositor may ask for a box to be opened".
+Who may ask for a box to be opened?|only the institution that sent it|the Norwegian government, as the owner|any scientist who works with seeds|the managers of the vault|Đoạn E: "only the depositor may ask for a box to be opened".
 How did the scientists from Syria replace the seeds they took out?|They grew new ones in other countries.|They bought them from farmers.|They borrowed them from Norway.|They collected wild plants.|Đoạn F: trồng ở Lebanon và Morocco rồi gửi mẫu mới về.
 What do supporters of the vault say?|It should not replace other gene banks.|It will keep seeds alive for ever.|It is cheaper than growing crops.|It should be moved to a warmer place.|Đoạn G: "the vault was never intended to replace fields or other gene banks".
 > Questions 10-13. Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
@@ -183,7 +183,7 @@ By 1911 there were no sea otters left.|F|Đoạn C: còn khoảng 2.000 con.
 Estes had worked with killer whales before he studied otters.|N|Bài không nói trước đó Estes nghiên cứu gì.
 Kelp forests take in carbon dioxide.|T|Đoạn G: "they also take in carbon dioxide".
 > Questions 6-9. Choose the correct answer, A, B, C or D.
-What was different about places without kelp?|They were full of sea urchins.|The water was warmer.|There was less light.|The rock was softer.|Đoạn A: chỉ có đá trơ phủ đầy nhím biển, còn nước, ánh sáng và đá đều giống.
+What was different about places without kelp?|They were full of sea urchins.|The water was warmer and deeper.|There was less light in summer.|The rock was softer.|Đoạn A: chỉ có đá trơ phủ đầy nhím biển, còn nước, ánh sáng và đá đều giống.
 What did Estes find near islands without otters?|many large urchins|tall forests of kelp|a few small urchins|many dead fish|Đoạn D: "the sea floor was covered with large urchins and the kelp had been eaten".
 What did most ecologists believe before Estes?|Plants and light controlled the number of animals.|Hunters at the top controlled everything.|Lakes and forests were completely different.|Animals did not affect one another.|Đoạn E: "nature was controlled from below".
 Why is it hard to compare gains and losses from otters?|The benefits are difficult to measure.|Nobody has studied the subject.|Fishermen refuse to give their figures.|The number of otters keeps changing.|Đoạn G: lợi ích của rừng tảo "much harder to measure".
@@ -202,8 +202,8 @@ The Danish survey included more than 2,400 employees.|T|Đoạn F: "A Danish sur
 > Questions 6-9. Choose the correct answer, A, B, C or D.
 What happened after the two companies moved to open offices?|Employees spoke face to face much less.|Employees sent fewer emails.|Employees solved problems faster.|Employees took more breaks.|Đoạn C: thời gian nói chuyện trực tiếp giảm khoảng 70 phần trăm.
 Why do people in open offices avoid talking, according to paragraph D?|They feel that everybody is listening.|They do not like their colleagues.|Their managers have forbidden it.|They sit too far apart.|Đoạn D: "A conversation that everyone can hear feels like a performance".
-Which kind of sound damages concentration most?|speech that people can understand|a steady hum|loud machines|soft music|Đoạn E: "what damages concentration is speech that can be understood".
-Why must the Danish results be treated with care?|People with their own rooms differ in other ways.|Too few people took part.|The survey was paid for by a company.|The workers did not tell the truth.|Đoạn F: người có phòng riêng thường là nhân viên cấp cao, khác ở nhiều điểm.
+Which kind of sound damages concentration most?|speech that people can understand|a steady hum from the ceiling|the noise of loud machines|soft music played all day long|Đoạn E: "what damages concentration is speech that can be understood".
+Why must the Danish results be treated with care?|People with their own rooms differ in other ways.|Too few people from each company took part.|The survey was paid for by a furniture company.|The workers did not tell the truth.|Đoạn F: người có phòng riêng thường là nhân viên cấp cao, khác ở nhiều điểm.
 > Questions 10-13. Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
 As the open office spread, the ___ disappeared and desks moved closer.|=plants|Đoạn A: "the plants tended to disappear and the desks moved closer together".
 Early research on office communication was mostly based on ___.|=questionnaires|Đoạn B: "relied mainly on questionnaires".
@@ -264,7 +264,7 @@ What did Ben think before he read the articles?|The subject would be boring.|The
 Why do they not choose their own city?|There are very few numbers.|The city is too big.|Another group has chosen it.|"there are almost no numbers for the city".
 What is wrong with surveys?|People are not always honest.|They cost too much.|They take a whole week.|"People do not always tell the truth in surveys".
 What is Ben worried about?|the time they have|speaking in class|the size of the room|"My worry is time".
-Why do they decide not to show a film?|The sound in the room is bad.|Everyone shows films.|A film is too long.|"the sound in that room is terrible".
+Why do they decide not to show a film?|The sound in the room is bad.|Everyone in the class shows films.|A film is too long for the talk.|"the sound in that room is terrible".
 Why will two people check the numbers?|It is safer.|It is faster.|The teacher asked for it.|"It is safer if two people check the numbers".
 > Questions 7-10. Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.
 Number of students needed: ___|=20/twenty|"Twenty would be enough".
@@ -303,8 +303,8 @@ Progress with electricity was slow because lonely places had few power ___.|=lin
 # r10
 > Questions 1-4. Choose the correct answer, A, B, C or D.
 Why did Aldwell think the Elwha was suitable for a dam?|Its valleys were narrow.|It was close to Chicago.|It had few fish.|It belonged to the park.|Đoạn B: "Its narrow valleys were ideal for producing electricity".
-What had to be done before the dams could be removed?|A plant for cleaning water had to be built.|The town had to be moved.|The fish had to be caught.|New roads had to be planned.|Đoạn D: "A new plant for cleaning water had to be built first".
-Why did the workers sometimes stop?|to allow the water to become cleaner|to let the salmon swim past|to repair the machines|to wait for more money|Đoạn E: "to let the dirty water clear".
+What had to be done before the dams could be removed?|A plant for cleaning water had to be built.|The town had to be moved to higher ground.|The fish had to be caught and moved.|New roads had to be planned.|Đoạn D: "A new plant for cleaning water had to be built first".
+Why did the workers sometimes stop?|to allow the water to become cleaner|to let the salmon swim up the river|to repair the machines on the platforms|to wait for more money|Đoạn E: "to let the dirty water clear".
 Where did the new plants grow best?|where the soil was fine|on the rougher ground|close to the sea|under tall trees|Đoạn F: "plants did best where the soil was fine".
 > Questions 5-9. TRUE, FALSE or NOT GIVEN?
 The second dam was closer to the sea than the first.|F|Đoạn B: đập thứ hai ở "eight miles further up the river", tức xa biển hơn.
@@ -379,7 +379,7 @@ First prize: a day on a sailing ___|=boat|"a day on a sailing boat with the whol
 # l9
 > Questions 1-6. Choose the correct answer, A, B or C.
 What does Daniel say about food waste as a topic?|It is too big.|It is too easy.|It is not geography.|"Food waste in general is a huge subject".
-Where will they do their research?|in the university restaurant|in a supermarket|in a hotel|"How about food waste in the university restaurant?"
+Where will they do their research?|in the university restaurant|in a supermarket near the campus|in the restaurant of a hotel|"How about food waste in the university restaurant?"
 How will they collect the information?|by weighing the food|by interviewing students|by taking photographs|"I would rather weigh it".
 Why does Daniel mention a hotel?|Smaller plates worked there.|He used to work there.|Its menu changes every week.|"In one hotel it reduced waste by about 20 per cent".
 What will happen in the third week?|The usual plates will return.|The plates will be even smaller.|The restaurant will change its menu.|"In the third week they could go back to the usual plates".
