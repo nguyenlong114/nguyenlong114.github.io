@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { mocks, mockParts, bandOf, days, grams, LESSONS, exams, examWords, packs, stages, gaps, families, formPages, formQuestion, lookup, sentences, blanks, compareText, parseGrade, notes, synGroups, synWrong, synBlank, dict, grade, dueAfter, isRight, merge } from './logic.js';
 import { tips } from './meo.js';
 import sounds from './phat-am.js';
-import { officialFull, officialParts, unofficial } from './chinh-thuc.js';
+import { officialFull, officialParts, unofficial, keyNotes } from './chinh-thuc.js';
 
 assert.equal(days.length, 20);
 // Đáp án điền từ phải có nguyên văn trong bài (ít nhất một cách viết).
@@ -201,6 +201,8 @@ for (const [, , rows] of unofficial) { assert.equal(rows.length, 4); for (const 
 const once = [...official, ...unofficial.flatMap((x) => x[2])].map((x) => x[3]).filter((u) => !u.endsWith('.zip'));
 assert.equal(new Set(once).size, once.length);
 for (const k of ['R', 'L', 'W', 'S']) assert(officialFull.some((x) => x[0] === k) && officialParts.some((x) => x[0] === k), k);
+// Ghi chú đáp án phải gắn đúng một đề, kẻo đổi tên đề thì ghi chú biến mất.
+for (const [t, lines] of Object.entries(keyNotes)) assert(lines.length > 1 && [...official, ...unofficial.flatMap((x) => x[2])].filter((x) => x[0] === t).length === 1, t);
 // Trắc nghiệm Reading, Listening: đáp án đúng không được dài hơn hẳn, kẻo đoán được mà không cần đọc.
 for (const e of exams.filter((x) => x.k === 'R' || x.k === 'L')) for (const [q, a] of [...e.q, ...(e.q2 || [])]) if (Array.isArray(a)) assert(a[0].length - Math.max(...a.slice(1).map((x) => x.length)) < 8, `${e.id}: ${q}`);
 console.log('Tất cả đều đạt');

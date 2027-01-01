@@ -1,7 +1,7 @@
 import { days, grams, LESSONS, exams, examWords, packs, stages, gaps, notes, byWord, dict, families, formPages, formQuestion, formsText, synGroups, synWrong, synBlank, related, lookup, sentences, blanks, sameWord, compareText, parseGrade, mocks, mockParts, bandOf, dueAfter, grade, isRight, norm, merge } from './logic.js';
 import { tips, tipSources, countedSources } from './meo.js';
 import sounds from './phat-am.js';
-import { officialFull, officialParts, unofficial } from './chinh-thuc.js';
+import { officialFull, officialParts, unofficial, keyNotes } from './chinh-thuc.js';
 import * as cloud from './sync.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -251,16 +251,16 @@ const OFFICIAL = [
   ['Cambridge English: tài liệu ôn IELTS', 'https://www.cambridgeenglish.org/exams-and-tests/ielts/preparation/'],
 ];
 const ext = (label, url, title) => `<a href="${url}" target="_blank" rel="noopener"${title ? ` aria-label="${esc(`${label}: ${title}`)}"` : ''}>${esc(label)}</a>`;
-const officialRows = (list) => `<ul class="out">${list.map(([t, note, by, url, more]) => `<li><b>${ext(t, url)}</b><span class="soft">${by}. ${note}</span>${more.length ? `<span class="keys">${more.map(([l, u]) => ext(l, u, t)).join('')}</span>` : ''}</li>`).join('')}</ul>`;
+const officialRows = (list) => `<ul class="out">${list.map(([t, note, by, url, more]) => `<li><b>${ext(t, url)}</b><span class="soft">${by}. ${note}</span>${more.length ? `<span class="keys">${more.map(([l, u]) => ext(l, u, t)).join('')}</span>` : ''}${keyNotes[t] ? `<details class="note"><summary>${keyNotes[t][0]}</summary>${keyNotes[t].slice(1).map((x) => `<p>${x}</p>`).join('')}</details>` : ''}</li>`).join('')}</ul>`;
 const officialGroups = (list, unit) => list.map(([, part, rows]) => `<details class="stage part"><summary><b>${part}</b><span class="soft">${rows.length} ${unit}</span></summary>${officialRows(rows)}</details>`).join('');
 function officialPage() {
   app.className = 'wide';
   app.innerHTML = `<p class="crumb"><a href="#/de">Luyện đề</a> <span class="soft">/ Đề chính thức</span></p><h1>Đề thi thử chính thức</h1>
   <p>Đề mẫu do chính các đơn vị tổ chức thi IELTS đăng miễn phí: IELTS.org, IDP và Cambridge. Đây là đề mẫu và đề luyện, không phải đề của một kỳ thi vừa diễn ra. Gần cuối trang có thêm 2 đề Listening không chính thức, xếp riêng.</p>
-  <ul><li>Bấm vào tên đề thì trang của họ mở ở tab mới. Đề có bản quyền nên web chỉ dẫn link, không chép về.</li><li>Kết quả không lưu vào web này. Bạn tự so với đáp án rồi ghi lại số câu đúng.</li><li>Đề làm trên máy nên mở bằng máy tính.</li></ul>
+  <ul><li>Bấm vào tên đề thì trang của họ mở ở tab mới. Đề có bản quyền nên web chỉ dẫn link, không chép về.</li><li>Kết quả không lưu vào web này. Bạn tự so với đáp án rồi ghi lại số câu đúng.</li><li>Đề làm trên máy nên mở bằng máy tính.</li><li>Web này đã tự làm các câu Reading và Listening ở đây rồi so với đáp án. Chỗ chưa khớp có ghi chú ngay dưới tên đề, hãy làm xong rồi mới mở. Chưa có giáo viên xem lại.</li></ul>
   <section class="group"><h2>Đề trọn bộ từng kỹ năng</h2><div>${Object.keys(SKILL).map((k) => `<h3 class="withchip">${chip(k)}${NAMES[k]}</h3>${officialRows(officialFull.filter((x) => x[0] === k).map((x) => x.slice(1)))}`).join('')}</div></section>
   <h2>Đề lẻ, chia theo từng part</h2><p>Phần lớn Reading và Listening ở đây là trích đoạn, chỉ có vài câu. Speaking là bộ câu hỏi rút gọn.</p>
-  ${Object.keys(SKILL).map((k) => `<section class="group"><h2 class="withchip">${chip(k)}${NAMES[k]}</h2><div>${k === 'L' ? '<p>Đề của IDP có đáp án và lời thoại ở cuối tệp PDF, trừ đề Đại dương. Làm xong hãy kéo xuống.</p><p>Đề của Cambridge là tệp nén 8 MB. Tải về, giải nén, mở thư mục <strong>Listening</strong> để lấy câu hỏi, đáp án và lời thoại. Audio ở thư mục <strong>Tasks Auido</strong>.</p>' : ''}${officialGroups(officialParts.filter((x) => x[0] === k), 'đề')}${k === 'L' ? '<p class="soft">Part 4 chưa tìm được đề lẻ chính thức còn mở được. Bạn làm Part 4 trong đề Listening trọn 40 câu ở trên, hoặc trong nhóm không chính thức ở dưới.</p>' : ''}</div></section>`).join('')}
+  ${Object.keys(SKILL).map((k) => `<section class="group"><h2 class="withchip">${chip(k)}${NAMES[k]}</h2><div>${k === 'L' ? '<p>Đề của IDP có đáp án và lời thoại ở cuối tệp PDF, trừ đề Đại dương: đáp án web này tự giải nằm ngay dưới tên đề. Làm xong hãy kéo xuống.</p><p>Đề của Cambridge là tệp nén 8 MB. Tải về, giải nén, mở thư mục <strong>Listening</strong> để lấy câu hỏi, đáp án và lời thoại. Audio ở thư mục <strong>Tasks Auido</strong>.</p>' : ''}${officialGroups(officialParts.filter((x) => x[0] === k), 'đề')}${k === 'L' ? '<p class="soft">Part 4 chưa tìm được đề lẻ chính thức còn mở được. Bạn làm Part 4 trong đề Listening trọn 40 câu ở trên, hoặc trong nhóm không chính thức ở dưới.</p>' : ''}</div></section>`).join('')}
   <section class="group"><h2>Đề không chính thức</h2><div><p>Hai đề Listening, mỗi đề 4 part, của IELTS Buddy, một trang luyện thi tư nhân. Trang này không tổ chức thi IELTS, nên độ khó có thể khác đề thật. Xem đáp án bằng nút <strong lang="en">Show / hide answers</strong> trên trang đó.</p>${officialGroups(unofficial, 'part')}</div></section>
   <h2>Trang gốc</h2><p>Các đơn vị có thể thêm hoặc gỡ đề. Link nào hỏng thì vào thẳng trang gốc:</p><ul>${OFFICIAL.map(outLink).join('')}${outLink(['British Council: thi làm quen cả 4 kỹ năng (phải nhập tên và email)', 'https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/ielts-familiarisation-test'])}</ul>
   <p class="soft">Web này không thuộc và không được các đơn vị trên bảo trợ. Link kiểm tra ngày 1/1/2027.</p>`;

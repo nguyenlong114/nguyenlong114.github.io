@@ -26,7 +26,7 @@ export const officialParts = [
   ]],
   ['L', 'Part 3', [
     ['Chọn môn học', 'Nối thông tin, câu 21-25', 'IDP', 'https://assets.ctfassets.net/unrdeg6se4ke/6w1NxvekWXmQVefHoMQbYX/836df70e5c5e0b8f2e48a08152d3079a/Listening_Sample_Task_Matching_1.pdf', [['Audio', 'https://assets.ctfassets.net/unrdeg6se4ke/01j1JoOBFtl8k5Ny9tRTfQ/1ca47ffd441a1992a897a01d1b85ccf1/Audio_-_Free_practice_test_-_Listening_-_Matching_-_Sample_1.mp3']]],
-    ['Đại dương', 'Điền ghi chú, điền hình, nối thông tin, câu 21-30. Không có đáp án, bạn so với lời thoại', 'IDP', 'https://assets.ctfassets.net/unrdeg6se4ke/4dG7lp7gFMFhqoJYcsVhbv/67e8ac17522ad4acfde924d7b59b8f8c/Listening_Sample_Task_Short_Answer_2.pdf', [['Audio', 'https://downloads.ctfassets.net/unrdeg6se4ke/3dKcbOPAu3EpCwDtBs2e3d/bfc0c6868a8d8ca41c0caddc05f997c4/Audio_-_Free_practice_test_-_Listening_-_Short_answer_questions_-_Sample_2.mp3'], ['Lời thoại (trang 54)', 'https://info.ielts.idp.com/rs/561-EIU-022/images/IELTS%20Focus%20-%20Listening%20-%20Student%20Updated.pdf#page=54']]],
+    ['Đại dương', 'Điền ghi chú, điền hình, nối thông tin, câu 21-30. IDP không đăng đáp án, web này tự giải ở dưới', 'IDP', 'https://assets.ctfassets.net/unrdeg6se4ke/4dG7lp7gFMFhqoJYcsVhbv/67e8ac17522ad4acfde924d7b59b8f8c/Listening_Sample_Task_Short_Answer_2.pdf', [['Audio', 'https://downloads.ctfassets.net/unrdeg6se4ke/3dKcbOPAu3EpCwDtBs2e3d/bfc0c6868a8d8ca41c0caddc05f997c4/Audio_-_Free_practice_test_-_Listening_-_Short_answer_questions_-_Sample_2.mp3'], ['Lời thoại (trang 54)', 'https://info.ielts.idp.com/rs/561-EIU-022/images/IELTS%20Focus%20-%20Listening%20-%20Student%20Updated.pdf#page=54']]],
     ['Học ở Open University', 'Hoàn thành câu, câu 27-30', 'IDP', 'https://assets.ctfassets.net/unrdeg6se4ke/7tQdqgYize8c9zvN9qXHuG/6f5b27dd92e4fa2358fc0d70b382ebbb/Listening_Sample_Task_Sentence_Completion.pdf', [['Audio', 'https://assets.ctfassets.net/unrdeg6se4ke/6Ck9N5f4N74I085sfawnSO/95ad1936d134d6d08252bb83dc79aef8/Audio_-_Free_practice_test_-_Listening_-_Sentence_completion.mp3']]],
   ]],
   ['R', 'Passage 1', [
@@ -77,12 +77,29 @@ export const unofficial = [
     ['Part 1: Đặt khách sạn', 'Câu 1-10, có đáp án và lời thoại', 'IELTS Buddy', 'https://www.ieltsbuddy.com/ielts-listening-test-part-1-practice.html', []],
     ['Part 2: Tình nguyện ở nước ngoài', 'Câu 11-20, có đáp án và lời thoại', 'IELTS Buddy', 'https://www.ieltsbuddy.com/ielts-listening-test-part-2-practice.html', []],
     ['Part 3: Khóa học truyền thông', 'Câu 21-30, có đáp án và lời thoại', 'IELTS Buddy', 'https://www.ieltsbuddy.com/ielts-listening-test-part-3-practice.html', []],
-    ['Part 4: Đường sắt Ấn Độ', 'Câu 31-40, có đáp án và lời thoại', 'IELTS Buddy', 'https://www.ieltsbuddy.com/ielts-listening-test-part-4-practice.html', []],
+    ['Part 4: Đường sắt Ấn Độ', 'Câu 31-40, có đáp án và lời thoại. Câu 32 và 34 điền số, dù đề ghi một từ', 'IELTS Buddy', 'https://www.ieltsbuddy.com/ielts-listening-test-part-4-practice.html', []],
   ]],
   ['L', 'Đề 2', [
-    ['Part 1: Xe tham quan London', 'Câu 1-10, có đáp án và lời thoại', 'IELTS Buddy', 'https://www.ieltsbuddy.com/ielts-listening-practice-test-online.html', []],
+    ['Part 1: Xe tham quan London', 'Câu 1-10, có đáp án và lời thoại. Câu 6-8 phải chọn 3 ý, dù đề ghi 2', 'IELTS Buddy', 'https://www.ieltsbuddy.com/ielts-listening-practice-test-online.html', []],
     ['Part 2: Gấu trúc', 'Câu 11-20, có đáp án và lời thoại', 'IELTS Buddy', 'https://www.ieltsbuddy.com/ielts-listening-practice-part-two.html', []],
     ['Part 3: Khóa học kinh doanh', 'Câu 21-30, có đáp án và lời thoại', 'IELTS Buddy', 'https://www.ieltsbuddy.com/ielts-listening-practice-part-3.html', []],
     ['Part 4: Cá heo', 'Câu 31-40, có đáp án và lời thoại', 'IELTS Buddy', 'https://www.ieltsbuddy.com/ielts-listening-practice-online.html', []],
   ]],
 ];
+// Ghi chú sau khi tự làm thử và so với đáp án ngày 2027-01-01: {tên đề: [tiêu đề, ...các dòng]}.
+export const keyNotes = {
+  'Đề làm quen Listening': ['Ghi chú đáp án',
+    'Câu 15: tệp đáp án gõ nhầm thành "Kid’s Consulting". Lựa chọn trong đề là "Kids’ Counselling".'],
+  'Đề làm quen Reading': ['Ghi chú đáp án: 2 câu nên xem lại',
+    'Câu 33: tệp đáp án ghi True. Bài chỉ nói ngôn ngữ luật đã được thử thách ở tòa qua nhiều thế kỷ, không nói có kiểm tra thường xuyên. Theo web này, Not Given hợp lý hơn.',
+    'Câu 30: tệp đáp án ghi Not Given. Bài có nói giải được trao cho tổ chức viết tài liệu rõ nhất. Theo web này, True hợp lý hơn, nhưng chưa chắc hẳn vì câu hỏi viết people, còn bài viết organisations.',
+    'Đây là ý kiến của web này, IELTS.org chưa xác nhận.'],
+  'Practice Test B': ['Ghi chú đáp án',
+    'Câu 7: đáp án ghi high hoặc higher. Viết higher than normal cũng hợp lý.',
+    'Câu 19: đáp án ghi Not Given. Bài nói khoảng 40% việc làm có khả năng cao bị thay thế, nên chọn False cũng có lý.',
+    'Câu 36: đáp án ghi new. Viết relatively new cũng hợp lý.'],
+  'Đại dương': ['Đáp án web này tự giải',
+    'Câu 21: cigar', 'Câu 22: 13 countries', 'Câu 23: activated', 'Câu 24: 50 km', 'Câu 25: temperature',
+    'Câu 26: A', 'Câu 27: C', 'Câu 28: A', 'Câu 29: B', 'Câu 30: C',
+    'Giải từ lời thoại của đề, không phải đáp án do IDP đăng.'],
+};
