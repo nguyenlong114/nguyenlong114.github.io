@@ -252,7 +252,7 @@ G   A national network of honeybee hives equipped with scales, Esaias believes, 
     ['In some places bamboo is associated with ___.', '=poverty', '"seen as a sign of poverty".'],
   ] }] },
 
-{ id: 'w1', k: 'W', t: 'Task 1: Line graph', limit: 20, min: 150, fig: chart, task: `You should spend about 20 minutes on this task.
+{ id: 'w1', k: 'W', part: 1, t: 'Task 1: Biểu đồ đường, ba nước', limit: 20, min: 150, fig: chart, task: `You should spend about 20 minutes on this task.
 
 The line graph shows the percentage of households with internet access in three countries between 2000 and 2020.
 
@@ -278,7 +278,7 @@ In 2000, 42% of households in Northland were already connected, compared with on
 
 The pattern in Sudara was different. Access was extremely rare at the beginning of the period, at 3%, and it had climbed to only 14% by 2010. After that, however, the figure rose sharply and stood at 52% in 2020. Even so, this was only slightly higher than the level which Northland had recorded two decades earlier.` },
 
-{ id: 'w2', k: 'W', t: 'Task 2: Discuss both views', limit: 40, min: 250, task: `You should spend about 40 minutes on this task.
+{ id: 'w2', k: 'W', part: 2, t: 'Task 2: Bàn hai quan điểm, học phí đại học', limit: 40, min: 250, task: `You should spend about 40 minutes on this task.
 
 Some people believe that university education should be free for all students. Others think that students should pay for their own studies.
 

@@ -221,7 +221,7 @@ const examNote = (e) => e.words ? `${e.words.length} từ` : e.q ? `${e.q.length
 const examRows = (list) => `<ol class="rows">${list.map((e) => { const d = done('x', e.id); return row(`#/de/${e.id}`, d ? 1 : 0, e.t, d?.score !== undefined && e.q ? `Đúng ${Math.round(d.score * e.q.length)}/${e.q.length}` : examNote(e)); }).join('')}</ol>`;
 // Mỗi mục là một phần riêng của đề, không phải đề trọn vẹn. Listening ghi số phần ngay trong tên bài.
 const partNo = (e) => e.part || +e.t.match(/^Part (\d)/)[1];
-const LEVELS = { R: ['Passage 1, dễ nhất', 'Passage 2, vừa', 'Passage 3, khó nhất'], L: ['Part 1, hội thoại đời thường', 'Part 2, một người giới thiệu', 'Part 3, thảo luận bài học', 'Part 4, bài giảng'], S: ['Part 1, câu hỏi quen thuộc', 'Part 2, nói theo thẻ đề', 'Part 3, thảo luận', 'Thi thử đủ 3 phần'] };
+const LEVELS = { W: ['Task 1, tả biểu đồ', 'Task 2, viết luận'], R: ['Passage 1, dễ nhất', 'Passage 2, vừa', 'Passage 3, khó nhất'], L: ['Part 1, hội thoại đời thường', 'Part 2, một người giới thiệu', 'Part 3, thảo luận bài học', 'Part 4, bài giảng'], S: ['Part 1, câu hỏi quen thuộc', 'Part 2, nói theo thẻ đề', 'Part 3, thảo luận', 'Thi thử đủ 3 phần'] };
 function partsHtml(k) {
   const groups = LEVELS[k].map((name, i) => [name, EXAM.filter((e) => e.k === k && partNo(e) === i + 1)]);
   const next = groups.find(([, l]) => l.some((e) => !done('x', e.id)));
@@ -253,6 +253,7 @@ function sourcesPage() {
   <h2>Từ vựng</h2><ul>${list('New General Service List (NGSL) 1.2', 'https://www.newgeneralservicelist.com/new-general-service-list', 800, '')}${list('New Academic Word List (NAWL) 1.2', 'https://www.newgeneralservicelist.com/new-academic-word-list', 380, 'bỏ thuật ngữ hẹp, ')}<li>Cấp độ A1-B2 của từ gần nghĩa: <span lang="en">The CEFR-J Wordlist Version 1.5</span>, Yukio Tono, <span lang="en">Tokyo University of Foreign Studies</span>, lấy từ <a href="http://www.cefr-j.org/download.html" target="_blank" rel="noopener">cefr-j.org</a>.</li><li>Cấp độ C1-C2 của từ gần nghĩa: <a href="https://github.com/openlanguageprofiles/olp-en-cefrj" target="_blank" rel="noopener">Octanove Vocabulary Profile C1/C2</a>, <span lang="en">Octanove Labs</span>. Giấy phép ${by}. Web chỉ lấy cấp độ, tự chọn từ và tự soạn nghĩa, câu ví dụ, ghi chú. Tệp từ gần nghĩa cũng theo giấy phép ${by}.</li></ul>
   <h2>Bài đọc và bài nghe</h2><p>Bài của cơ quan chính phủ Mỹ, nhìn chung không có bản quyền tại Mỹ. Web đã rút gọn và chỉnh nhẹ câu chữ. Câu hỏi và lời giải do web tự soạn.</p><ul>${exams.filter((e) => e.src).map((e) => outLink(e.src)).join('')}</ul>
   <p class="soft">Quy định dùng lại: <a href="https://www.nps.gov/aboutus/disclaimer.htm" target="_blank" rel="noopener">National Park Service</a>, <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/" target="_blank" rel="noopener">NASA</a>, <a href="https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications" target="_blank" rel="noopener">NIST</a>, <a href="https://oceanservice.noaa.gov/disclaimer.html" target="_blank" rel="noopener">NOAA</a>.</p>
+  <h2>Bài Writing</h2><p>Đề, số liệu, hình vẽ và bài mẫu do web tự soạn. Cấu trúc phần thi theo <a href="https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing" target="_blank" rel="noopener">IELTS.org</a>. Bài mẫu chưa được giám khảo chấm.</p>
   <h2>Bài Speaking</h2><p>Câu hỏi và bài mẫu do web tự soạn. Cấu trúc phần thi theo <a href="https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-speaking" target="_blank" rel="noopener">IELTS.org</a>, độ khó dựa theo <a href="https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-speaking-band-descriptors.pdf" target="_blank" rel="noopener">bảng tiêu chí chấm nói</a>. Chủ đề chọn từ các nhóm chủ đề quen thuộc mà <a href="https://ielts.idp.com/bangladesh/about/news-and-articles/article-ielts-speaking-topics" target="_blank" rel="noopener">IDP</a> và <a href="https://www.ieltsliz.com/ielts-speaking-topics" target="_blank" rel="noopener">IELTS Liz</a> nhắc tới. IELTS không công bố trước đề nói, nên đây không phải đề dự đoán.</p>
   <h2>Ngữ pháp</h2><p>Lời giải thích, ví dụ và bài tập do web tự soạn. Trang để tra cứu thêm:</p><ul>${[['Cambridge Dictionary: English Grammar Today', 'https://dictionary.cambridge.org/grammar/british-grammar/'], ['British Council LearnEnglish: Grammar', 'https://learnenglish.britishcouncil.org/free-resources/grammar']].map(outLink).join('')}</ul>
   <h2>Đề chính thức</h2><p>Đề của IELTS, British Council, IDP và Cambridge có bản quyền. Web không chép, chỉ dẫn link.</p><ul>${OFFICIAL.map(outLink).join('')}</ul>
@@ -373,7 +374,7 @@ function planPage() {
   <p class="warn"><strong>Muốn lên 6.0-6.5, cả tuần nên học khoảng 12 giờ.</strong> Bạn chia thế nào cũng được, ngày ít ngày nhiều. Nếu cả tuần chỉ học 3-6 giờ, mức thực tế hơn là khoảng 4.5-5.0. Hôm nào bận nhất, hãy ôn thẻ 15 phút để không quên từ cũ.</p>
   <h2>Học hôm nay</h2><div class="panel">${dayPlanner()}</div>
   <h2>Sáu chặng</h2><ol class="plan">${PLAN.map(([m, a, b, name, todo, goal]) => `<li class="${p && p.week >= a && p.week <= b ? 'now' : ''}"><small>${m}, tuần ${a}-${b}</small><h3>${name}</h3><ul>${todo.map((x) => `<li>${x}</li>`).join('')}</ul><p><b>Mốc kiểm tra:</b> ${goal}</p></li>`).join('')}</ol>
-  <p class="soft">Web hiện có hơn 6.000 từ, ${exams.filter((e) => e.k === 'R').length} bài Reading và ${exams.filter((e) => e.k === 'L').length} phần Listening, ${exams.filter((e) => e.k === 'S').length} bài Speaking. Chặng 1-5 là phần cần cho 6.0-6.5, Chặng 6-9 học thêm nếu còn thời gian. Từ tháng 3, bạn cần thêm đề: xem <a href="#/de">link đề miễn phí chính thức</a> hoặc sách Cambridge IELTS.</p>`;
+  <p class="soft">Web hiện có hơn 6.000 từ, ${exams.filter((e) => e.k === 'R').length} bài Reading và ${exams.filter((e) => e.k === 'L').length} phần Listening, ${exams.filter((e) => e.k === 'W').length} bài Writing, ${exams.filter((e) => e.k === 'S').length} bài Speaking. Chặng 1-5 là phần cần cho 6.0-6.5, Chặng 6-9 học thêm nếu còn thời gian. Từ tháng 3, bạn cần thêm đề: xem <a href="#/de">link đề miễn phí chính thức</a> hoặc sách Cambridge IELTS.</p>`;
   if (!p) $('#begin').onclick = () => { state.plan = { t: Date.now(), start: Date.now() }; save(); planPage(); };
 }
 const NAMES = { g: 'Ngữ pháp', v: 'Từ vựng', ...SKILL };
@@ -603,7 +604,7 @@ câu sai => câu đúng => giải thích ngắn
 ĐỀ BÀI:
 ${s.task}
 ${s.fig ? `
-SỐ LIỆU TRÊN BIỂU ĐỒ: ${s.fig.match(/aria-label="([^"]+)"/)[1]}
+SỐ LIỆU TRÊN BIỂU ĐỒ: ${[...s.fig.matchAll(/aria-label="([^"]+)"/g)].map((m) => m[1]).join('. ')}
 ` : ''}
 BÀI CỦA TÔI:
 ${text}`;

@@ -160,5 +160,14 @@ for (const e of speaking) {
   if (e.part === 2) assert(e.sample.split(/\s+/).length <= 260, `${e.id}: bài mẫu quá dài`);
   for (const l of e.tip.split('\n').filter((x) => x.startsWith('> '))) assert(l.split(' = ').length === 2, `${e.id}: ${l}`);
 }
+// Writing: mỗi task 13 bài, bài mẫu không quá dài so với giờ thi, Task 1 mới phải có hình hoặc bảng.
+const writing = exams.filter((e) => e.k === 'W');
+for (const p of [1, 2]) assert.equal(writing.filter((e) => e.part === p).length, 13);
+for (const e of writing) {
+  assert(e.sample.split(/\s+/).length <= (e.part === 1 ? 200 : 320), `${e.id}: bài mẫu quá dài`);
+  assert(e.part === 2 || e.fig || / {2,}/.test(e.task), `${e.id}: thiếu hình`);
+  assert(!/NaN|undefined/.test(e.fig || ''), `${e.id}: hình lỗi`);
+  for (const l of e.tip.split('\n')) assert(l.split('*').length % 2 && (!l.startsWith('> ') || l.split(' = ').length === 2), `${e.id}: ${l}`);
+}
 assert.equal(new Set(exams.map((e) => e.id)).size, exams.length);
 console.log('Tất cả đều đạt');
