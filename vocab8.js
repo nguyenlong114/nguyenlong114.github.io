@@ -252,4 +252,193 @@ certainty|sự chắc chắn|say it with certainty
 violin|đàn vĩ cầm|play the violin
 violinist|người chơi vĩ cầm|a famous violinist
 beginner|người mới học|a class for beginners
+# Từ trong đề khó 1
+voyage|chuyến đi biển|a long voyage across the Atlantic
+crate|thùng gỗ thưa|a crate of apples
+detachable|tháo rời được|a coat with a detachable hood
+predecessor|người đi trước, người tiền nhiệm|better than its predecessor
+crane|cần cẩu|a crane at the port
+steamship|tàu chạy hơi nước|an old steamship
+deck|boong tàu|stand on the deck
+dockworker|công nhân bến cảng|dockworkers went on strike
+correspond|tương ứng, khớp với|the two numbers do not correspond
+fitting|phụ kiện để lắp|a steel fitting
+congested|tắc nghẽn|congested roads
+brutal|khốc liệt, tàn bạo|a brutal winter
+dock|bến tàu|the ship is in the dock
+waterfront|khu vực sát mép nước|a hotel on the waterfront
+untouched|chưa ai đụng tới|the food was left untouched
+fleet|đội tàu, đội xe|a fleet of buses
+fungal|thuộc về nấm|a fungal disease
+fungi|các loại nấm (số nhiều của fungus)|fungi grow in the soil
+birch|cây bạch dương|a birch forest
+fir|cây linh sam|a tall fir tree
+# Từ trong đề khó 2
+distinguishable|phân biệt được|the twins are hardly distinguishable
+ruthless|tàn nhẫn, không thương xót|ruthless competition
+overshadow|che khuất, làm lu mờ|one tree overshadows the others
+converse|trò chuyện|they conversed in English
+retelling|lần kể lại|a modern retelling of an old story
+seedling|cây con|plant the seedlings in spring
+undamaged|không bị hư hại|the house was undamaged
+alert|báo động cho, cảnh giác|alert the police
+eavesdrop|nghe lén|eavesdrop on a conversation
+exaggeration|sự nói quá|it is no exaggeration
+intoxicating|làm say mê|an intoxicating idea
+grammatically|về mặt ngữ pháp|a grammatically correct sentence
+feminine|nữ tính, giống cái|a feminine noun
+masculine|nam tính, giống đực|a masculine noun
+inflate|thổi phồng|inflate the numbers
+condescending|ra vẻ bề trên|a condescending tone
+imprison|bỏ tù, giam giữ|he was imprisoned for two years
+crumble|vỡ vụn|the old wall began to crumble
+limestone|đá vôi|limestone caves
+kiln|lò nung|heat the clay in a kiln
+# Từ trong đề khó 3
+volcanic|thuộc về núi lửa|volcanic rock
+ash|tro|ash from the fire
+marvel|kinh ngạc thán phục|visitors marvel at the building
+reinforcement|sự gia cố|steel reinforcement
+harden|cứng lại|the mixture hardens quickly
+rust|gỉ sét|iron rusts in the rain
+geologist|nhà địa chất|a geologist studies rocks
+seep|rỉ thấm qua|water seeped through the wall
+interlocking|cài vào nhau|interlocking pieces
+lime|vôi|lime is used in cement
+reconcile|dung hòa, làm cho khớp|reconcile two opposite ideas
+paste|hỗn hợp sệt|mix the powder into a paste
+whichever|bất cứ cái nào|choose whichever you like
+slender|mảnh, thon|a slender bridge
+durability|độ bền|test the durability of the material
+cuckoo|chim cu|a cuckoo lays an egg
+glide|lướt nhẹ|the bird glided over the lake
+chick|chim non, gà con|feed the chicks
+hatch|nở (trứng)|the eggs hatch in spring
+heave|nhấc hoặc đẩy bằng hết sức|heave a heavy box
+# Từ trong đề khó 4
+cruelty|sự độc ác|cruelty to animals
+stupidity|sự ngu ngốc|an act of stupidity
+marsh|đầm lầy|birds live in the marsh
+reed|cây sậy|reeds beside the river
+warbler|chim chích|a small warbler
+seldom|hiếm khi|he seldom eats meat
+eject|đẩy ra, tống ra|eject the card from the machine
+vigilant|cảnh giác cao|stay vigilant at night
+baffling|khó hiểu, gây bối rối|a baffling question
+brood|lứa chim non|a brood of five chicks
+disastrous|tai hại|a disastrous decision
+fairy|nàng tiên|a fairy story
+wren|chim hồng tước|a wren in the garden
+wagon|toa chở hàng, xe kéo|a railway wagon
+halve|giảm một nửa|halve the cost
+armaments|vũ khí, đồ quân sự|spend money on armaments
+housekeeper|người giúp việc quản nhà|hire a housekeeper
+tiptoe|đầu ngón chân|stand on tiptoe
+perverse|ngang ngược, trái lẽ thường|a perverse result
+forcefully|một cách mạnh mẽ|argue forcefully
+# Từ trong đề khó 5
+mercy|lòng thương xót|show mercy
+vulgar|thô, tầm thường|vulgar language
+dashboard|bảng đồng hồ xe, bảng chỉ số|check the dashboard
+dial|mặt đồng hồ, núm xoay|turn the dial
+featureless|không có nét gì nổi bật|a featureless plain
+echo|tiếng vang|hear an echo in the cave
+crossing|chuyến vượt biển, chỗ băng qua|a rough crossing
+notch|vết khía hình chữ V|cut a notch in the wood
+continental|thuộc lục địa|continental Europe
+heresy|tư tưởng trái với niềm tin chung|the idea was considered heresy
+undersea|dưới biển|an undersea cable
+sounding|phép đo độ sâu|take soundings of the lake
+ridge|sống núi, dãy gờ cao|walk along the ridge
+contour|đường nét, đường đồng mức|contour lines on a map
+comprehensible|hiểu được|a comprehensible explanation
+unconvinced|chưa bị thuyết phục|she remained unconvinced
+tow|kéo theo sau|tow a broken car
+collaboration|sự cộng tác|in collaboration with a university
+submarine|tàu ngầm|a submarine under the ice
+anaesthetist|bác sĩ gây mê|the anaesthetist checked the patient
+# Từ trong đề khó 6
+dummy|đồ giả, hình nộm|a dummy tablet
+ache|đau âm ỉ|my back aches
+whatsoever|bất cứ chút nào|no evidence whatsoever
+deflating|làm cụt hứng|a deflating result
+commentator|nhà bình luận|a sports commentator
+dental|thuộc về răng|dental care
+bowel|ruột|a disease of the bowel
+sham|giả vờ, giả tạo|a sham treatment
+acupuncture|châm cứu|acupuncture for back pain
+sympathise|thông cảm|I sympathise with you
+ration|chia khẩu phần, hạn chế|ration the water
+statin|thuốc giảm mỡ máu|take a statin every day
+tiredness|sự mệt mỏi|a feeling of tiredness
+inert|trơ, không có tác dụng|an inert gas
+markedly|rõ rệt|prices fell markedly
+rash|hấp tấp, liều|a rash decision
+pasture|đồng cỏ|cows in the pasture
+herdsman|người chăn gia súc|a herdsman with his cows
+doomed|chắc chắn sẽ thất bại|the plan was doomed
+wicked|xấu xa|a wicked king
+# Từ trong đề khó 7
+tragedy|bi kịch|a family tragedy
+fishery|ngư trường, nghề cá|protect the fishery
+pamphlet|cuốn sách mỏng|a free pamphlet
+landowner|chủ đất|a rich landowner
+enclose|rào lại, gửi kèm|enclose the field with a wall
+villager|dân làng|the villagers helped us
+cathedral|nhà thờ lớn|visit the cathedral
+prophet|nhà tiên tri|listen to the prophet
+admirer|người hâm mộ|a great admirer of her work
+newcomer|người mới đến|welcome the newcomers
+wreck|phá hỏng|the storm wrecked the boat
+cautious|thận trọng|a cautious answer
+unmanaged|không được quản lý|an unmanaged forest
+plumber|thợ sửa ống nước|call a plumber
+radiator|lò sưởi dùng nước nóng|turn on the radiator
+atlas|tập bản đồ|look it up in an atlas
+valuation|sự định giá|a valuation of the house
+cancellation|sự hủy bỏ|a late cancellation
+renew|gia hạn, làm mới|renew your passport
+prayer|lời cầu nguyện|say a prayer
+# Từ trong đề khó 8
+psychiatrist|bác sĩ tâm thần|see a psychiatrist
+equator|đường xích đạo|a country near the equator
+therapist|nhà trị liệu|talk to a therapist
+caution|sự cẩn trọng|drive with caution
+restless|bồn chồn, không yên|the children grew restless
+tile|viên ngói, gạch lát|a broken roof tile
+trench|hào, rãnh đào|dig a trench
+soaked|ướt sũng|we got soaked in the rain
+handwriting|chữ viết tay|neat handwriting
+technician|kỹ thuật viên|a computer technician
+toad|con cóc|a toad in the garden
+beetle|bọ cánh cứng|a black beetle
+climber|người leo, loài leo|a good climber
+lizard|thằn lằn|a lizard on the wall
+crow|con quạ|a crow in the tree
+sausage|xúc xích|a sausage for breakfast
+helicopter|máy bay trực thăng|a rescue helicopter
+walker|người đi bộ|a path for walkers
+dizzy|chóng mặt|feel dizzy
+footpath|đường mòn cho người đi bộ|follow the footpath
+# Từ trong đề khó 9
+villa|biệt thự|a villa by the sea
+scrape|cạo, nạo|scrape the paint off
+bead|hạt chuỗi|a string of beads
+detector|máy dò|a smoke detector
+cane|thân mía, cây gậy|cut the sugar cane
+superb|tuyệt vời|a superb view
+seize|chộp lấy|seize the chance
+sickness|sự ốm, buồn nôn|days lost through sickness
+supper|bữa ăn tối nhẹ|have supper at eight
+haste|sự vội vàng|he left in haste
+pence|đồng xu Anh, một phần trăm của bảng|it costs fifty pence
+sociologist|nhà xã hội học|a sociologist studies society
+belongings|đồ đạc mang theo|collect your belongings
+rosy|màu hồng, lạc quan|a rosy picture of the future
+app|ứng dụng|download an app
+drawing|bức vẽ|a child's drawing
+paperback|sách bìa mềm|a cheap paperback
+madness|sự điên rồ|it would be madness to go
+fairness|sự công bằng|in fairness to him
+unbroken|liền mạch, không đứt đoạn|eight hours of unbroken sleep
 `;

@@ -223,8 +223,8 @@ function dayPage(i) {
 const examNote = (e) => e.words ? `${e.words.length} từ` : e.q ? `${e.q.length} câu, ${e.min} phút` : e.k === 'W' ? `${e.min} từ, ${e.limit} phút` : `${e.limit} phút`;
 const examRows = (list) => `<ol class="rows">${list.map((e) => { const d = done('x', e.id); return row(`#/de/${e.id}`, d ? 1 : 0, e.t, d?.score !== undefined && e.q ? `Đúng ${Math.round(d.score * e.q.length)}/${e.q.length}` : examNote(e)); }).join('')}</ol>`;
 // Mỗi mục là một phần riêng của đề, không phải đề trọn vẹn. Listening ghi số phần ngay trong tên bài.
-const partNo = (e) => e.part || +e.t.match(/^Part (\d)/)[1];
-const LEVELS = { W: ['Task 1, tả biểu đồ', 'Task 2, viết luận'], R: ['Passage 1, dễ nhất', 'Passage 2, vừa', 'Passage 3, khó nhất'], L: ['Part 1, hội thoại đời thường', 'Part 2, một người giới thiệu', 'Part 3, thảo luận bài học', 'Part 4, bài giảng', 'Giọng người thật'], S: ['Part 1, câu hỏi quen thuộc', 'Part 2, nói theo thẻ đề', 'Part 3, thảo luận', 'Thi thử đủ 3 phần'] };
+const partNo = (e) => (e.hard ? LEVELS[e.k].length : 0) || e.part || +e.t.match(/^Part (\d)/)[1];
+const LEVELS = { W: ['Task 1, tả biểu đồ', 'Task 2, viết luận'], R: ['Passage 1, dễ nhất', 'Passage 2, vừa', 'Passage 3, khó hơn', 'Mức khó, cỡ đề thật'], L: ['Part 1, hội thoại đời thường', 'Part 2, một người giới thiệu', 'Part 3, thảo luận bài học', 'Part 4, bài giảng', 'Giọng người thật', 'Mức khó, cỡ đề thật'], S: ['Part 1, câu hỏi quen thuộc', 'Part 2, nói theo thẻ đề', 'Part 3, thảo luận', 'Thi thử đủ 3 phần'] };
 function partsHtml(k) {
   const groups = LEVELS[k].map((name, i) => [name, EXAM.filter((e) => e.k === k && partNo(e) === i + 1)]);
   const next = groups.find(([, l]) => l.some((e) => !done('x', e.id)));
@@ -237,7 +237,7 @@ function partsHtml(k) {
 const examsHtml = (k) => (LEVELS[k] ? partsHtml(k) : examRows(EXAM.filter((e) => e.k === k)));
 function examList() {
   app.className = 'wide';
-  app.innerHTML = `<h1>Luyện đề IELTS Academic</h1><p>Bài đọc dài, đủ dạng câu hỏi và có đồng hồ như thi thật. Mỗi bài là một phần riêng, bạn chọn đúng phần mình yếu để luyện. Muốn làm trọn 40 câu thì chọn Thi thử. Speaking thật gồm 3 phần, dài 11-14 phút. <a href="#/meo">Xem mẹo làm bài</a></p>
+  app.innerHTML = `<h1>Luyện đề IELTS Academic</h1><p>Bài đọc dài, đủ dạng câu hỏi và có đồng hồ như thi thật. Mỗi bài là một phần riêng, bạn chọn đúng phần mình yếu để luyện. Muốn làm trọn 40 câu thì chọn Thi thử. Reading và Listening thường ở đây dễ hơn đề thật, hợp để tập dần. Nhóm <strong>Mức khó</strong> và các đề thi thử có chữ <strong>khó</strong> được soạn theo cỡ đề mẫu chính thức. Speaking thật gồm 3 phần, dài 11-14 phút. <a href="#/meo">Xem mẹo làm bài</a></p>
   <section class="group"><h2>Thi thử trọn 40 câu</h2><div>${mocksHtml()}</div></section>
   ${[['v', 'Từ vựng, nên học trước'], ['R', 'Reading'], ['L', 'Listening'], ['W', 'Writing'], ['S', 'Speaking']].map(([k, name]) => `<section class="group"><h2 class="withchip">${chip(k)}${name}</h2><div>${examsHtml(k)}</div></section>`).join('')}
   <h2>Đề thi thử chính thức</h2><p>Đề của IELTS.org, IDP và Cambridge, làm trên trang của họ.</p><p><a class="btn" href="#/de-chinh-thuc">Xem đề chính thức</a></p>
@@ -978,7 +978,7 @@ function errorPage(id) {
 }
 
 /* ---------- Thi thử 40 câu ---------- */
-const mocksHtml = (k) => `<ol class="rows">${mocks.filter((m) => !k || m.k === k).map((m) => { const d = done('x', m.id); return row(`#/thi-thu/${m.id}`, d ? 1 : 0, m.t, d ? `Đúng ${Math.round(d.score * 40)}/40` : m.k === 'L' ? '40 câu, khoảng 25 phút' : '40 câu, 60 phút'); }).join('')}</ol>`;
+const mocksHtml = (k) => `<ol class="rows">${mocks.filter((m) => !k || m.k === k).map((m) => { const d = done('x', m.id); return row(`#/thi-thu/${m.id}`, d ? 1 : 0, m.t, d ? `Đúng ${Math.round(d.score * 40)}/40` : m.k === 'L' ? `40 câu, khoảng ${m.hard ? 30 : 25} phút` : '40 câu, 60 phút'); }).join('')}</ol>`;
 const DRAFT = 'ielts-thi'; // bài Reading đang làm dở, chỉ nằm trên máy này
 function mockPage(m) {
   const listen = m.k === 'L';
@@ -988,7 +988,7 @@ function mockPage(m) {
   app.className = 'wide';
   app.innerHTML = `<p class="crumb"><a href="#/de">Luyện đề</a> <span class="soft">/ Thi thử</span></p><h1>${m.t}</h1>
   <ul>${(listen ? ['4 phần, 40 câu. Mỗi phần chỉ nghe <strong>một lần</strong>, không tua lại được.', 'Trước mỗi phần có 30 giây đọc câu hỏi.', 'Dùng giọng đọc của máy, tốc độ như thi.', 'Rời trang giữa chừng thì phải làm lại từ đầu.'] : ['3 bài đọc, 40 câu, 60 phút. Hết giờ web tự chấm.', 'Bài làm dở được lưu trên máy này, đồng hồ vẫn chạy.']).map((x) => `<li>${x}</li>`).join('')}</ul>
-  <p class="soft">Câu để trống tính là sai, nên không biết cũng hãy đoán. Đề ghép từ các bài trong Luyện đề: bài nào bạn vừa làm thì điểm sẽ cao hơn thực tế.</p>
+  <p class="soft">Câu để trống tính là sai, nên không biết cũng hãy đoán. Đề ghép từ các bài trong Luyện đề: bài nào bạn vừa làm thì điểm sẽ cao hơn thực tế.${m.hard ? '' : ' Đề này cũng dễ hơn đề thật, nên band chỉ để tham khảo. Muốn đo sát hơn, hãy làm đề khó.'}</p>
   <div class="row"><button class="main" id="go">${draft ? 'Làm tiếp bài đang dở' : 'Bắt đầu'}</button></div><div id="quiz"></div>`;
   $('#go').onclick = () => startMock(m, draft);
 }
@@ -998,7 +998,7 @@ function startMock(m, draft) {
   const parts = mockParts(m, turn);
   const keys = parts.flatMap((p) => p.keys);
   const end = draft?.end || Date.now() + 60 * 60000;
-  const title = (p, n) => (listen ? `Part ${n + 1}` : `Passage ${n + 1}: ${esc(p.e.t)}`);
+  const title = (p, n) => (listen ? `Part ${n + 1}` : `Passage ${n + 1}: ${esc(p.e.t.replace(/^Passage \d: /, ''))}`);
   app.innerHTML = `<div class="examtop"><h1>${m.t}</h1><p id="clock" class="on" role="timer"></p></div><div id="quiz"></div>`;
   const layout = (fields) => parts.map((p, n) => {
     const mine = fields.splice(0, p.qs.length).join('');

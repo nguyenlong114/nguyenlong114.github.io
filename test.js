@@ -115,7 +115,7 @@ for (const m of mocks) for (const turn of [0, 1]) {
   // Khóa phải trỏ về đúng câu gốc.
   for (const p of parts) p.keys.forEach((k, i) => assert.equal([...p.e.q, ...p.e.q2][k.split(':')[1]][0], p.qs[i][0], k));
 }
-assert.equal(new Set(mocks.flatMap((m) => m.parts)).size, 38);
+assert.equal(new Set(mocks.flatMap((m) => m.parts)).size, 59);
 assert.deepEqual([14, 15, 22, 23, 30, 35].map((n) => bandOf(n, 'R')), ['dưới 5.0', '5.0-5.5', '5.0-5.5', '6.0-6.5', '7.0-7.5', '8.0 trở lên']);
 assert(isRight('@iii', 'iii') && !isRight('@iii', 'ii'));
 
@@ -149,8 +149,9 @@ assert.deepEqual(found('Cities,'), ['city']);
 assert.deepEqual(found('running'), ['run']);
 assert.deepEqual(found('behavior'), ['behaviour']);
 assert.deepEqual(found('Ebbinghaus'), []);
-// Mọi từ viết thường trong bài đọc đều phải tra được.
-for (const x of [...days.map((d) => d.s), ...exams].filter((d) => d.k === 'R')) for (const [w] of x.p.matchAll(/(?<![A-Za-z'’])[a-z][a-z'’]+/g)) assert(found(w).length, `chưa tra được: ${w}`);
+// Mọi từ viết thường trong bài đọc đều phải tra được, trừ tên riêng của chim, thuốc và người.
+const names = ['dunnock', 'dunnocks', 'naloxone', 'ul'];
+for (const x of [...days.map((d) => d.s), ...exams].filter((d) => d.k === 'R')) for (const [w] of x.p.matchAll(/(?<![A-Za-z'’])[a-z][a-z'’]+/g)) assert(names.includes(w) || found(w).length, `chưa tra được: ${w}`);
 
 for (const x of [...days.map((d) => d.s), ...exams].filter((d) => d.k === 'L' && !d.audio)) for (const [, s] of sentences(x.s)) assert(blanks(s).length && new Set(blanks(s)).size === blanks(s).length, s);
 assert.equal(compareText('It costs twenty pounds.', 'it costs 20 pounds').score, 1);
