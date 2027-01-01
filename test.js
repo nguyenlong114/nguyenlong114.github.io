@@ -1,5 +1,6 @@
 import assert from 'node:assert';
 import { days, grams, LESSONS, exams, examWords, packs, stages, gaps, families, formPages, formQuestion, lookup, sentences, blanks, compareText, parseGrade, notes, synGroups, synWrong, synBlank, dict, grade, dueAfter, isRight, merge } from './logic.js';
+import { tips } from './meo.js';
 
 assert.equal(days.length, 20);
 // Đáp án điền từ phải có nguyên văn trong bài (ít nhất một cách viết).
@@ -25,6 +26,10 @@ grams.slice(0, LESSONS).forEach((g, i) => {
   assert(g.writes.length === 2 && g.writes.every((w) => w.q && w.a.split(' ').length >= 25) && g.check.length === 3, at);
   checkQuestions(g, at);
 });
+for (const [name, text] of tips) {
+  for (const b of text.match(/(?:^\|.*\n?)+/gm) || []) assert.equal(new Set(b.trim().split('\n').map((r) => r.split('|').length)).size, 1, `${name}: bảng lệch cột`);
+  for (const l of text.split('\n')) assert(l.split('*').length % 2 && (!l.startsWith('> ') || l.split(' = ').length === 2), `${name}: ${l}`);
+}
 assert.equal(LESSONS, 36);
 assert.equal(grams.length, 48);
 for (const g of grams.slice(LESSONS)) { assert.equal(g.q.length, 20, g.t); checkQuestions(g, g.t); }

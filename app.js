@@ -1,4 +1,5 @@
 import { days, grams, LESSONS, exams, examWords, packs, stages, gaps, notes, byWord, dict, families, formPages, formQuestion, formsText, synGroups, synWrong, synBlank, related, lookup, sentences, blanks, sameWord, compareText, parseGrade, dueAfter, grade, isRight, norm, merge } from './logic.js';
+import { tips, tipSources, countedSources } from './meo.js';
 import * as cloud from './sync.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -12,6 +13,7 @@ const ICONS = {
   grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z', plan: 'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4', target: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01', user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
   g: 'M4 6h16M4 12h10M4 18h13', v: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM9 9h6M9 13h4', R: 'M12 6v14M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2z',
   L: 'M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v6H6a2 2 0 0 1-2-2zM20 15h-3v6h1a2 2 0 0 0 2-2z', W: 'm4 20 1-5L16 4l4 4L9 19zM13.5 6.5l4 4', S: 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',
+  tip: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z',
   note: 'M6 3h12v18H6zM9 8h6M9 12h6M9 16h3',
   play: 'M7 4.5 19 12 7 19.5z', pause: 'M8 5v14M16 5v14', back: 'M4 5v5h5M4.5 10A8 8 0 1 1 4 14', sound: 'M4 9.5v5h4l5 4v-13l-5 4zM16.5 9a4 4 0 0 1 0 6',
 };
@@ -232,7 +234,7 @@ function partsHtml(k) {
 const examsHtml = (k) => (LEVELS[k] ? partsHtml(k) : examRows(EXAM.filter((e) => e.k === k)));
 function examList() {
   app.className = 'wide';
-  app.innerHTML = `<h1>Luyện đề IELTS Academic</h1><p>Bài đọc dài, đủ dạng câu hỏi và có đồng hồ như thi thật. Độ khó khoảng band 6.0-6.5. Mỗi bài là một phần riêng, bạn chọn đúng phần mình yếu để luyện. Đề Reading thật gồm 3 bài đọc, đề Listening thật gồm 4 phần, mỗi đề 40 câu. Speaking thật gồm 3 phần, dài 11-14 phút.</p>
+  app.innerHTML = `<h1>Luyện đề IELTS Academic</h1><p>Bài đọc dài, đủ dạng câu hỏi và có đồng hồ như thi thật. Độ khó khoảng band 6.0-6.5. Mỗi bài là một phần riêng, bạn chọn đúng phần mình yếu để luyện. Đề Reading thật gồm 3 bài đọc, đề Listening thật gồm 4 phần, mỗi đề 40 câu. Speaking thật gồm 3 phần, dài 11-14 phút. <a href="#/meo">Xem mẹo làm bài</a></p>
   ${[['v', 'Từ vựng, nên học trước'], ['R', 'Reading'], ['L', 'Listening'], ['W', 'Writing'], ['S', 'Speaking']].map(([k, name]) => `<section class="group"><h2 class="withchip">${chip(k)}${name}</h2><div>${examsHtml(k)}</div></section>`).join('')}
   <h2>Đề miễn phí từ đơn vị tổ chức thi</h2><p>Các đề này có bản quyền, nên web chỉ dẫn link để bạn làm trên trang của họ.</p><ul>${OFFICIAL.map(outLink).join('')}</ul>
   <p class="soft">Câu hỏi trong web tự soạn theo khuôn IELTS, không phải đề thi chính thức. <a href="#/nguon">Nguồn và bản quyền</a></p>`;
@@ -377,7 +379,7 @@ function planPage() {
 const NAMES = { g: 'Ngữ pháp', v: 'Từ vựng', ...SKILL };
 const tally = (k) => { const l = lessons(k); return [l.filter((i) => done(i, partOf(k))).length, l.length]; };
 function skillsPage() {
-  app.innerHTML = `<h1>Kỹ năng</h1><ul class="tiles">${Object.keys(NAMES).map((k) => { const [a, b] = tally(k); return `<li><a href="#/muc/${k}">${chip(k)}<b>${NAMES[k]}</b><small>${a}/${b} bài</small></a></li>`; }).join('')}<li><a href="#/chep">${chip('L')}<b>Nghe chép chính tả</b><small>${dictations.filter((x) => done('d', x.id)).length}/${dictations.length} bài</small></a></li><li><a href="#/so-loi"><span class="chip k-W">${icon('note')}</span><b>Sổ lỗi sai</b><small>${openErrors().length} câu</small></a></li></ul>`;
+  app.innerHTML = `<h1>Kỹ năng</h1><ul class="tiles">${Object.keys(NAMES).map((k) => { const [a, b] = tally(k); return `<li><a href="#/muc/${k}">${chip(k)}<b>${NAMES[k]}</b><small>${a}/${b} bài</small></a></li>`; }).join('')}<li><a href="#/chep">${chip('L')}<b>Nghe chép chính tả</b><small>${dictations.filter((x) => done('d', x.id)).length}/${dictations.length} bài</small></a></li><li><a href="#/so-loi"><span class="chip k-W">${icon('note')}</span><b>Sổ lỗi sai</b><small>${openErrors().length} câu</small></a></li><li><a href="#/meo"><span class="chip k-R">${icon('tip')}</span><b>Mẹo làm bài</b><small>${tips.length} phần</small></a></li></ul>`;
 }
 function stagesHtml() {
   const next = packs[nextPack()];
@@ -436,6 +438,14 @@ function rich(text) {
 const DRILLS = { easy: 'Cơ bản', mid: 'Vừa', hard: 'Khó', texts: 'Đoạn văn', writes: 'Tự viết' };
 let drillLevel = 'easy';
 let perTurn = 10;
+function tipsPage() {
+  app.className = 'wide';
+  app.innerHTML = `<h1>Mẹo làm bài IELTS</h1><p class="soft">Rút ra từ quy định chính thức và từ việc đếm đáp án các đề luyện tập. Bấm vào từng phần để mở.</p>
+  ${tips.map(([t, text], n) => `<details class="stage tips" ${n < 2 ? 'open' : ''}><summary><b>${t}</b></summary>${rich(text.trim()).replace(/(<\/?)h2>/g, '$1h3>')}</details>`).join('')}
+  <h2>Nguồn</h2><p>Quy định và lời khuyên chính thức:</p><ul>${tipSources.map(outLink).join('')}</ul>
+  <p>Trang có đề luyện tập đã dùng để đếm. Đây là đề luyện của bên thứ ba, không phải đề thi thật. Web chỉ đếm số, không chép đề:</p><ul>${countedSources.map(outLink).join('')}</ul>
+  <p class="soft">Ví dụ trong trang này do web tự soạn.</p>`;
+}
 function grammarPage(i) {
   const g = grams[i];
   const n = i - days.length + 1;
@@ -1036,6 +1046,7 @@ function route() {
   else if (page === 'de') { const e = EXAM.find((x) => x.id === n); if (e) examPage(e); else examList(); }
   else if (page === 'ke-hoach') planPage();
   else if (page === 'nguon') sourcesPage();
+  else if (page === 'meo') tipsPage();
   else if (page === 'so-loi') { if (n) errorPage(n); else errorsPage(); }
   else if (page === 'ho-tu' && formPages.some((p) => p.id === n)) formPage(formPages.find((p) => p.id === n));
   else if (page === 'gan-nghia' && synGroups.some((g) => g.id === n)) synPage(synGroups.find((g) => g.id === n));
@@ -1048,7 +1059,7 @@ function route() {
   else if (page === 'muc' && (SKILL[n] || n === 'g' || n === 'v')) listPage(n);
   else if (page === 'ngay' && days[i]) ({ g: grammarPage, v: vocabPage, s: skillPage }[part] || dayPage)(i);
   else home();
-  const active = page === 'tu' || page === 'ho-tu' || page === 'gan-nghia' ? '#/muc/v' : page === 'nang-cao' || page === 'tron' ? '#/muc/g' : page === 'chep' ? '#/chep' : page === 'so-loi' ? '#/so-loi' : page === 'ke-hoach' ? '#/ke-hoach' : page === 'muc' ? (n ? `#/muc/${n}` : '#/muc') : page === 'on-tap' || page === 'tai-khoan' || page === 'de' ? `#/${page}` : '#/';
+  const active = page === 'tu' || page === 'ho-tu' || page === 'gan-nghia' ? '#/muc/v' : page === 'nang-cao' || page === 'tron' ? '#/muc/g' : page === 'chep' ? '#/chep' : page === 'so-loi' ? '#/so-loi' : page === 'ke-hoach' ? '#/ke-hoach' : page === 'muc' ? (n ? `#/muc/${n}` : '#/muc') : page === 'on-tap' || page === 'tai-khoan' || page === 'de' || page === 'meo' ? `#/${page}` : '#/';
   document.querySelectorAll('nav a').forEach((a) => { if (a.getAttribute('href') === active || (page === 'muc' && a.classList.contains('only-phone'))) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   document.title = `${$('h1')?.textContent || 'Bài học'} | IELTS mỗi ngày`;
   scrollTo(0, 0);
