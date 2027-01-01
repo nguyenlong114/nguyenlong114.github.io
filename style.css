@@ -202,8 +202,6 @@ nav .near { margin-top: 0 !important; }
 .modes { max-width: 26rem; margin: 1rem 0; } .modes button { flex: 1; }
 .gapped { font-size: 1.15rem !important; line-height: 2.5; max-width: none; } .gapped input[type=text] { width: auto; max-width: 100%; min-height: 2.6rem; padding: .2rem .6rem; background: var(--bg); }
 mark { background: var(--red-bg); color: var(--red); border-radius: .3rem; padding: .1rem .35rem; } .good { color: var(--green); font-weight: 600; }
-.card .long { font-size: clamp(1.25rem, 4.5vw, 1.7rem); letter-spacing: 0; }
-#grade textarea { min-height: 7rem; } #grades .tasks span { flex: 1; } #grades h2 { font-size: 1rem; margin-top: 1.4rem; }
 @media (max-width: 48rem) { #pop { bottom: 5.5rem; max-height: 50vh; } }
 #app:focus { outline: none; } /* chỉ nhận focus khi đổi trang, không phải ô bấm được */
 ul.note { list-style: none; margin: .6rem 0 0; padding: .5rem 0 0; border-top: 1px solid var(--line); font-size: .94rem; line-height: 1.5; } .note li { display: block; margin: .25rem 0; padding: 0; background: none; border: 0; }

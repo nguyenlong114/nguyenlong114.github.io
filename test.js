@@ -1,6 +1,6 @@
 import assert from 'node:assert';
 import { existsSync } from 'node:fs';
-import { mocks, mockParts, bandOf, days, grams, LESSONS, exams, examWords, packs, stages, gaps, families, formPages, formQuestion, lookup, sentences, blanks, compareText, parseGrade, notes, synGroups, synWrong, synBlank, dict, grade, dueAfter, isRight, merge } from './logic.js';
+import { mocks, mockParts, bandOf, days, grams, LESSONS, exams, examWords, packs, stages, gaps, families, formPages, formQuestion, lookup, sentences, blanks, compareText, notes, synGroups, synWrong, synBlank, dict, grade, dueAfter, isRight, merge } from './logic.js';
 import plans from './so-do.js';
 import { tips } from './meo.js';
 import sounds from './phat-am.js';
@@ -181,8 +181,6 @@ for (const x of [...days.map((d) => d.s), ...exams].filter((d) => d.k === 'L' &&
 assert.equal(compareText('It costs twenty pounds.', 'it costs 20 pounds').score, 1);
 assert.deepEqual(compareText('We have water here.', 'we water here').words.map((w) => w[1]), [true, false, true, true]);
 assert.equal(compareText('We have water here.', '').score, 0);
-assert.deepEqual(parseGrade('band 6.0\n**KẾT QUẢ**\n**Band: 5,5**\n- He go => He goes => thiếu s'), { band: 5.5, errors: [['He go', 'He goes', 'thiếu s']] });
-assert.equal(parseGrade('xin chào').band, null);
 for (const [en, rows] of notes) {
   assert(dict.has(en), `lưu ý cho từ không có: ${en}`);
   assert(rows.length && rows.length <= 3, `số dòng lưu ý: ${en}`);

@@ -1,4 +1,4 @@
-import { days, grams, LESSONS, exams, examWords, packs, stages, gaps, notes, byWord, dict, families, formPages, formQuestion, formsText, synGroups, synWrong, synBlank, related, lookup, sentences, blanks, sameWord, compareText, parseGrade, mocks, mockParts, bandOf, dueAfter, grade, isRight, norm, merge } from './logic.js';
+import { days, grams, LESSONS, exams, examWords, packs, stages, gaps, notes, byWord, dict, families, formPages, formQuestion, formsText, synGroups, synWrong, synBlank, related, lookup, sentences, blanks, sameWord, compareText, mocks, mockParts, bandOf, dueAfter, grade, isRight, norm, merge } from './logic.js';
 import plans from './so-do.js';
 import { tips, tipSources, countedSources } from './meo.js';
 import sounds from './phat-am.js';
@@ -349,9 +349,9 @@ const nextPack = () => packs.findIndex((p) => !done('t', p.id));
 const WEEKS = 26;
 const PLAN = [
   ['Tháng 1', 1, 4, 'Lấy lại gốc', ['5 bài nền mỗi tuần, xong cả 20 ngày', 'Từ vựng: xong Chặng 1, mỗi tuần khoảng 9 nhóm'], 'Reading "The tea bag": từ 5 trên 13 câu'],
-  ['Tháng 2', 5, 9, 'Làm quen đề', ['Từ vựng: xong Chặng 2, lướt nhanh từ đã biết', 'Mỗi tuần 1 bài Reading, 1 bài Listening, không bấm giờ', 'Mỗi tuần viết 2 đoạn và nhờ Claude chấm'], 'Đạt khoảng band 4.0-4.5 khi làm đề'],
+  ['Tháng 2', 5, 9, 'Làm quen đề', ['Từ vựng: xong Chặng 2, lướt nhanh từ đã biết', 'Mỗi tuần 1 bài Reading, 1 bài Listening, không bấm giờ', 'Mỗi tuần viết 2 đoạn, tự soát rồi so với bài mẫu'], 'Đạt khoảng band 4.0-4.5 khi làm đề'],
   ['Tháng 3', 10, 13, 'Reading và Listening', ['Mỗi tuần 3 bài Reading, 3 phần Listening', 'Ghi lại dạng câu hay sai nhất và luyện riêng', 'Từ vựng: học Chặng 3'], 'Reading từ 18-20 trên 40 câu'],
-  ['Tháng 4', 14, 17, 'Writing và Speaking', ['Mỗi tuần 2 bài Task 1, 2 bài Task 2, đều sửa lại sau khi chấm', 'Ghi âm Speaking 10 phút mỗi ngày', 'Từ vựng: xong Chặng 3, bắt đầu Chặng 4'], 'Viết đủ 250 từ trong 40 phút'],
+  ['Tháng 4', 14, 17, 'Writing và Speaking', ['Mỗi tuần 2 bài Task 1, 2 bài Task 2, đều tự soát và sửa lại', 'Ghi âm Speaking 10 phút mỗi ngày', 'Từ vựng: xong Chặng 3, bắt đầu Chặng 4'], 'Viết đủ 250 từ trong 40 phút'],
   ['Tháng 5', 18, 22, 'Đề đầy đủ, bấm giờ', ['Mỗi tuần 1 đề trọn bộ, 1 buổi chỉ để xem lại lỗi', 'Nhờ giáo viên chấm ít nhất 2 bài Writing', 'Từ vựng: xong Chặng 4'], 'Reading và Listening từ 24 trên 40 câu'],
   ['Tháng 6', 23, 26, 'Nước rút', ['Mỗi tuần 2 đề trọn bộ', 'Từ vựng: học Chặng 5 được đến đâu hay đến đó, tuần cuối chỉ ôn thẻ cũ'], 'Mục tiêu 6.0-6.5: Reading, Listening khoảng 23-29 trên 40 câu'],
 ];
@@ -451,7 +451,7 @@ function listPage(k) {
   app.innerHTML = `<div class="title">${chip(k)}<div><h1>${NAMES[k]}</h1><p class="soft">Đã xong ${a} trên ${b} bài</p></div></div><div class="meter" aria-hidden="true"><i style="width:${(a / b) * 100}%"></i></div>
   ${k === 'v' ? `${stagesHtml()}${formsHtml()}${synHtml()}<h2>Từ trong 20 bài nền</h2>` : ''}
   <ol class="rows">${lessons(k).map((i) => row(`#/ngay/${i + 1}/${partOf(k)}`, done(i, partOf(k)) ? 1 : 0, partName(days[i], partOf(k)), `Ngày ${i + 1}`)).join('')}</ol>
-  ${k === 'g' ? advHtml() : ''}<h2>Theo khuôn đề thi</h2>${k === 'g' ? '<p class="soft">IELTS không có bài thi ngữ pháp riêng. Ngữ pháp được chấm trong Writing và Speaking.</p>' : (k === 'R' || k === 'L' ? `${mocksHtml(k)}<h3>Luyện từng phần</h3>` : '') + examsHtml(k)}${k === 'L' ? `<h2>Nghe đề của đơn vị tổ chức thi</h2><p>Audio của họ có bản quyền nên web không chép về, bạn nghe trên trang của họ.</p><ul>${OFFICIAL.map(outLink).join('')}</ul>${dictationHtml()}` : k === 'W' || k === 'S' ? gradesHtml(k) : ''}`;
+  ${k === 'g' ? advHtml() : ''}<h2>Theo khuôn đề thi</h2>${k === 'g' ? '<p class="soft">IELTS không có bài thi ngữ pháp riêng. Ngữ pháp được chấm trong Writing và Speaking.</p>' : (k === 'R' || k === 'L' ? `${mocksHtml(k)}<h3>Luyện từng phần</h3>` : '') + examsHtml(k)}${k === 'L' ? `<h2>Nghe đề của đơn vị tổ chức thi</h2><p>Audio của họ có bản quyền nên web không chép về, bạn nghe trên trang của họ.</p><ul>${OFFICIAL.map(outLink).join('')}</ul>${dictationHtml()}` : ''}`;
 }
 const head = (i, p) => `${stepper(i, p)}<p class="crumb"><a href="#/ngay/${i + 1}">Ngày ${i + 1}</a> <span class="soft">/ ${kind(days[i], p)}</span></p><h1>${esc(partName(days[i], p))}</h1>`;
 
@@ -531,7 +531,7 @@ function writeDrill(i) {
   const g = grams[i];
   $('#turn').textContent = 'Viết 3-5 câu cho mỗi đề, rồi mới xem bài mẫu';
   $('#quiz').innerHTML = g.writes.map((w, n) => `<section class="wtask"><label class="field"><b>Đề ${n + 1}.</b> ${esc(w.q)}<textarea lang="en" spellcheck="false" data-w="${n}">${esc(state[`w:${i}g${n}`]?.text || '')}</textarea></label>
-  <details><summary>Bài mẫu và cách tự soát</summary><p class="ex" lang="en">${esc(w.a)}</p><p>Tự hỏi:</p><ul>${g.check.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></details></section>`).join('') + '<p class="soft">Web tự lưu bài bạn viết, nhưng không chấm được. Bạn tự soát theo danh sách.</p>';
+  <details><summary>Bài mẫu và cách tự soát</summary><p class="ex" lang="en">${esc(w.a)}</p><p>Tự hỏi:</p><ul>${g.check.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></details></section>`).join('') + '<p class="soft">Web tự lưu bài bạn viết. Viết xong, bạn tự soát theo danh sách.</p>';
   app.querySelectorAll('[data-w]').forEach((x) => { x.onchange = () => { put(`w:${i}g${x.dataset.w}`, { text: x.value }); }; });
 }
 
@@ -626,25 +626,6 @@ const CHECKS = {
   S: ['Trả lời thẳng câu hỏi trước', 'Có lý do hoặc ví dụ cho mỗi ý', 'Dùng đúng thì mà câu hỏi dùng', 'Phát âm rõ âm cuối: s, t, d, k', 'Không dừng quá lâu giữa câu'],
 };
 const count = (t) => (t.match(/[A-Za-z0-9'’-]+/g) || []).length;
-function graderPrompt(s, text) {
-  return `Bạn là giáo viên IELTS kiên nhẫn. Tôi mất gốc tiếng Anh, mục tiêu band 6.0 - 6.5. Hãy chấm bài ${SKILL[s.k]} dưới đây bằng tiếng Việt đơn giản.
-1. Ước lượng band theo tiêu chí ${s.k === 'W' ? 'Task Achievement/Response, Coherence and Cohesion, Lexical Resource, Grammatical Range and Accuracy' : 'Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy (không chấm Pronunciation vì đây là bản chép lời nói)'}. Nói rõ đây chỉ là ước lượng.
-2. Lập bảng lỗi: câu gốc, câu sửa, giải thích ngắn. Ưu tiên tối đa 5 lỗi quan trọng nhất.
-3. Viết lại bài của tôi, giữ nguyên ý, chỉ nâng lên khoảng nửa band.
-4. Cho tôi 3 câu tiếng Việt để tự dịch, tập trung vào lỗi tôi mắc nhiều nhất.
-5. Cuối cùng, viết đúng mẫu sau để tôi dán vào web học. Chỉ ghi một số band, và mỗi lỗi ở mục 2 là một dòng:
-KẾT QUẢ
-Band: 5.0
-câu sai => câu đúng => giải thích ngắn
-
-ĐỀ BÀI:
-${s.task}
-${s.fig ? `
-SỐ LIỆU TRÊN BIỂU ĐỒ: ${[...s.fig.matchAll(/aria-label="([^"]+)"/g)].map((m) => m[1]).join('. ')}
-` : ''}
-BÀI CỦA TÔI:
-${text}`;
-}
 // Các dòng có cột cách nhau từ 2 dấu cách trở lên được vẽ thành bảng thật.
 const taskHtml = (t) => esc(t).replace(/(?:^.+?\S {2,}\S.*\n?)+/gm, (block) => {
   const [first, ...rest] = block.trim().split('\n').map((l) => l.split(/ {2,}/));
@@ -662,27 +643,19 @@ function producePage(top, s, key, onDone, back) {
   <textarea id="text" lang="en" spellcheck="false"></textarea></label>
   <p id="count" class="soft"></p>
   <details><summary>Tự soát bài</summary><ul class="checks">${CHECKS[s.k].map((c) => `<li><label><input type="checkbox"> ${c}</label></li>`).join('')}</ul></details>
-  <div class="row"><button class="main" id="copy">Sao chép để Claude chấm</button><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Mở Claude</a></div>
-  <p class="soft">Bấm Sao chép, mở Claude, dán vào và gửi. Có kết quả thì dán lại vào ô dưới đây.</p>
-  <form id="grade"><label class="field">Kết quả Claude chấm<textarea placeholder="Dán cả câu trả lời của Claude vào đây"></textarea></label><div class="row"><button>Lưu band và lỗi</button></div></form><div id="grades">${gradesHtml(s.k)}</div>
   <details><summary>Xem bài mẫu (nên tự làm xong mới mở)</summary><div class="text" lang="en">${esc(s.sample)}</div></details>
-  <div class="row"><button id="finish">Đánh dấu đã xong</button></div></div></div>`;
+  <div class="row"><button class="main" id="finish">Đánh dấu đã xong</button></div></div></div>`;
   const text = $('#text');
   text.value = state[key]?.text || '';
   const update = () => {
     const n = count(text.value);
     $('#count').textContent = `${n}/${s.min} từ`;
     $('#finish').disabled = n < s.min;
-    $('#copy').disabled = !n;
   };
   text.oninput = () => { put(key, { text: text.value }); update(); };
   update();
-  $('#copy').onclick = async () => {
-    try { await navigator.clipboard.writeText(graderPrompt(s, text.value)); toast('Đã sao chép. Giờ mở Claude và dán vào.'); } catch { toast('Trình duyệt không cho sao chép. Hãy thử Chrome hoặc Edge.'); }
-  };
   $('#finish').onclick = () => { onDone(); location.hash = back; };
   if (speaking) recorder();
-  pasteGrade(s);
 }
 let rec;
 function stopRec() { if (rec?.state === 'recording') rec.stop(); }
@@ -712,7 +685,6 @@ function recorder() {
 function cardOf(k) {
   const [, type, a, b] = k.split(':');
   if (type === 'w') return dict.get(a);
-  if (type === 'm') return state[k].q;
   return type === 'q' ? grams[a]?.q[b] : formQuestion(k.slice(2), true);
 }
 function reviewPage() {
@@ -722,12 +694,12 @@ function reviewPage() {
   const show = () => {
     const k = queue.shift();
     if (!k) {
-      const soon = Object.entries(state).filter(([x]) => x.startsWith('c:')).map(([, v]) => v.due);
+      const soon = Object.entries(state).filter(([x]) => x.startsWith('c:') && cardOf(x)).map(([, v]) => v.due);
       app.innerHTML = `<h1>${soon.length ? 'Hôm nay không còn thẻ nào' : 'Chưa có gì để ôn'}</h1><p>${soon.length ? `Lần ôn kế tiếp: ${new Date(Math.min(...soon)).toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'numeric' })}.` : 'Học xong 10 từ đầu tiên, thẻ ôn sẽ xuất hiện ở đây.'}</p><div class="row"><a class="btn main" href="#/">Về bài học</a></div>${errLink}`;
       return;
     }
     const answer = (ok) => {
-      put(k, { ...(state[k].q && { q: state[k].q }), ...grade(state[k], ok) });
+      put(k, grade(state[k], ok));
       const [, type, a, b] = k.split(':');
       if (type === 'q') mark(`${a}g:${b}`, ok); else if (type === 'f' || type === 'i') mark(k.slice(2), ok);
       if (!ok) queue.push(k);
@@ -735,16 +707,6 @@ function reviewPage() {
     app.innerHTML = `<h1>Ôn tập</h1><p class="soft">Còn ${queue.length + 1} thẻ</p><div id="slot"></div>${errLink}`;
     const slot = $('#slot');
     const c = cardOf(k);
-    if (k.startsWith('c:m:')) {
-      slot.innerHTML = `<div class="card"><p class="soft">Câu bạn từng viết sai. Tự sửa trước, rồi mới xem.</p><p class="big long" lang="en">${esc(c[0])}</p><div id="back"><div class="row"><button class="main" id="flip">Xem câu đúng</button></div></div></div>`;
-      $('#flip').onclick = () => {
-        $('#back').innerHTML = `<p class="en" lang="en"><b>${esc(c[1])}</b></p><p>${esc(c[2])}</p><div class="row"><button id="no">Tôi sửa sai</button><button class="main" id="yes">Tôi sửa đúng</button></div>`;
-        $('#no').onclick = () => { answer(false); show(); };
-        $('#yes').onclick = () => { answer(true); show(); };
-        $('#yes').focus();
-      };
-      return;
-    }
     if (!k.startsWith('c:w:')) {
       quiz(slot, [c], (res, _s, out) => {
         answer(res[0]);
@@ -1170,28 +1132,6 @@ function dictationPage(x) {
   };
   app.querySelectorAll('[data-full]').forEach((b) => { b.onclick = () => { full = b.dataset.full === '1'; start(); }; });
   start();
-}
-
-/* ---------- Kết quả Claude chấm ---------- */
-const bandText = (n) => n.toFixed(1);
-const gradesOf = (k) => Object.keys(state).filter((x) => x.startsWith('b:') && state[x].k === k).map((x) => state[x]).sort((a, b) => b.t - a.t);
-function gradesHtml(k) {
-  const list = gradesOf(k);
-  return `<h2>Band Claude đã chấm</h2>${list.length ? `<ol class="tasks">${list.map((g) => `<li><span>${esc(g.title)}</span><small>${dateText(g.t)}</small><b>${bandText(g.band)}</b></li>`).join('')}</ol><p class="soft">Đây là ước lượng của AI, không phải điểm thi.</p>` : '<p class="soft">Chưa có bài nào. Chấm xong ở Claude, hãy dán kết quả vào cuối bài viết hoặc bài nói.</p>'}`;
-}
-function pasteGrade(s) {
-  $('#grade').onsubmit = (e) => {
-    e.preventDefault();
-    const box = $('#grade textarea');
-    const { band, errors } = parseGrade(box.value);
-    if (band === null) return toast('Không thấy band trong phần vừa dán. Hãy dán cả câu trả lời của Claude, có dòng "Band: ...".');
-    const t = Date.now();
-    put(`b:${t}`, { k: s.k, title: s.t, band });
-    errors.forEach((q, n) => put(`c:m:${t}-${n}`, { ...grade(undefined, false), q }));
-    box.value = '';
-    $('#grades').innerHTML = gradesHtml(s.k);
-    toast(`Đã lưu band ${bandText(band)}${errors.length ? ` và thêm ${errors.length} lỗi vào thẻ ôn` : ''}.`);
-  };
 }
 
 /* ---------- Điều hướng ---------- */

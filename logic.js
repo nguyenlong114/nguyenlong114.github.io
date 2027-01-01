@@ -390,13 +390,3 @@ export function compareText(answer, given) {
   extra.push(...b.slice(j));
   return { words, extra, score: L[0][0] / Math.max(a.length, b.length, 1) };
 }
-
-/* ---------- Kết quả Claude chấm ---------- */
-export function parseGrade(text) {
-  const all = text.normalize('NFC').replace(/[*_`]/g, '');
-  const tail = all.slice(Math.max(0, all.lastIndexOf('KẾT QUẢ')));
-  const band = Number(tail.match(/band[^\d\n]{0,30}(\d(?:[.,]\d)?)/i)?.[1].replace(',', '.'));
-  const errors = tail.split('\n').map((l) => l.replace(/^\s*(?:[-•]|\d+[.)])?\s*(?:lỗi(?:\s*\d+)?\s*:)?\s*/i, '').split(/\s*(?:=>|→)\s*/).map((x) => x.trim()))
-    .filter((p) => p.length > 1 && p[0] && p[1]).slice(0, 5).map(([wrong, right, why = '']) => [wrong, right, why]);
-  return { band: band >= 0 && band <= 9 ? band : null, errors };
-}
