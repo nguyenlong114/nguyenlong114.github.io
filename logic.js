@@ -9,6 +9,7 @@ import partListening from './exam5.js';
 import partSpeaking from './exam6.js';
 import writing1 from './exam7.js';
 import writing2 from './exam8.js';
+import realListening from './real.js';
 import starter from './vocab0.js';
 import vocab from './vocab.js';
 import topics from './vocab2.js';
@@ -139,7 +140,33 @@ export const exams = [
   ...partSpeaking,
   ...writing1,
   ...writing2,
+  ...realListening,
 ];
+// Đề trọn 40 câu ghép từ các bài có sẵn. Reading chỉ có 39 câu nên bài cuối lấy thêm một câu của bộ kia: [số thứ tự trong q2, số thứ tự trong q].
+export const mocks = [
+  ...[['l3', 'l4', 'l5', 'l6'], ['l7', 'l8', 'l9', 'l10'], ['l11', 'l14', 'l17', 'l20'], ['l12', 'l15', 'l18', 'l21'], ['l1', 'l16', 'l19', 'l2']].map((parts, n) => ({ id: `ml${n + 1}`, k: 'L', t: `Đề Listening ${n + 1}`, parts })),
+  ...[[['r5', 'r1', 'r2'], [10, 8]], [['r7', 'r3', 'r8'], [4, 12]], [['r9', 'r4', 'r12'], [9, 9]], [['r10', 'r6', 'r18'], [11, 12]], [['r13', 'r11', 'r21'], [8, 5]], [['r14', 'r16', 'r22'], [10, 11]]].map(([parts, extra], n) => ({ id: `mr${n + 1}`, k: 'R', t: `Đề Reading ${n + 1}`, parts, extra })),
+];
+// Câu hỏi của đề theo từng phần. keys: khóa của câu trong Sổ lỗi sai, trùng với khóa khi làm bài lẻ.
+export function mockParts(m, turn) {
+  let from = 0;
+  return m.parts.map((id) => {
+    const e = exams.find((x) => x.id === id);
+    const at = (set, n) => `${id}:${set ? e.q.length + n : n}`;
+    const qs = (turn ? e.q2 : e.q).map(([q, a, why, options, intro]) => [q, a, why, options, (intro || '').replace(/^Questions (\d+)-(\d+)/, (_, a, b) => `Questions ${+a + from}-${+b + from}`)]);
+    const keys = qs.map((_, n) => at(turn, n));
+    if (m.extra && id === m.parts.at(-1)) {
+      const n = m.extra[turn];
+      const x = (turn ? e.q : e.q2)[n];
+      qs.push([x[0], x[1], x[2], null, `Question ${from + qs.length + 1}. ${x[1][0] === '=' ? 'Choose ONE WORD AND/OR A NUMBER from the passage.' : 'TRUE, FALSE or NOT GIVEN?'}`]);
+      keys.push(at(1 - turn, n));
+    }
+    from += qs.length;
+    return { e, qs, keys };
+  });
+}
+// Số câu đúng trung bình của mỗi band theo IELTS.org, Academic.
+export const bandOf = (right, k) => (right >= 35 ? '8.0 trở lên' : right >= 30 ? '7.0-7.5' : right >= 23 ? '6.0-6.5' : right >= (k === 'L' ? 16 : 15) ? '5.0-5.5' : 'dưới 5.0');
 
 const GAPS = [0, 1, 3, 7, 14, 30, 60]; // số ngày chờ trước lần ôn kế tiếp
 

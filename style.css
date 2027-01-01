@@ -172,7 +172,7 @@ label.field { display: block; margin: .9rem 0; } audio { width: 100%; margin-top
 /* Luyện đề */
 .do { margin: 2rem 0 .5rem; padding: .75rem 1rem; background: var(--raised); border-radius: .6rem; font-weight: 500; max-width: none; } form > .do:first-child { margin-top: .5rem; } .do + fieldset { border: 0; }
 select { font: inherit; color: inherit; background: var(--panel); border: 1px solid #6d789f; border-radius: .6rem; min-height: 2.9rem; padding: 0 .7rem; width: 100%; }
-.examtop { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; margin-bottom: .8rem; } #clock { font-variant-numeric: tabular-nums; } #clock.on { position: fixed; z-index: 2; top: .75rem; right: 1.25rem; background: var(--raised); border-color: var(--accent); }
+.examtop { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; margin-bottom: .8rem; } #clock { font-variant-numeric: tabular-nums; } p#clock { margin: 0; padding: .6rem 1rem; border: 1px solid; border-radius: .6rem; } #real { flex: 1 1 16rem; margin: 0; } #clock.on { position: fixed; z-index: 2; top: .75rem; right: 1.25rem; background: var(--raised); border-color: var(--accent); }
 .withchip { display: flex; align-items: center; gap: .7rem; }
 .group { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 0 2rem; margin-top: 2.25rem; padding-top: 1.5rem; border-top: 1px solid var(--line); } .group h2 { margin: .4rem 0; align-self: start; position: sticky; top: 1.5rem; } .group .rows { margin: 0; }
 @media (max-width: 48rem) { .group { grid-template-columns: minmax(0, 1fr); } .group h2 { position: static; margin-bottom: .6rem; } }

@@ -1,6 +1,8 @@
 import assert from 'node:assert';
-import { days, grams, LESSONS, exams, examWords, packs, stages, gaps, families, formPages, formQuestion, lookup, sentences, blanks, compareText, parseGrade, notes, synGroups, synWrong, synBlank, dict, grade, dueAfter, isRight, merge } from './logic.js';
+import { existsSync } from 'node:fs';
+import { mocks, mockParts, bandOf, days, grams, LESSONS, exams, examWords, packs, stages, gaps, families, formPages, formQuestion, lookup, sentences, blanks, compareText, parseGrade, notes, synGroups, synWrong, synBlank, dict, grade, dueAfter, isRight, merge } from './logic.js';
 import { tips } from './meo.js';
+import sounds from './phat-am.js';
 
 assert.equal(days.length, 20);
 // Đáp án điền từ phải có nguyên văn trong bài (ít nhất một cách viết).
@@ -29,6 +31,14 @@ grams.slice(0, LESSONS).forEach((g, i) => {
 for (const [name, text] of tips) {
   for (const b of text.match(/(?:^\|.*\n?)+/gm) || []) assert.equal(new Set(b.trim().split('\n').map((r) => r.split('|').length)).size, 1, `${name}: bảng lệch cột`);
   for (const l of text.split('\n')) assert(l.split('*').length % 2 && (!l.startsWith('> ') || l.split(' = ').length === 2), `${name}: ${l}`);
+}
+assert.equal(sounds.length, 10);
+for (const x of sounds) {
+  for (const b of x.h.match(/(?:^\|.*\n?)+/gm) || []) assert.equal(new Set(b.trim().split('\n').map((r) => r.split('|').length)).size, 1, `${x.t}: bảng lệch cột`);
+  for (const l of x.h.split('\n')) assert(l.split('*').length % 2 && (!l.startsWith('> ') || l.split(' = ').length === 2), `${x.t}: ${l}`);
+  assert([...x.words, ...x.sents].every((w) => w.length === 2 && w[0] && w[1]), x.t);
+  assert(x.pairs.length === 9 || x.pairs.length + x.ask.length === 10, `${x.t}: ${x.pairs.length + x.ask.length} câu`);
+  assert(x.pairs.every(([a, b]) => a && b && a !== b) && x.ask.every(([q, a, why]) => q && why && new Set(a).size === 3), x.t);
 }
 assert.equal(LESSONS, 36);
 assert.equal(grams.length, 48);
@@ -94,6 +104,18 @@ for (const e of exams) {
     else if (a[0] === '=' && !/^=0/.test(a)) assert(a.slice(1).split('|').some((x) => source.includes(x)), `${e.id}: ${q}`);
   }
 }
+for (const e of exams.filter((x) => x.audio)) assert(existsSync(e.audio), e.audio);
+for (const m of mocks) for (const turn of [0, 1]) {
+  const parts = mockParts(m, turn);
+  const qs = parts.flatMap((p) => p.qs);
+  assert.equal(qs.length, 40, m.id);
+  assert.equal(new Set(parts.flatMap((p) => p.keys)).size, 40, `${m.id}: trùng câu`);
+  assert(qs.every((q, n) => !/^Questions? \d/.test(q[4]) || +q[4].match(/\d+/)[0] === n + 1), `${m.id}: số câu trong hướng dẫn`);
+  // Khóa phải trỏ về đúng câu gốc.
+  for (const p of parts) p.keys.forEach((k, i) => assert.equal([...p.e.q, ...p.e.q2][k.split(':')[1]][0], p.qs[i][0], k));
+}
+assert.equal(new Set(mocks.flatMap((m) => m.parts)).size, 38);
+assert.deepEqual([14, 15, 22, 23, 30, 35].map((n) => bandOf(n, 'R')), ['dưới 5.0', '5.0-5.5', '5.0-5.5', '6.0-6.5', '7.0-7.5', '8.0 trở lên']);
 assert(isRight('@iii', 'iii') && !isRight('@iii', 'ii'));
 
 const now = new Date(2026, 0, 31, 22).getTime();
@@ -129,7 +151,7 @@ assert.deepEqual(found('Ebbinghaus'), []);
 // Mọi từ viết thường trong bài đọc đều phải tra được.
 for (const x of [...days.map((d) => d.s), ...exams].filter((d) => d.k === 'R')) for (const [w] of x.p.matchAll(/(?<![A-Za-z'’])[a-z][a-z'’]+/g)) assert(found(w).length, `chưa tra được: ${w}`);
 
-for (const x of [...days.map((d) => d.s), ...exams].filter((d) => d.k === 'L')) for (const [, s] of sentences(x.s)) assert(blanks(s).length && new Set(blanks(s)).size === blanks(s).length, s);
+for (const x of [...days.map((d) => d.s), ...exams].filter((d) => d.k === 'L' && !d.audio)) for (const [, s] of sentences(x.s)) assert(blanks(s).length && new Set(blanks(s)).size === blanks(s).length, s);
 assert.equal(compareText('It costs twenty pounds.', 'it costs 20 pounds').score, 1);
 assert.deepEqual(compareText('We have water here.', 'we water here').words.map((w) => w[1]), [true, false, true, true]);
 assert.equal(compareText('We have water here.', '').score, 0);
