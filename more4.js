@@ -106,7 +106,7 @@ Visitors should stay at least ___ metres away.|=50/fifty|"stay at least fifty me
 What does the guide say about fireflies?|They are beetles.|They are flies.|They live only in this park.|"They are beetles".
 Why do the males flash?|to find a female|to frighten birds|to see the ground|"They are looking for a female".
 Why does the park choose visitors by lottery?|Too many people damaged the forest.|The road is closed.|There are not enough guides.|"So many people used to come that the forest was damaged".
-Why must visitors stay on the path?|They could step on the females.|They could get lost.|There are snakes.|"The females are on the ground, and you could easily step on one".
+Why must visitors stay on the path?|They could step on the females.|They could get lost in the dark.|There are snakes in the grass.|"The females are on the ground, and you could easily step on one".
 What may stop the show?|cold weather|a little rain|the moon|"if it turns cold, they may stop"; mưa nhỏ thì không sao.
 > Questions 6-10. Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.
 Kinds of firefly in the park: ___|=19/nineteen|"Nineteen of them live in this park".
@@ -129,7 +129,7 @@ Point your torch at the ___.|=ground|"point it at the ground".
 Be in your place by ___.|=9/nine|"You should be in your place by nine".
 # l16
 > Questions 1-5. Choose the correct answer, A, B or C.
-What should students do if there is a problem at night?|call the security team|call Julia|write an email|"do not call me. Call the security team".
+What should students do if there is a problem at night?|call the security team|call Julia in her office|send Julia an email|"do not call me. Call the security team".
 What must students bring for the kitchen?|plates and pans|a kettle|a microwave|"You need to bring your own plates and pans".
 How do students pay for the laundry?|by phone|with coins|with their card|"you pay with your phone, not with coins".
 Why are electric heaters not allowed?|They often cause fires.|They use too much electricity.|They are too noisy.|"They are the most common cause of fires".
@@ -159,7 +159,7 @@ What mistake did Mark make about the garbage patch?|He thought people could walk
 What worried the woman most?|The plastic never really disappears.|The plastic is very expensive.|The animals are moving away.|"they never really disappear. That was the part that worried me most".
 What will they use to show how the water moves?|a film|a map|a drawing|Ban đầu định dùng bản đồ, rồi "Let us use a film".
 Why do turtles eat plastic bags?|They look like jellyfish.|They smell of fish.|They are soft.|"because they look like jellyfish".
-What do the experts recommend?|stopping rubbish near the coast|sending more ships|building an island|"stop the rubbish before it leaves the coast".
+What do the experts recommend?|stopping rubbish near the coast|sending more ships to clean it up|collecting the old fishing nets|"stop the rubbish before it leaves the coast".
 What will they talk about at the end?|the river in their town|the price of plastic|a trip to the Pacific|"something about our own town".
 > Questions 7-10. Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.
 A scientist compared the garbage patch to a ___.|=soup|"One scientist compared it to a soup".
@@ -184,8 +184,8 @@ They will practise in a room in the ___.|=library|"I will book a room in the lib
 What does Doctor Reed like about the report?|the introduction|the charts|the conclusion|"Your introduction is very clear".
 What is the problem with the students in the survey?|They may not be like other students.|There are too many of them.|They did not answer honestly.|Sinh viên ở thư viện lúc mười giờ đêm có thể không giống những người khác.
 What should Nina do about this problem?|write about it openly|start the survey again|ask another library|"you must say it openly in the report".
-What does research show about people and sleep?|They say that they sleep more than they do.|They sleep better in winter.|They sleep more as they get older.|"most people say a higher number than the real one".
-What is wrong with Nina's conclusion about phones?|The cause may be the other way round.|The number is too small.|Nobody will believe it.|Có thể người khó ngủ mới cầm điện thoại, "the other way round".
+What does research show about people and sleep?|They say that they sleep more than they do.|They sleep much better when they keep a diary.|They sleep more as they get older.|"most people say a higher number than the real one".
+What is wrong with Nina's conclusion about phones?|The cause may be the other way round.|The number of students is too small.|It does not answer her main question.|Có thể người khó ngủ mới cầm điện thoại, "the other way round".
 How many charts should stay in the main part?|three|nine|six|"Keep the three that answer your main question".
 > Questions 7-10. Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.
 Number of students in the survey: ___|=80/eighty|"You asked eighty students".

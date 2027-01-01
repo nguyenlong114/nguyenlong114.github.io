@@ -281,7 +281,7 @@ Macnamara plays the violin herself.|N|Bài không nói gì về việc này.
 Ericsson finally agreed with his critics.|F|Đoạn F: "never accepted these criticisms fully".
 > Questions 11-13. Choose the correct answer, A, B, C or D.
 Why does the writer mention driving a car?|to show that repeating is not enough|to show that everybody has talent|to give an example of a dangerous skill|to prove that practice is useless|Đoạn D: lái xe ba mươi năm cũng không giỏi hơn sau hai năm đầu.
-What is suggested about children who learn easily?|They may practise more because they enjoy it.|They become bored quickly.|They do not need a teacher.|They usually have rich parents.|Đoạn F: học dễ thì thích tập nên tập nhiều hơn.
+What is suggested about children who learn easily?|They may practise more because they enjoy it.|They become bored when lessons are too slow.|They can become experts without a teacher.|They usually have rich parents.|Đoạn F: học dễ thì thích tập nên tập nhiều hơn.
 What does the writer think is the main danger of the magic number?|It discourages beginners.|It makes champions too tired.|It is too low for sport.|It helps music schools make money.|Đoạn G: khiến người mới nghĩ ít hơn thì không đáng bắt đầu.
 # r21-2
 > Questions 1-6. Which paragraph contains the following information? :: ABCDEFG

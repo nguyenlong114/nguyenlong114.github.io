@@ -173,9 +173,9 @@ G   A national network of honeybee hives equipped with scales, Esaias believes, 
     ] },
     { do: 'Questions 5-8. Choose the correct answer, A, B, C or D.', q: [
       ['What was Wayne Esaias\'s main field of work?', ['plant growth in the oceans', 'the behaviour of insects', 'the design of satellites', 'farming in Maryland'], 'Đoạn A: "made a career studying patterns of plant growth in the world\'s oceans". Nuôi ong chỉ là việc nghiệp dư (amateur).'],
-      ['Why are native pollinators poorly suited to large farms?', ['They need varied food over a whole season.', 'They cannot fly far enough.', 'They are killed by honeybees.', 'They only visit almond trees.'], 'Đoạn B: "need a diverse and season-long food supply". Diverse đồng nghĩa với varied.'],
+      ['Why are native pollinators poorly suited to large farms?', ['They need varied food over a whole season.', 'They cannot fly far enough between the fields.', 'They are often killed by honeybees.', 'They only visit the flowers of almond trees.'], 'Đoạn B: "need a diverse and season-long food supply". Diverse đồng nghĩa với varied.'],
       ['Why did Esaias first put his records on a graph?', ['He was simply curious.', 'NASA had asked for the data.', 'His son needed it for school.', 'He wanted to prove a theory.'], 'Đoạn D: "just out of curiosity".'],
-      ['What does David Inouye suggest about plants and pollinators?', ['Not all pairs will react to climate change in the same way.', 'Most pairs have already separated.', 'Pollinators adapt faster than plants.', 'Snow melt affects every species equally.'], 'Đoạn F: một số cặp phản ứng giống nhau, "But other pairs use different cues".'],
+      ['What does David Inouye suggest about plants and pollinators?', ['Not all pairs will react to climate change in the same way.', 'Most pairs in the area have already stopped working together.', 'Pollinators adapt to higher temperatures faster than plants.', 'Snow melt affects every species equally.'], 'Đoạn F: một số cặp phản ứng giống nhau, "But other pairs use different cues".'],
     ] },
     { do: 'Questions 9-13. Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.', q: [
       ['Bees change nectar into ___, which they eat in the winter.', '=honey', 'Đoạn C: "They turn the nectar into honey, which feeds the colony in the winter".'],

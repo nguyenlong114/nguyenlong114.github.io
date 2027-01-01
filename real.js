@@ -6,7 +6,7 @@ const list = [
 Learning a new language is described as a quick process.|F|Bài nói "a long, difficult process".
 Learners who set unreasonable goals will probably become ___.|=discouraged|"then you will probably become discouraged". Discouraged: nản lòng.
 Eli Hinkel works at a university in ___.|=seattle|Giáo sư ở Seattle Pacific University.
-What happens after physical growth has stopped?|The brain controls the mouth muscles less flexibly.;The muscles of the mouth become bigger.;People begin to hear less clearly.|"the brain loses some of its ability to change the way it controls the muscles of the mouth".
+What happens after physical growth has stopped?|The brain controls the mouth muscles less flexibly.;The muscles of the mouth become bigger and stronger.;People begin to hear less clearly.|"the brain loses some of its ability to change the way it controls the muscles of the mouth".
 Having an accent means that your language skills are poor.|F|"does not mean that your language skills are poor".
 What is Hinkel's first language?|Russian;English;German|"Eli Hinkel is a native Russian speaker".
 How does her accent help her at work?|Her students trust her knowledge.;Her students have the same accent.;Her lessons become more amusing.|"my students think that I really know what I'm talking about".
@@ -72,12 +72,12 @@ Eva Pors puts her students into groups of ___.|=four or 4|"divides students into
 Marla Yoshida teaches at a university in ___.|=california|"the University of California, Irvine".
 Native speakers also communicate by using ___.|=pauses|"by using pauses, and by saying some words more forcefully".
 A learner who says every sound correctly is always understood.|F|"might not understand an English learner even if the learner pronounces sounds correctly".
-What is the problem with "listen and repeat"?|Learners often do not try to sound like the speaker.;The recordings are usually too long.;Teachers speak too quickly.|"they are often not trying to sound like the other person".
+What is the problem with "listen and repeat"?|Learners often do not try to sound like the speaker.;The recordings are usually too long for most learners.;Teachers speak too quickly for learners to follow.|"they are often not trying to sound like the other person".
 The brain filters new sounds through the sound system of your own ___.|=language|"through the sound system of your own language".
 What is intonation?|the up and down movement of the voice;the number of sounds in a word;the speed of speech|"intonation, the up and down movement of your voice".
 English speakers use only a narrow range of movement in their voices.|F|"use a broad range". Broad trái nghĩa với narrow.
 What is the longest clip that Yoshida recommends?|two minutes;thirty seconds;ten minutes|"at most two minutes long".
-What should you do before you start imitating?|listen several times and mark what you notice;record your own voice;write a new sentence|"listen to it, mark things that you notice, then listen a few more times".
+What should you do before you start imitating?|listen several times and mark what you notice;record your own voice and compare it with the clip;write down every sentence from the clip|"listen to it, mark things that you notice, then listen a few more times".
 English sentences often emphasise words at the ___ of the sentence.|=end|"emphasize words at the end of a sentence".
 @@
 Learners should try to match the up-and-down ___ of native speakers' sentences.|=movement|"match the up-and-down movement of their sentences".

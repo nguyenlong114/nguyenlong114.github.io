@@ -200,7 +200,7 @@ function home() {
   const started = Object.keys(state).length;
   app.className = 'wide';
   const lesson = cur < 0 ? '' : `<a class="btn${n ? '' : ' main'}" href="#/ngay/${cur + 1}/${next}">${n ? 'Học bài mới luôn' : started ? 'Học tiếp' : 'Bắt đầu học'}</a>`;
-  app.innerHTML = `<div class="dash">
+  app.innerHTML = `${started ? '' : '<p>Web tự học IELTS miễn phí cho người mất gốc, mục tiêu 6.0-6.5. Không cần tài khoản.</p>'}<div class="dash">
   <section class="hero">
     <div class="hero-main"><h1>${n ? `Ôn ${n} thẻ cũ trước khi học bài mới` : cur < 0 ? 'Bạn đã học xong 20 ngày lấy gốc' : `${next === 'v' ? '10 từ mới: ' : ''}${esc(partName(days[cur], next))}`}</h1>
       <p>${cur < 0 ? 'Bước tiếp theo: <a href="#/de">Luyện đề IELTS</a>.' : `Ngày ${cur + 1} trên ${days.length}, phần ${kind(days[cur], next)}, khoảng ${minutes(next)} phút.`}</p>

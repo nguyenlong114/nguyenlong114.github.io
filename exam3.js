@@ -126,7 +126,7 @@ G   Such methods raise a question of their own. If the person who writes the for
       ['According to paragraph A, why have economists supported more choice?', ['People can ignore what they do not want.', 'It makes products cheaper.', 'It helps small companies to grow.', 'People enjoy comparing products.'], 'Đoạn A: "the extra products can simply be ignored".'],
       ['What did the jam experiment show about the large display?', ['It drew more people but sold less.', 'It was visited by fewer people.', 'It sold as much as the small one.', 'It made customers stay longer.'], 'Đoạn B: "attracted more people", nhưng chỉ 3 phần trăm mua.'],
       ['What did the study of fifty experiments suggest?', ['The jam result does not apply everywhere.', 'The jam experiment had been invented.', 'More choice is always helpful.', 'Published studies were badly planned.'], 'Đoạn D: "it could not be treated as a general law".'],
-      ['What is the writer\'s conclusion in the final paragraph?', ['We should ask who benefits from the way options are arranged.', 'Companies should offer fewer products.', 'Forms should have no starting point.', 'People are able to choose freely in most cases.'], 'Đoạn G: "to ask in whose interest it was made". In somebody\'s interest là có lợi cho ai đó.'],
+      ['What is the writer\'s conclusion in the final paragraph?', ['We should ask who benefits from the way options are arranged.', 'Companies should offer fewer products to help their customers.', 'Forms should be designed without any starting point.', 'People are able to choose freely in most cases.'], 'Đoạn G: "to ask in whose interest it was made". In somebody\'s interest là có lợi cho ai đó.'],
     ] },
     { do: 'Questions 5-9. Match each statement with the correct person or people.', options: [['A', 'A. Iyengar and Lepper'], ['B', 'B. Barry Schwartz'], ['C', 'C. Benjamin Scheibehenne'], ['D', 'D. Alexander Chernev'], ['E', 'E. Johnson and Goldstein']], q: [
       ['People who search for the best option may be less satisfied.', '@B', 'Đoạn C: nhóm thứ hai "often get better results but feel worse about them".'],
@@ -257,7 +257,7 @@ G   Such methods raise a question of their own. If the person who writes the for
       ['Why does Daniel not want to interview students?', ['They may not tell the truth.', 'They will be too busy.', 'He is too shy.'], '"they may not give honest answers".'],
       ['Why do they decide to collect information for three weeks?', ['The menu is different every week.', 'The teacher asked for three weeks.', 'The kitchen is closed on some days.'], '"The menu changes every week, so one week would not tell us much".'],
       ['What will be different in the second week?', ['the size of the plates', 'the price of the food', 'the place where students eat'], '"in the second week they could use smaller plates".'],
-      ['Why did some groups lose marks last year?', ['Their references were incomplete.', 'Their work was too long.', 'They finished late.'], '"their references were not complete". Not complete đồng nghĩa với incomplete.'],
+      ['Why did some groups lose marks last year?', ['Their references were incomplete.', 'Their work was over the word limit.', 'They handed in their work late.'], '"their references were not complete". Not complete đồng nghĩa với incomplete.'],
     ] },
     { do: 'Questions 7-10. Complete the notes. Write ONE WORD ONLY for each answer.', q: [
       ['Sara will ask her ___ who to speak to.', '=cousin', '"My cousin works there, so I can ask her who to speak to".'],
